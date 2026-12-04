@@ -9,7 +9,7 @@ describe('parseEnv', () => {
     expect(env).toEqual({
       APP_ENV: 'development',
       NEXT_PUBLIC_SITE_URL: 'http://localhost:3000',
-      NEXT_PUBLIC_API_URL: 'http://localhost:4000/api/v1',
+      NEXT_PUBLIC_API_URL: 'http://localhost:4000',
     });
   });
 
@@ -23,7 +23,7 @@ describe('parseEnv', () => {
     const env = parseEnv({
       APP_ENV: 'staging',
       NEXT_PUBLIC_SITE_URL: 'https://staging.example.com',
-      NEXT_PUBLIC_API_URL: 'https://api.staging.example.com/api/v1',
+      NEXT_PUBLIC_API_URL: 'https://api.staging.example.com',
     });
 
     expect(env.NEXT_PUBLIC_SITE_URL).toBe('https://staging.example.com');

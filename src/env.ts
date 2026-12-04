@@ -4,7 +4,7 @@ const APP_ENVS = ['development', 'staging', 'production'] as const;
 
 const LOCAL_DEFAULTS = {
   NEXT_PUBLIC_SITE_URL: 'http://localhost:3000',
-  NEXT_PUBLIC_API_URL: 'http://localhost:4000/api/v1',
+  NEXT_PUBLIC_API_URL: 'http://localhost:4000',
 };
 
 const envSchema = z.object({
@@ -12,7 +12,7 @@ const envSchema = z.object({
   APP_ENV: z.enum(APP_ENVS).default('development'),
   /** Public origin of this site, for canonical URLs and Open Graph. */
   NEXT_PUBLIC_SITE_URL: z.url().optional(),
-  /** Base URL of the REST API including /api/v1. */
+  /** Origin of the REST API; the paths in src/types/api.ts already start with /api/v1. */
   NEXT_PUBLIC_API_URL: z.url().optional(),
 });
 
