@@ -22,5 +22,77 @@
     "INTERNAL_ERROR": "Terjadi kesalahan di sistem kami. Silakan coba lagi.",
     "NETWORK_ERROR": "Tidak dapat terhubung ke server. Periksa koneksi Anda, lalu coba lagi.",
     "invalidField": "Isian ini tidak valid."
+  },
+  "auth": {
+    "layout": {
+      "backToStore": "Kembali ke toko"
+    },
+    "fields": {
+      "name": "Nama lengkap",
+      "email": "Email",
+      "password": "Kata sandi",
+      "newPassword": "Kata sandi baru",
+      "confirmPassword": "Ulangi kata sandi baru"
+    },
+    "validation": {
+      "required": "Kolom ini wajib diisi.",
+      "emailInvalid": "Masukkan alamat email yang valid.",
+      "passwordTooShort": "Gunakan minimal 8 karakter.",
+      "passwordsDontMatch": "Kata sandi tidak sama.",
+      "nameTooLong": "Gunakan maksimal 100 karakter."
+    },
+    "errors": {
+      "invalidCredentials": "Email atau kata sandi salah.",
+      "emailNotConfirmed": "Konfirmasi email Anda dulu. Kami sudah mengirim tautannya saat Anda mendaftar.",
+      "userExists": "Email ini sudah terdaftar. Silakan masuk.",
+      "weakPassword": "Pilih kata sandi yang lebih kuat.",
+      "samePassword": "Pilih kata sandi yang belum pernah Anda gunakan.",
+      "rateLimited": "Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.",
+      "linkInvalid": "Tautan ini tidak valid atau sudah kedaluwarsa. Silakan minta tautan baru.",
+      "generic": "Terjadi kesalahan. Silakan coba lagi."
+    },
+    "login": {
+      "metaTitle": "Masuk",
+      "metaDescription": "Masuk untuk melihat pesanan, unduhan, dan alamat tersimpan Anda.",
+      "title": "Masuk",
+      "description": "Selamat datang kembali. Masuk ke akun Anda.",
+      "submit": "Masuk",
+      "forgotPassword": "Lupa kata sandi?",
+      "noAccount": "Belum punya akun?",
+      "registerLink": "Daftar sekarang"
+    },
+    "register": {
+      "metaTitle": "Daftar akun",
+      "metaDescription": "Buat akun untuk melacak pesanan dan menyimpan produk digital Anda di satu tempat.",
+      "title": "Daftar akun",
+      "description": "Lacak pesanan dan simpan unduhan Anda di satu tempat.",
+      "submit": "Daftar",
+      "hasAccount": "Sudah punya akun?",
+      "loginLink": "Masuk",
+      "checkEmailTitle": "Cek email Anda",
+      "checkEmailBody": "Kami mengirim tautan konfirmasi ke {email}. Buka tautan itu untuk mengaktifkan akun Anda."
+    },
+    "forgotPassword": {
+      "metaTitle": "Lupa kata sandi",
+      "metaDescription": "Dapatkan tautan untuk mengatur ulang kata sandi Anda.",
+      "title": "Lupa kata sandi?",
+      "description": "Masukkan email Anda, kami akan mengirim tautan untuk mengatur ulang kata sandi.",
+      "submit": "Kirim tautan",
+      "sent": "Jika ada akun dengan email {email}, tautan atur ulang sedang dikirim. Cek kotak masuk Anda.",
+      "backToLogin": "Kembali ke halaman masuk"
+    },
+    "resetPassword": {
+      "metaTitle": "Atur kata sandi baru",
+      "metaDescription": "Pilih kata sandi baru untuk akun Anda.",
+      "title": "Atur kata sandi baru",
+      "description": "Pilih kata sandi baru untuk akun Anda.",
+      "submit": "Simpan kata sandi baru",
+      "done": "Kata sandi Anda sudah diubah.",
+      "continue": "Lanjut belanja"
+    },
+    "google": {
+      "continue": "Lanjutkan dengan Google",
+      "or": "atau"
+    }
   }
 }

@@ -21,6 +21,11 @@ const envSchema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.url().optional(),
   /** Supabase publishable key; public by design. */
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1).optional(),
+  /** Shows "Continue with Google" once the Google provider is set up in Supabase. */
+  NEXT_PUBLIC_AUTH_GOOGLE: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
 });
 
 export type Env = {
@@ -29,6 +34,7 @@ export type Env = {
   NEXT_PUBLIC_API_URL: string;
   NEXT_PUBLIC_SUPABASE_URL: string;
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: string;
+  NEXT_PUBLIC_AUTH_GOOGLE: boolean;
 };
 
 /** Validates the environment; throws one error listing every missing or invalid variable. */
@@ -62,4 +68,5 @@ export const env = parseEnv({
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  NEXT_PUBLIC_AUTH_GOOGLE: process.env.NEXT_PUBLIC_AUTH_GOOGLE,
 });

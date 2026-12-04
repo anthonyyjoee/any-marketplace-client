@@ -22,5 +22,77 @@
     "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
     "NETWORK_ERROR": "Can't reach the server. Check your connection and try again.",
     "invalidField": "This field isn't valid."
+  },
+  "auth": {
+    "layout": {
+      "backToStore": "Back to the store"
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordTooShort": "Use at least 8 characters.",
+      "passwordsDontMatch": "The passwords don't match.",
+      "nameTooLong": "Use at most 100 characters."
+    },
+    "errors": {
+      "invalidCredentials": "The email or password is incorrect.",
+      "emailNotConfirmed": "Confirm your email first. We sent you a link when you signed up.",
+      "userExists": "There's already an account with this email. Try signing in.",
+      "weakPassword": "Choose a stronger password.",
+      "samePassword": "Choose a password you haven't used before.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "linkInvalid": "This link is invalid or has expired. Please request a new one.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "login": {
+      "metaTitle": "Sign in",
+      "metaDescription": "Sign in to see your orders, downloads and saved addresses.",
+      "title": "Sign in",
+      "description": "Welcome back. Sign in to your account.",
+      "submit": "Sign in",
+      "forgotPassword": "Forgot your password?",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Create one"
+    },
+    "register": {
+      "metaTitle": "Create an account",
+      "metaDescription": "Create an account to track orders and keep your digital downloads in one place.",
+      "title": "Create an account",
+      "description": "Track your orders and keep your downloads in one place.",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Sign in",
+      "checkEmailTitle": "Check your email",
+      "checkEmailBody": "We sent a confirmation link to {email}. Open it to activate your account."
+    },
+    "forgotPassword": {
+      "metaTitle": "Forgot password",
+      "metaDescription": "Get a link to reset your password.",
+      "title": "Forgot your password?",
+      "description": "Enter your email and we'll send you a link to reset it.",
+      "submit": "Send reset link",
+      "sent": "If there's an account for {email}, a reset link is on its way. Check your inbox.",
+      "backToLogin": "Back to sign in"
+    },
+    "resetPassword": {
+      "metaTitle": "Set a new password",
+      "metaDescription": "Choose a new password for your account.",
+      "title": "Set a new password",
+      "description": "Choose a new password for your account.",
+      "submit": "Save new password",
+      "done": "Your password has been changed.",
+      "continue": "Continue shopping"
+    },
+    "google": {
+      "continue": "Continue with Google",
+      "or": "or"
+    }
   }
 }

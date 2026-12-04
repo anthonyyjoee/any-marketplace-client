@@ -11,6 +11,9 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
+    // next-intl imports `next/navigation` without a file extension, which Node's ESM loader
+    // rejects; letting Vite process next-intl resolves it.
+    server: { deps: { inline: ['next-intl'] } },
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
     coverage: {
       provider: 'v8',
