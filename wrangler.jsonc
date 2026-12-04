@@ -30,11 +30,13 @@
   "env": {
     "staging": {
       "name": "any-marketplace-client-staging",
-      // TODO(#5): replace the example.com URLs with the real domains.
+      // TODO(#5): replace the example.com URLs and Supabase placeholders with the real values.
       "vars": {
         "APP_ENV": "staging",
         "NEXT_PUBLIC_SITE_URL": "https://staging.example.com",
         "NEXT_PUBLIC_API_URL": "https://api.staging.example.com",
+        "NEXT_PUBLIC_SUPABASE_URL": "https://staging-project.supabase.co",
+        "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_staging-placeholder",
       },
       "services": [
         { "binding": "WORKER_SELF_REFERENCE", "service": "any-marketplace-client-staging" },
@@ -58,6 +60,8 @@
         "APP_ENV": "production",
         "NEXT_PUBLIC_SITE_URL": "https://example.com",
         "NEXT_PUBLIC_API_URL": "https://api.example.com",
+        "NEXT_PUBLIC_SUPABASE_URL": "https://production-project.supabase.co",
+        "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_production-placeholder",
       },
       "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "any-marketplace-client" }],
       "r2_buckets": [

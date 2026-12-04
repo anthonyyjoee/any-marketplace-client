@@ -40,7 +40,7 @@ export function useCart() {
 
 ## Signed-in requests
 
-Both clients send `Authorization: Bearer <access token>` when there is one: the browser client asks the provider registered with `setAccessTokenProvider()` (the auth provider does this once), and `serverApi({ accessToken })` takes it from the caller. The browser client also sends cookies, for the guest cart.
+Both clients send `Authorization: Bearer <access token>` when there is one: the browser client reads it from the Supabase session in the browser, and `serverApi({ accessToken })` takes it from the caller (`getServerAccessToken()` from `@/lib/supabase/server`). The browser client also sends cookies, for the guest cart.
 
 ## Rules
 
