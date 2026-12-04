@@ -78,3 +78,21 @@ jobs:
       - name: Build and deploy
         if: steps.secrets.outputs.available == 'true'
         run: npm run deploy -- --env "$TARGET"
+
+  lighthouse:
+    name: Lighthouse on staging
+    needs: deploy
+    if: needs.deploy.outputs.deployed == 'true' && (inputs.environment || 'staging') == 'staging'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      # Mobile emulation (Lighthouse's default); fails below 90 for performance, accessibility and SEO.
+      - name: Run Lighthouse CI
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.site_url }}
+        run: npx --yes @lhci/cli@0.16.1 autorun --collect.url="$SITE_URL/"
