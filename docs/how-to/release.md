@@ -1,0 +1,27 @@
+# How to release the client
+
+| Environment | API | Deploys |
+| --- | --- | --- |
+| Local | `http://localhost:4000` | `npm run dev` (Next.js) or `npm run preview` (Workers runtime, reads `.dev.vars`) |
+| Staging | Staging API | Automatically from `main` to the Worker environment `staging` |
+| Production | Production API | From a release tag to the Worker environment `production` |
+
+## Staging
+
+1. Merge the PR into `main` (CI green: lint, typecheck, unit tests, i18n check, build, bundle size).
+2. CI builds with `opennextjs-cloudflare build` and deploys with `npm run deploy -- --env staging`.
+3. CI then runs Lighthouse CI and the Playwright tests against staging (`BASE_URL=https://staging.<domain> npm run e2e`).
+
+## Production
+
+1. release-please keeps a release PR open (`chore(main): release x.y.z`) with the version bump and `CHANGELOG.md` built from the commits.
+2. Merging it creates the tag `vx.y.z` and a GitHub Release, and the release workflow deploys with `npm run deploy -- --env production`.
+3. Check production: the landing page loads, a product page shows the right price, the language switch works, and sign-in works.
+
+## Rollback
+
+`npx wrangler rollback --env production` returns production to the previous Worker version. Alternatively, re-run the deploy workflow on the previous tag.
+
+## Configuration
+
+Public values go in `wrangler.jsonc` `vars` per environment, secrets in `wrangler secret put <NAME> --env <env>`, and local values in `.dev.vars` (git-ignored). `.dev.vars.example` lists every variable. Only `NEXT_PUBLIC_*` values reach the browser, and they are never secrets.
