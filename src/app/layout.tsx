@@ -1,12 +1,21 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
+import { brand } from '@/config/brand';
 import { fontVariables } from '@/theme/fonts';
 
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Any Marketplace',
+  title: { default: brand.name, template: brand.seo.titleTemplate },
+  description: brand.description.id,
+  applicationName: brand.name,
+  icons: { icon: brand.assets.favicon, apple: brand.assets.icon },
+  openGraph: { siteName: brand.name, images: [brand.assets.ogImage] },
+};
+
+export const viewport: Viewport = {
+  themeColor: brand.themeColor,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
