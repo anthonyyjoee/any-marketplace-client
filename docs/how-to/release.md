@@ -22,6 +22,15 @@
 
 `npx wrangler rollback --env production` returns production to the previous Worker version. Alternatively, re-run the deploy workflow on the previous tag.
 
+## One-time setup
+
+Create the ISR cache buckets before the first deploy of each environment (the Durable Objects are created by the deploy itself):
+
+```bash
+npx wrangler r2 bucket create any-marketplace-client-cache-staging
+npx wrangler r2 bucket create any-marketplace-client-cache-production
+```
+
 ## Configuration
 
 Public values go in `wrangler.jsonc` `vars` per environment, secrets in `wrangler secret put <NAME> --env <env>`, and local values in `.dev.vars` (git-ignored). `.dev.vars.example` lists every variable. Only `NEXT_PUBLIC_*` values reach the browser, and they are never secrets.
