@@ -94,5 +94,17 @@
       "continue": "Lanjutkan dengan Google",
       "or": "atau"
     }
+  },
+  "admin": {
+    "login": {
+      "metaTitle": "Masuk admin",
+      "title": "Masuk ke admin",
+      "description": "Khusus pemilik toko dan staf.",
+      "notAdmin": "Akun ini tidak punya akses admin. Masuk dengan akun admin."
+    },
+    "home": {
+      "title": "Admin",
+      "signedInAs": "Masuk sebagai {name}."
+    }
   }
 }
