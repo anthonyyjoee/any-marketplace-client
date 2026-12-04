@@ -10,6 +10,8 @@ describe('parseEnv', () => {
       APP_ENV: 'development',
       NEXT_PUBLIC_SITE_URL: 'http://localhost:3000',
       NEXT_PUBLIC_API_URL: 'http://localhost:4000',
+      NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54321',
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: expect.stringMatching(/^sb_publishable_/) as string,
     });
   });
 
@@ -24,6 +26,8 @@ describe('parseEnv', () => {
       APP_ENV: 'staging',
       NEXT_PUBLIC_SITE_URL: 'https://staging.example.com',
       NEXT_PUBLIC_API_URL: 'https://api.staging.example.com',
+      NEXT_PUBLIC_SUPABASE_URL: 'https://staging-project.supabase.co',
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_staging',
     });
 
     expect(env.NEXT_PUBLIC_SITE_URL).toBe('https://staging.example.com');

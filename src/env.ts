@@ -5,6 +5,9 @@ const APP_ENVS = ['development', 'staging', 'production'] as const;
 const LOCAL_DEFAULTS = {
   NEXT_PUBLIC_SITE_URL: 'http://localhost:3000',
   NEXT_PUBLIC_API_URL: 'http://localhost:4000',
+  // The Supabase CLI's local stack (`npm run db:start` in the server repo); its key is public.
+  NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54321',
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH',
 };
 
 const envSchema = z.object({
@@ -14,12 +17,18 @@ const envSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.url().optional(),
   /** Origin of the REST API; the paths in src/types/api.ts already start with /api/v1. */
   NEXT_PUBLIC_API_URL: z.url().optional(),
+  /** Supabase project URL, for sign-in only (the client never reads tables). */
+  NEXT_PUBLIC_SUPABASE_URL: z.url().optional(),
+  /** Supabase publishable key; public by design. */
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1).optional(),
 });
 
 export type Env = {
   APP_ENV: (typeof APP_ENVS)[number];
   NEXT_PUBLIC_SITE_URL: string;
   NEXT_PUBLIC_API_URL: string;
+  NEXT_PUBLIC_SUPABASE_URL: string;
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: string;
 };
 
 /** Validates the environment; throws one error listing every missing or invalid variable. */
@@ -51,4 +60,6 @@ export const env = parseEnv({
   APP_ENV: process.env.APP_ENV,
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+  NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
 });

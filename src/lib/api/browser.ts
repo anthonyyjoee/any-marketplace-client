@@ -1,11 +1,19 @@
+import { getSupabaseBrowserClient } from '@/lib/supabase/browser';
+
 import { createApiClient } from './client';
 import type { AccessTokenProvider } from './client';
 
-let accessTokenProvider: AccessTokenProvider | undefined;
+/** The signed-in user's access token from the Supabase session in this browser. */
+const supabaseAccessToken: AccessTokenProvider = async () => {
+  const { data } = await getSupabaseBrowserClient().auth.getSession();
+  return data.session?.access_token;
+};
 
-/** Called once by the auth provider so browser requests carry the current access token. */
+let accessTokenProvider: AccessTokenProvider = supabaseAccessToken;
+
+/** Replaces where the token comes from (tests); `undefined` restores the Supabase session. */
 export function setAccessTokenProvider(provider: AccessTokenProvider | undefined): void {
-  accessTokenProvider = provider;
+  accessTokenProvider = provider ?? supabaseAccessToken;
 }
 
 /**
@@ -14,5 +22,5 @@ export function setAccessTokenProvider(provider: AccessTokenProvider | undefined
  */
 export const browserApi = createApiClient({
   credentials: 'include',
-  getAccessToken: () => accessTokenProvider?.(),
+  getAccessToken: () => accessTokenProvider(),
 });
