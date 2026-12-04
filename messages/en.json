@@ -94,5 +94,17 @@
       "continue": "Continue with Google",
       "or": "or"
     }
+  },
+  "admin": {
+    "login": {
+      "metaTitle": "Admin sign in",
+      "title": "Sign in to admin",
+      "description": "For the store owner and staff only.",
+      "notAdmin": "This account doesn't have admin access. Sign in with an admin account."
+    },
+    "home": {
+      "title": "Admin",
+      "signedInAs": "Signed in as {name}."
+    }
   }
 }
