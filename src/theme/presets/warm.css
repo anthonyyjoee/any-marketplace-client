@@ -1,0 +1,58 @@
+/*
+ * Preset: warm. Cream, terracotta and soft corners. Suits coffee, food, crafts and batik.
+ * To use it, copy these values into src/theme/theme.css (keep the :root and .dark selectors there).
+ * Scoped to [data-theme='warm'] so the /dev/theme page can preview every preset side by side.
+ */
+
+[data-theme='warm'] {
+  /* Colours: each surface has a -foreground for the text on it. */
+  --background: oklch(0.985 0.012 85);
+  --foreground: oklch(0.26 0.03 50);
+  --card: oklch(0.995 0.008 85);
+  --card-foreground: oklch(0.26 0.03 50);
+  --popover: oklch(0.995 0.008 85);
+  --popover-foreground: oklch(0.26 0.03 50);
+  --primary: oklch(0.48 0.12 40);
+  --primary-foreground: oklch(0.985 0.01 85);
+  --secondary: oklch(0.94 0.025 80);
+  --secondary-foreground: oklch(0.3 0.04 50);
+  --accent: oklch(0.92 0.05 75);
+  --accent-foreground: oklch(0.33 0.06 50);
+  --muted: oklch(0.95 0.018 80);
+  --muted-foreground: oklch(0.48 0.03 55);
+  --border: oklch(0.89 0.025 75);
+  --input: oklch(0.85 0.03 70);
+  --ring: oklch(0.58 0.12 45);
+  --destructive: oklch(0.52 0.19 28);
+  --destructive-foreground: oklch(0.985 0.01 85);
+  --success: oklch(0.48 0.1 145);
+  --success-foreground: oklch(0.985 0.01 85);
+  --warning: oklch(0.82 0.14 80);
+  --warning-foreground: oklch(0.3 0.06 55);
+  --price: oklch(0.42 0.11 40);
+  --sale: oklch(0.52 0.19 28);
+  --sale-foreground: oklch(0.985 0.01 85);
+
+  /* Shape */
+  --radius: 0.875rem;
+  --border-width: 1px;
+  --shadow-card: 0 2px 8px -2px oklch(0.3 0.05 50 / 0.12);
+  --shadow-popover: 0 12px 32px -8px oklch(0.3 0.05 50 / 0.2);
+
+  /* Density and layout */
+  --spacing: 0.25rem;
+  --container-max: 76rem;
+  --section-gap: 6rem;
+  --header-height: 4.5rem;
+  --control-height: 2.75rem;
+
+  /* Typography (typefaces come from fonts.ts) */
+  --font-weight-heading: 600;
+  --tracking-heading: -0.01em;
+  --text-scale: 1.03;
+
+  /* Motion */
+  --duration-fast: 180ms;
+  --duration-normal: 320ms;
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+}

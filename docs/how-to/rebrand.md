@@ -4,11 +4,11 @@ Goal: a new look and identity by changing the files below, with no component edi
 
 ## Look and feel
 
-1. **Theme:** pick the closest preset in `src/theme/presets/`, copy it into `src/theme/theme.css`, then adjust:
+1. **Theme:** pick the closest preset in `src/theme/presets/`, copy its values into `src/theme/theme.css` (keeping the `:root` and `.dark` selectors there), then adjust:
    - colours: `--primary`, `--secondary`, `--accent` and their `-foreground` pairs first, then `--background`, `--foreground`, `--muted`, `--border`;
    - shape: `--radius`, `--border-width`, `--shadow-card`;
    - density: `--spacing`, `--control-height`, `--section-gap`, `--container-max`.
-2. **Fonts:** change the two `next/font` imports in `src/theme/fonts.ts` (heading and body). Adjust `--font-weight-heading` and `--tracking-heading` if needed.
+2. **Fonts:** change the two `next/font` imports in `src/theme/fonts.ts` (heading and body), keeping their variable names. Adjust `--font-weight-heading` and `--tracking-heading` if needed.
 3. **Check it:** open `/dev/theme` locally and look at every component in light (and dark, if used) mode.
 
 ## Identity

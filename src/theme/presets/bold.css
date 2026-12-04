@@ -1,0 +1,58 @@
+/*
+ * Preset: bold. Saturated colour, thick outlines and big radius. Suits youthful, playful brands.
+ * To use it, copy these values into src/theme/theme.css (keep the :root and .dark selectors there).
+ * Scoped to [data-theme='bold'] so the /dev/theme page can preview every preset side by side.
+ */
+
+[data-theme='bold'] {
+  /* Colours: each surface has a -foreground for the text on it. */
+  --background: oklch(0.99 0.01 300);
+  --foreground: oklch(0.22 0.05 290);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.05 290);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.05 290);
+  --primary: oklch(0.5 0.22 295);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.88 0.15 95);
+  --secondary-foreground: oklch(0.25 0.06 80);
+  --accent: oklch(0.93 0.05 300);
+  --accent-foreground: oklch(0.35 0.15 295);
+  --muted: oklch(0.96 0.015 300);
+  --muted-foreground: oklch(0.48 0.05 290);
+  --border: oklch(0.25 0.05 290);
+  --input: oklch(0.25 0.05 290);
+  --ring: oklch(0.6 0.2 295);
+  --destructive: oklch(0.52 0.21 20);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.47 0.13 155);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.85 0.16 90);
+  --warning-foreground: oklch(0.25 0.06 70);
+  --price: oklch(0.45 0.2 295);
+  --sale: oklch(0.52 0.21 20);
+  --sale-foreground: oklch(0.985 0 0);
+
+  /* Shape */
+  --radius: 1rem;
+  --border-width: 2px;
+  --shadow-card: 4px 4px 0 0 oklch(0.22 0.05 290);
+  --shadow-popover: 6px 6px 0 0 oklch(0.22 0.05 290);
+
+  /* Density and layout */
+  --spacing: 0.25rem;
+  --container-max: 80rem;
+  --section-gap: 5rem;
+  --header-height: 4.5rem;
+  --control-height: 3rem;
+
+  /* Typography (typefaces come from fonts.ts) */
+  --font-weight-heading: 800;
+  --tracking-heading: -0.03em;
+  --text-scale: 1.05;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-normal: 220ms;
+  --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
