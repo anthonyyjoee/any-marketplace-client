@@ -6,5 +6,10 @@
     "title": "Page not found",
     "description": "The page you're looking for doesn't exist or has moved.",
     "backHome": "Back to home"
+  },
+  "languageSwitcher": {
+    "label": "Choose language",
+    "id": "Bahasa Indonesia",
+    "en": "English"
   }
 }
