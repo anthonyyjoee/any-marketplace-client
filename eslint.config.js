@@ -12,6 +12,7 @@ const FRAMEWORK_DEFAULT_EXPORTS = [
   'src/app/**/{route,sitemap,robots,manifest}.ts',
   'src/app/**/{icon,apple-icon,opengraph-image,twitter-image}.tsx',
   'src/i18n/request.ts',
+  'src/lib/image-loader.ts',
   '*.config.{js,ts}',
 ];
 
