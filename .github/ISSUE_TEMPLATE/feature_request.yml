@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a new page or behaviour
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who needs this and why.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The page or behaviour you have in mind.
+    validations:
+      required: true
+  - type: input
+    id: prd
+    attributes:
+      label: PRD requirement
+      description: Requirement id, if there is one (for example CAT-2).
