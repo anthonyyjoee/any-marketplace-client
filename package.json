@@ -22,6 +22,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "theme:check": "node scripts/theme-check.ts",
+    "size:check": "node scripts/check-bundle-size.ts",
     "check": "npm run lint && npm run theme:check && npm run typecheck && npm run test:coverage",
     "prepare": "husky"
   },
