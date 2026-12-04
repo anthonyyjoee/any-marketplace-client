@@ -17,13 +17,14 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit --incremental false",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "theme:check": "node scripts/theme-check.ts",
     "size:check": "node scripts/check-bundle-size.ts",
-    "check": "npm run lint && npm run theme:check && npm run typecheck && npm run test:coverage",
+    "i18n:check": "node scripts/i18n-check.ts",
+    "check": "npm run lint && npm run theme:check && npm run i18n:check && npm run typecheck && npm run test:coverage",
     "prepare": "husky"
   },
   "dependencies": {
