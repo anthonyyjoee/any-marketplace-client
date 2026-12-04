@@ -1,0 +1,89 @@
+/*
+ * Preset: minimal. Black and white, square corners, flat surfaces. Suits fashion and design objects.
+ * To use it, copy these values into src/theme/theme.css (keep the :root and .dark selectors there).
+ * Scoped to [data-theme='minimal'] so the /dev/theme page can preview every preset side by side.
+ */
+
+[data-theme='minimal'] {
+  /* Colours: each surface has a -foreground for the text on it. */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.15 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.15 0 0);
+  --accent: oklch(0.94 0 0);
+  --accent-foreground: oklch(0.15 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --border: oklch(0.88 0 0);
+  --input: oklch(0.8 0 0);
+  --ring: oklch(0.15 0 0);
+  --destructive: oklch(0.5 0.19 27);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.45 0.1 150);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.84 0.14 85);
+  --warning-foreground: oklch(0.15 0 0);
+  --price: oklch(0.15 0 0);
+  --sale: oklch(0.5 0.19 27);
+  --sale-foreground: oklch(1 0 0);
+
+  /* Shape */
+  --radius: 0rem;
+  --border-width: 1px;
+  --shadow-card: none;
+  --shadow-popover: 0 0 0 1px oklch(0 0 0 / 0.12);
+
+  /* Density and layout */
+  --spacing: 0.25rem;
+  --container-max: 84rem;
+  --section-gap: 6rem;
+  --header-height: 4rem;
+  --control-height: 2.75rem;
+
+  /* Typography (typefaces come from fonts.ts) */
+  --font-weight-heading: 500;
+  --tracking-heading: 0;
+  --text-scale: 1;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='minimal'].dark,
+.dark [data-theme='minimal'] {
+  /* Colours: each surface has a -foreground for the text on it. */
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.16 0 0);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.16 0 0);
+  --popover-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.97 0 0);
+  --primary-foreground: oklch(0.13 0 0);
+  --secondary: oklch(0.24 0 0);
+  --secondary-foreground: oklch(0.97 0 0);
+  --accent: oklch(0.26 0 0);
+  --accent-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --border: oklch(0.3 0 0);
+  --input: oklch(0.38 0 0);
+  --ring: oklch(0.97 0 0);
+  --destructive: oklch(0.66 0.19 25);
+  --destructive-foreground: oklch(0.13 0 0);
+  --success: oklch(0.72 0.13 150);
+  --success-foreground: oklch(0.13 0 0);
+  --warning: oklch(0.84 0.14 85);
+  --warning-foreground: oklch(0.13 0 0);
+  --price: oklch(0.97 0 0);
+  --sale: oklch(0.7 0.17 25);
+  --sale-foreground: oklch(0.13 0 0);
+}

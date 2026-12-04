@@ -1,0 +1,89 @@
+/*
+ * Preset: default. Clean and neutral with a teal accent. A safe starting point for most stores.
+ * To use it, copy these values into src/theme/theme.css (keep the :root and .dark selectors there).
+ * Scoped to [data-theme='default'] so the /dev/theme page can preview every preset side by side.
+ */
+
+[data-theme='default'] {
+  /* Colours: each surface has a -foreground for the text on it. */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.21 0.02 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 260);
+  --primary: oklch(0.46 0.09 195);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.96 0.008 250);
+  --secondary-foreground: oklch(0.26 0.02 260);
+  --accent: oklch(0.95 0.03 190);
+  --accent-foreground: oklch(0.32 0.06 195);
+  --muted: oklch(0.965 0.005 260);
+  --muted-foreground: oklch(0.5 0.02 260);
+  --border: oklch(0.91 0.008 260);
+  --input: oklch(0.87 0.01 260);
+  --ring: oklch(0.55 0.1 195);
+  --destructive: oklch(0.53 0.2 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.48 0.12 150);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.83 0.15 85);
+  --warning-foreground: oklch(0.3 0.06 60);
+  --price: oklch(0.21 0.02 260);
+  --sale: oklch(0.53 0.2 27);
+  --sale-foreground: oklch(0.985 0 0);
+
+  /* Shape */
+  --radius: 0.5rem;
+  --border-width: 1px;
+  --shadow-card: 0 1px 2px 0 oklch(0 0 0 / 0.06), 0 1px 3px 0 oklch(0 0 0 / 0.08);
+  --shadow-popover: 0 8px 24px -4px oklch(0 0 0 / 0.14);
+
+  /* Density and layout */
+  --spacing: 0.25rem;
+  --container-max: 80rem;
+  --section-gap: 5rem;
+  --header-height: 4rem;
+  --control-height: 2.5rem;
+
+  /* Typography (typefaces come from fonts.ts) */
+  --font-weight-heading: 700;
+  --tracking-heading: -0.02em;
+  --text-scale: 1;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme='default'].dark,
+.dark [data-theme='default'] {
+  /* Colours: each surface has a -foreground for the text on it. */
+  --background: oklch(0.17 0.012 260);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.014 260);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.014 260);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.75 0.11 190);
+  --primary-foreground: oklch(0.2 0.03 200);
+  --secondary: oklch(0.27 0.015 260);
+  --secondary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.3 0.04 200);
+  --accent-foreground: oklch(0.92 0.04 190);
+  --muted: oklch(0.27 0.015 260);
+  --muted-foreground: oklch(0.72 0.015 260);
+  --border: oklch(0.32 0.015 260);
+  --input: oklch(0.36 0.015 260);
+  --ring: oklch(0.65 0.1 190);
+  --destructive: oklch(0.65 0.19 25);
+  --destructive-foreground: oklch(0.18 0.03 25);
+  --success: oklch(0.7 0.14 150);
+  --success-foreground: oklch(0.18 0.04 150);
+  --warning: oklch(0.83 0.15 85);
+  --warning-foreground: oklch(0.25 0.05 60);
+  --price: oklch(0.985 0 0);
+  --sale: oklch(0.7 0.17 25);
+  --sale-foreground: oklch(0.18 0.03 25);
+}
