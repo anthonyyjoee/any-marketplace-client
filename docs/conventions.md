@@ -118,6 +118,12 @@ Rules marked **(lint)** are enforced by ESLint or the TypeScript compiler; the r
 - After a mutation, invalidate the related query keys; don't refetch by hand.
 - The API client attaches the Supabase access token automatically when signed in.
 
+## Images
+
+- Use `next/image`. The custom loader (`src/lib/image-loader.ts`) serves R2 images in the sizes the server stores: the API returns a base URL such as `https://images.<domain>/products/<id>/<imageId>`, and the loader requests `<base>-<width>.webp` for 320, 640, 960 or 1280 px.
+- Pass `sizes` on responsive images (`sizes="(min-width: 1024px) 25vw, 50vw"`) so phones download the small files.
+- Local files (`/brand/...`) are served as they are.
+
 ## Forms
 
 - react-hook-form + zod. The zod schema mirrors the API's request schema; error messages are translation keys.
