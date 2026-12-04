@@ -33,8 +33,9 @@ export function useCart() {
 
 ## Errors
 
-- Show the translated message for the code (`` t(`errors.${code}`) ``), never the API's `message`.
-- `VALIDATION_ERROR` → map `details` onto the form fields.
+- Show the translated message for the code, never the API's `message`: `t(errorMessageKey(error))` (`@/lib/api/error-messages`). It also covers network failures and codes this build doesn't know yet.
+- Forms: `toFormErrors(error)` (`@/lib/api/form-errors`) maps `VALIDATION_ERROR` issues on `body.<field>` to field errors and everything else to a form error, as translation keys.
+- A new error code on the server: after `npm run api:types`, add it to `KNOWN_CODES` in `error-messages.ts` and to `errors` in both message files (typecheck points at it).
 - `UNAUTHENTICATED` → the browser client signs out and redirects to login.
 
 ## Signed-in requests

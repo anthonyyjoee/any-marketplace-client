@@ -11,5 +11,16 @@
     "label": "Choose language",
     "id": "Bahasa Indonesia",
     "en": "English"
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Some of the details aren't valid. Check the highlighted fields.",
+    "UNAUTHENTICATED": "Please sign in to continue.",
+    "FORBIDDEN": "You don't have access to this.",
+    "NOT_FOUND": "We couldn't find what you were looking for.",
+    "PAYLOAD_TOO_LARGE": "That's too much data to send at once.",
+    "RATE_LIMITED": "Too many attempts. Please wait a moment and try again.",
+    "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+    "NETWORK_ERROR": "Can't reach the server. Check your connection and try again.",
+    "invalidField": "This field isn't valid."
   }
 }
