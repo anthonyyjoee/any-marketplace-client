@@ -29,7 +29,7 @@ export function useCart() {
 }
 ```
 
-`unwrap()` returns `data` or throws an `ApiError` with `code`, `status` and `details`. Without `unwrap()`, the error body follows the API contract: `error.error.code`.
+`unwrap()` (from `@/lib/api/api-error`) returns the response body (`{ data }` or `{ data, meta }`) or throws an `ApiError` with `code`, `status` and `details`. Without `unwrap()`, the error body follows the API contract: `error.error.code`.
 
 ## Errors
 
@@ -37,8 +37,13 @@ export function useCart() {
 - `VALIDATION_ERROR` → map `details` onto the form fields.
 - `UNAUTHENTICATED` → the browser client signs out and redirects to login.
 
+## Signed-in requests
+
+Both clients send `Authorization: Bearer <access token>` when there is one: the browser client asks the provider registered with `setAccessTokenProvider()` (the auth provider does this once), and `serverApi({ accessToken })` takes it from the caller. The browser client also sends cookies, for the guest cart.
+
 ## Rules
 
 - Never call `fetch` to the API outside `src/lib/api/`.
+- `NEXT_PUBLIC_API_URL` is the API's origin; generated paths already start with `/api/v1`.
 - Never build request/response types by hand; use the generated ones.
 - Mutations invalidate the related query keys; checkout sends an `Idempotency-Key`.
