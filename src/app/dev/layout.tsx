@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
+import { env } from '@/env';
+
 // Presets are scoped by [data-theme], so loading them all here doesn't affect the real theme.
 import '@/theme/presets/default.css';
 import '@/theme/presets/warm.css';
@@ -18,6 +20,6 @@ export const metadata: Metadata = {
 
 /** Developer pages: available locally and on staging, a 404 in production. */
 export default function DevLayout({ children }: { children: ReactNode }) {
-  if (process.env.APP_ENV === 'production') notFound();
+  if (env.APP_ENV === 'production') notFound();
   return children;
 }

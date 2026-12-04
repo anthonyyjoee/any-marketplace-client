@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development (git-ignored). Validated by src/env.ts.
+# In development every variable is optional and falls back to the local value shown.
+# Staging and production set them in wrangler.jsonc (public) and with `wrangler secret put` (secrets).
+
+# development | staging | production
+APP_ENV=development
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
