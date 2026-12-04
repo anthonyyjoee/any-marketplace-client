@@ -35,6 +35,7 @@ The REST API lives in the separate `any-marketplace-server` repository.
 | [Theming](docs/theming.md) | Design tokens, presets, brand config, and [how to rebrand](docs/how-to/rebrand.md) |
 | [Git workflow](docs/git-workflow.md) | Branches, commits, pull requests, releases |
 | [How-to guides](docs/how-to/) | Adding pages and translations, calling the API, releasing |
+| [Architecture decisions](docs/adr/) | Why the main technical choices were made |
 
 ## Getting started
 
