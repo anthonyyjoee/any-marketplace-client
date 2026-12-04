@@ -10,6 +10,21 @@
   },
   "observability": { "enabled": true },
 
+  // ISR cache (see open-next.config.ts). Bindings aren't inherited, so each environment repeats
+  // them with its own worker and bucket names. Create the buckets once:
+  //   npx wrangler r2 bucket create any-marketplace-client-cache-staging   (and -production)
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "any-marketplace-client" }],
+  "r2_buckets": [
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "any-marketplace-client-cache-local" },
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" },
+      { "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" },
+    ],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache"] }],
+
   // Runtime variables. NEXT_PUBLIC_* are also inlined at build time, so CI sets the same values
   // when it builds for each environment. Secrets go in `wrangler secret put <NAME> --env <env>`.
   "env": {
@@ -21,6 +36,21 @@
         "NEXT_PUBLIC_SITE_URL": "https://staging.example.com",
         "NEXT_PUBLIC_API_URL": "https://api.staging.example.com/api/v1",
       },
+      "services": [
+        { "binding": "WORKER_SELF_REFERENCE", "service": "any-marketplace-client-staging" },
+      ],
+      "r2_buckets": [
+        {
+          "binding": "NEXT_INC_CACHE_R2_BUCKET",
+          "bucket_name": "any-marketplace-client-cache-staging",
+        },
+      ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" },
+          { "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" },
+        ],
+      },
     },
     "production": {
       "name": "any-marketplace-client",
@@ -28,6 +58,19 @@
         "APP_ENV": "production",
         "NEXT_PUBLIC_SITE_URL": "https://example.com",
         "NEXT_PUBLIC_API_URL": "https://api.example.com/api/v1",
+      },
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "any-marketplace-client" }],
+      "r2_buckets": [
+        {
+          "binding": "NEXT_INC_CACHE_R2_BUCKET",
+          "bucket_name": "any-marketplace-client-cache-production",
+        },
+      ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" },
+          { "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" },
+        ],
       },
     },
   },
