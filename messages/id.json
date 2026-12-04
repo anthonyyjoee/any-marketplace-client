@@ -11,5 +11,16 @@
     "label": "Pilih bahasa",
     "id": "Bahasa Indonesia",
     "en": "English"
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Ada data yang tidak valid. Periksa kolom yang ditandai.",
+    "UNAUTHENTICATED": "Silakan masuk untuk melanjutkan.",
+    "FORBIDDEN": "Anda tidak memiliki akses ke halaman ini.",
+    "NOT_FOUND": "Data yang Anda cari tidak ditemukan.",
+    "PAYLOAD_TOO_LARGE": "Data yang dikirim terlalu besar.",
+    "RATE_LIMITED": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+    "INTERNAL_ERROR": "Terjadi kesalahan di sistem kami. Silakan coba lagi.",
+    "NETWORK_ERROR": "Tidak dapat terhubung ke server. Periksa koneksi Anda, lalu coba lagi.",
+    "invalidField": "Isian ini tidak valid."
   }
 }

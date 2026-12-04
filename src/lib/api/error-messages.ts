@@ -1,0 +1,35 @@
+import { ApiError } from './api-error';
+import type { ApiErrorCode } from './api-error';
+
+/** Every code in the generated types; a new server code fails typecheck until it is added here. */
+const KNOWN_CODES: Record<ApiErrorCode, true> = {
+  VALIDATION_ERROR: true,
+  UNAUTHENTICATED: true,
+  FORBIDDEN: true,
+  NOT_FOUND: true,
+  PAYLOAD_TOO_LARGE: true,
+  RATE_LIMITED: true,
+  INTERNAL_ERROR: true,
+};
+
+/** Codes the client adds for failures that never reached the API. */
+type ClientErrorCode = 'NETWORK_ERROR';
+
+export type ErrorMessageKey = `errors.${ApiErrorCode | ClientErrorCode}`;
+
+function isKnownCode(code: string): code is ApiErrorCode {
+  return Object.hasOwn(KNOWN_CODES, code);
+}
+
+/**
+ * The `messages` key to show for any thrown error: `t(errorMessageKey(error))`. A code this build
+ * doesn't know yet (the server shipped first) falls back to INTERNAL_ERROR.
+ */
+export function errorMessageKey(error: unknown): ErrorMessageKey {
+  if (error instanceof ApiError) {
+    return isKnownCode(error.code) ? `errors.${error.code}` : 'errors.INTERNAL_ERROR';
+  }
+  // fetch rejects with a TypeError when the request never got a response.
+  if (error instanceof TypeError) return 'errors.NETWORK_ERROR';
+  return 'errors.INTERNAL_ERROR';
+}
