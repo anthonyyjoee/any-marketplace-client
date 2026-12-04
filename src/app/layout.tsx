@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 
 import { brand } from '@/config/brand';
 import { env } from '@/env';
-import { fontVariables } from '@/theme/fonts';
 
 import './globals.css';
 
@@ -20,10 +19,10 @@ export const viewport: Viewport = {
   themeColor: brand.themeColor,
 };
 
+/**
+ * Passes children through: each area renders its own <html> with the right lang
+ * ([locale]/layout.tsx for the store, dev/layout.tsx, and later admin/layout.tsx).
+ */
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="id" className={fontVariables}>
-      <body className="antialiased">{children}</body>
-    </html>
-  );
+  return children;
 }

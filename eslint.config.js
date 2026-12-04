@@ -12,6 +12,7 @@ const FRAMEWORK_DEFAULT_EXPORTS = [
   'src/app/**/{route,sitemap,robots,manifest}.ts',
   'src/app/**/{icon,apple-icon,opengraph-image,twitter-image}.tsx',
   'src/i18n/request.ts',
+  'src/proxy.ts',
   'src/lib/image-loader.ts',
   '*.config.{js,ts}',
 ];
@@ -94,6 +95,10 @@ export default defineConfig(
   {
     files: FRAMEWORK_DEFAULT_EXPORTS,
     rules: { 'import-x/no-default-export': 'off' },
+  },
+  {
+    files: ['**/*.test.{ts,tsx}'],
+    rules: { '@next/next/no-html-link-for-pages': 'off' },
   },
   {
     files: ['src/env.ts', '*.config.{js,ts}'],
