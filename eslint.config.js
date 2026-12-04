@@ -87,8 +87,8 @@ export default defineConfig(
     rules: { 'no-restricted-globals': 'off' },
   },
   {
-    // Tests and tooling scripts aren't user-facing text.
-    files: ['**/*.test.{ts,tsx}', 'scripts/**'],
+    // Tests, tooling scripts and developer pages aren't user-facing text.
+    files: ['**/*.test.{ts,tsx}', 'scripts/**', 'src/app/dev/**'],
     rules: { 'i18next/no-literal-string': 'off' },
   },
   {
