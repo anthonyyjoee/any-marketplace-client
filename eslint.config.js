@@ -16,7 +16,14 @@ const FRAMEWORK_DEFAULT_EXPORTS = [
 ];
 
 export default defineConfig(
-  globalIgnores(['.next/', '.open-next/', '.wrangler/', 'coverage/', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/',
+    '.open-next/',
+    '.wrangler/',
+    'coverage/',
+    'next-env.d.ts',
+    'cloudflare-env.d.ts',
+  ]),
   nextVitals,
   nextTs,
   tsConfigs.recommendedTypeChecked,

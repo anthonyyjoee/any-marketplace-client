@@ -6,3 +6,4 @@ package-lock.json
 next-env.d.ts
 # Markdown is written by hand; reformatting would re-pad every table.
 *.md
+cloudflare-env.d.ts
