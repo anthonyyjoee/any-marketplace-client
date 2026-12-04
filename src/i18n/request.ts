@@ -1,4 +1,5 @@
 import { hasLocale } from 'next-intl';
+import type { Messages } from 'next-intl';
 import { getRequestConfig } from 'next-intl/server';
 
 import { routing } from './routing';
@@ -10,6 +11,6 @@ export default getRequestConfig(async ({ requestLocale }) => {
   return {
     locale,
     timeZone: 'Asia/Jakarta',
-    messages: {},
+    messages: ((await import(`../../messages/${locale}.json`)) as { default: Messages }).default,
   };
 });
