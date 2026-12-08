@@ -2770,7 +2770,8 @@ export interface components {
             variants: components["schemas"]["AdminVariant"][];
             /** @description Products delivered as a file */
             digitalFiles: components["schemas"]["AdminDigitalFile"][];
-            licenseKeys: components["schemas"]["LicenseKeyPool"] & (Record<string, never> | null);
+            /** @description License-key products; null otherwise */
+            licenseKeys: components["schemas"]["LicenseKeyPool"] | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -2827,7 +2828,8 @@ export interface components {
             name: string;
             /** Format: uuid */
             categoryId: string | null;
-            image: components["schemas"]["StoreImage"] & (Record<string, never> | null);
+            /** @description The main image */
+            image: components["schemas"]["StoreImage"] | null;
             /** @description Lowest price among the variants on sale */
             price: number;
             /** @description Highest; the same as price when every variant costs it */
@@ -2933,8 +2935,8 @@ export interface components {
         };
         /** @description The content in each language; null until it is first saved */
         AdminContent: {
-            id: components["schemas"]["LandingContent"] & (Record<string, never> | null);
-            en: components["schemas"]["LandingContent"] & (Record<string, never> | null);
+            id: components["schemas"]["LandingContent"] | null;
+            en: components["schemas"]["LandingContent"] | null;
         };
         AdminCategory: {
             /** Format: uuid */
