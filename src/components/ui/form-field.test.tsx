@@ -17,4 +17,10 @@ describe('FormField', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAccessibleDescription('Enter a valid email');
   });
+
+  it('describes the input with its hint, then its error', () => {
+    render(<FormField id="price" label="Price" hint="Whole rupiah" error="Too large" />);
+
+    expect(screen.getByLabelText('Price')).toHaveAccessibleDescription('Whole rupiah Too large');
+  });
 });

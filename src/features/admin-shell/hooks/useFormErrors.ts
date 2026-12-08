@@ -9,7 +9,8 @@ import type { ErrorMessageKey } from '@/lib/api/error-messages';
 import { toFormErrors } from '@/lib/api/form-errors';
 
 /** Messages admin form schemas use, as keys under `admin.form.validation`. */
-export type AdminValidationKey = 'required' | 'tooLong' | 'slugFormat';
+export type AdminValidationKey =
+  'required' | 'tooLong' | 'slugFormat' | 'wholeNumber' | 'tooLarge' | 'compareAtTooLow';
 
 /** Marks a field error that came from the API and is already translated. */
 const API_ERROR_TYPE = 'api';
@@ -41,7 +42,10 @@ export function useFormErrors<Values extends FieldValues>(
     formError: formErrorKey ? t(formErrorKey) : null,
     clearFormError: () => setFormErrorKey(null),
     showApiError,
-    /** The message for one field; `max` fills in `tooLong`. */
+    /** Shows an already translated message from the API's answer next to a field. */
+    showFieldError: (field: Path<Values>, message: string) =>
+      setError(field, { type: API_ERROR_TYPE, message }),
+    /** The message for one field; `max` fills in `tooLong` and `tooLarge`. */
     fieldError: (error: FieldError | undefined, max?: number): string | undefined => {
       if (!error?.message) return undefined;
       if (error.type === API_ERROR_TYPE) return error.message;
