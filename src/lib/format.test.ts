@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatDate, formatPhone, formatRupiah } from './format';
+import { formatDate, formatFileSize, formatPhone, formatRupiah } from './format';
 
 // Intl puts a non-breaking space between "Rp" and the amount, so prices never wrap.
 const NBSP = ' ';
@@ -46,5 +46,17 @@ describe('formatPhone', () => {
     ['+6591234567', '+6591234567'],
   ])('formats %s as %s', (e164, expected) => {
     expect(formatPhone(e164)).toBe(expected);
+  });
+});
+
+describe('formatFileSize', () => {
+  it('shows small files in kilobytes, at least 1', () => {
+    expect(formatFileSize(870_400, 'en')).toBe('850 kB');
+    expect(formatFileSize(10, 'id')).toBe('1 kB');
+  });
+
+  it('shows large files in megabytes with one decimal', () => {
+    expect(formatFileSize(13_002_342, 'id')).toBe('12,4 MB');
+    expect(formatFileSize(13_002_342, 'en')).toBe('12.4 MB');
   });
 });

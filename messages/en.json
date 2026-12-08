@@ -357,6 +357,42 @@
           "confirm": "Delete",
           "deleting": "Deleting…"
         }
+      },
+      "files": {
+        "title": "Download files",
+        "description": "Buyers download these through signed links. Up to {max} files, each up to {size} MB.",
+        "none": "No files yet. Buyers get nothing until a file is added.",
+        "upload": "Upload a file",
+        "uploading": "Uploading…",
+        "details": "{size} · uploaded {date}",
+        "tooBig": "{name}: larger than {max} MB.",
+        "nameTooLong": "File names have at most {max} characters. Rename the file and upload it again.",
+        "failed": "{name}: {reason}",
+        "full": "This product already has {max} files.",
+        "delete": "Delete {name}",
+        "deleteDialog": {
+          "title": "Delete {name}?",
+          "description": "The file is deleted from storage, and later buyers no longer get it.",
+          "confirm": "Delete",
+          "deleting": "Deleting…"
+        }
+      },
+      "keys": {
+        "title": "License keys",
+        "description": "Each unit sold takes one unused key. Keys are stored encrypted.",
+        "available": "keys available",
+        "low": "Running low",
+        "importLabel": "Import license keys",
+        "keys": "New keys",
+        "hint": "One key per line, up to {max} per import. Now: {count, plural, one {# key} other {# keys}}.",
+        "problems": {
+          "none": "Paste at least one key.",
+          "tooMany": "Import at most {max} keys at once.",
+          "tooLong": "Keys have at most {length} characters."
+        },
+        "import": "Import keys",
+        "importing": "Importing…",
+        "imported": "{added, plural, one {# key} other {# keys}} added, {skipped} skipped (repeated or already in a pool). Available: {available}."
       }
     }
   }

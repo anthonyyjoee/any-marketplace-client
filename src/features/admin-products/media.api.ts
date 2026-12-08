@@ -6,11 +6,15 @@ import type { AdminProduct } from './products.api';
 
 export type AdminProductImage = components['schemas']['AdminProductImage'];
 type UploadedImage = components['schemas']['UploadedImage'];
+type UploadedDigitalFile = components['schemas']['UploadedDigitalFile'];
+export type KeyImport = components['schemas']['LicenseKeyImport'];
 type Localized = components['schemas']['Localized'];
 
 const UPLOAD_PATH = '/api/v1/admin/uploads';
 const IMAGES_PATH = '/api/v1/admin/products/{id}/images';
 const IMAGE_PATH = '/api/v1/admin/products/{id}/images/{imageId}';
+const FILES_PATH = '/api/v1/admin/products/{id}/files';
+const FILE_PATH = '/api/v1/admin/products/{id}/files/{fileId}';
 
 /** Sends a file as multipart form data; the spec types the binary part as a string. */
 function uploadFile(kind: 'image' | 'digital-file', file: File) {
@@ -65,4 +69,38 @@ export async function updateImageAlt(
 
 export async function deleteProductImage(productId: string, imageId: string): Promise<void> {
   await unwrap(browserApi.DELETE(IMAGE_PATH, { params: { path: { id: productId, imageId } } }));
+}
+
+/** Stores a digital product's file privately; attach it with `addDigitalFile`. */
+export async function uploadDigitalFile(file: File): Promise<UploadedDigitalFile> {
+  const { data } = await uploadFile('digital-file', file);
+  if (data.kind !== 'digital-file') throw new Error('The API stored the file as an image');
+  return data;
+}
+
+/** Attaches an uploaded file; buyers download it as `filename`. */
+export async function addDigitalFile(
+  productId: string,
+  file: { storageKey: string; filename: string },
+): Promise<AdminProduct> {
+  const { data } = await unwrap(
+    browserApi.POST(FILES_PATH, { params: { path: { id: productId } }, body: file }),
+  );
+  return data;
+}
+
+/** Removes the file from the product and from storage. */
+export async function deleteDigitalFile(productId: string, fileId: string): Promise<void> {
+  await unwrap(browserApi.DELETE(FILE_PATH, { params: { path: { id: productId, fileId } } }));
+}
+
+/** Adds keys to the product's pool; repeated keys and ones already in a pool are skipped. */
+export async function importLicenseKeys(productId: string, keys: string[]): Promise<KeyImport> {
+  const { data } = await unwrap(
+    browserApi.POST('/api/v1/admin/products/{id}/license-keys', {
+      params: { path: { id: productId } },
+      body: { keys },
+    }),
+  );
+  return data;
 }

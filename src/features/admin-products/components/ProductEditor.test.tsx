@@ -43,4 +43,24 @@ describe('ProductEditor', () => {
       "We couldn't find what you were looking for.",
     );
   });
+
+  it('adds the section for how a digital product is delivered', async () => {
+    const ebook = buildProduct({ type: 'digital', digitalDelivery: 'file' });
+    const software = buildProduct({
+      type: 'digital',
+      digitalDelivery: 'license_key',
+      licenseKeys: { available: 20, low: false },
+    });
+    vi.mocked(api.fetchProduct).mockImplementation((id) =>
+      Promise.resolve(id === ebook.id ? ebook : software),
+    );
+
+    const { unmount } = renderWithProviders(<ProductEditor id={ebook.id} />);
+    expect(await screen.findByRole('region', { name: 'Download files' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'License keys' })).not.toBeInTheDocument();
+    unmount();
+
+    renderWithProviders(<ProductEditor id={software.id} />);
+    expect(await screen.findByRole('region', { name: 'License keys' })).toBeInTheDocument();
+  });
 });
