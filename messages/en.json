@@ -113,7 +113,8 @@
     },
     "nav": {
       "label": "Admin menu",
-      "home": "Home"
+      "home": "Home",
+      "categories": "Categories"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -129,7 +130,60 @@
       }
     },
     "form": {
-      "localizedInput": "{field} ({language})"
+      "localizedInput": "{field} ({language})",
+      "cancel": "Cancel",
+      "close": "Close",
+      "retry": "Try again",
+      "validation": {
+        "required": "This field is required.",
+        "tooLong": "Use at most {max} characters.",
+        "slugFormat": "Use lowercase letters, digits and single hyphens between words, e.g. arabica-coffee."
+      }
+    },
+    "categories": {
+      "metaTitle": "Categories",
+      "title": "Categories",
+      "description": "Group products so shoppers can find them. Subcategories go one level deep.",
+      "new": "New category",
+      "moved": "{name} moved to position {position}.",
+      "table": {
+        "caption": "Categories",
+        "name": "Name",
+        "slug": "Slug",
+        "products": "Products",
+        "subcategories": "Subcategories",
+        "order": "Order",
+        "actions": "Actions",
+        "empty": "No categories yet. Add your first one.",
+        "subcategoryOf": "Subcategory of {parent}"
+      },
+      "actions": {
+        "edit": "Edit {name}",
+        "delete": "Delete {name}",
+        "moveUp": "Move {name} up",
+        "moveDown": "Move {name} down"
+      },
+      "form": {
+        "createTitle": "New category",
+        "editTitle": "Edit category",
+        "description": "Fill in the name and slug in both languages.",
+        "name": "Name",
+        "slug": "Slug",
+        "slugHint": "Part of the page address: lowercase letters, digits and hyphens, e.g. arabica-coffee.",
+        "parent": "Parent category",
+        "topLevel": "None (top level)",
+        "parentLocked": "This category has subcategories, so it stays at the top level.",
+        "create": "Create category",
+        "save": "Save changes",
+        "saving": "Saving…"
+      },
+      "delete": {
+        "title": "Delete {name}?",
+        "description": "This category is empty. Deleting it can't be undone.",
+        "inUse": "It still has {products, plural, one {# product} other {# products}} and {subcategories, plural, one {# subcategory} other {# subcategories}}. Move or delete them first.",
+        "confirm": "Delete",
+        "deleting": "Deleting…"
+      }
     }
   }
 }

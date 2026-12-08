@@ -113,7 +113,8 @@
     },
     "nav": {
       "label": "Menu admin",
-      "home": "Beranda"
+      "home": "Beranda",
+      "categories": "Kategori"
     },
     "shell": {
       "skipToContent": "Langsung ke konten",
@@ -129,7 +130,60 @@
       }
     },
     "form": {
-      "localizedInput": "{field} ({language})"
+      "localizedInput": "{field} ({language})",
+      "cancel": "Batal",
+      "close": "Tutup",
+      "retry": "Coba lagi",
+      "validation": {
+        "required": "Wajib diisi.",
+        "tooLong": "Maksimal {max} karakter.",
+        "slugFormat": "Gunakan huruf kecil, angka, dan satu tanda hubung di antara kata, mis. kopi-arabika."
+      }
+    },
+    "categories": {
+      "metaTitle": "Kategori",
+      "title": "Kategori",
+      "description": "Kelompokkan produk agar mudah ditemukan pembeli. Subkategori hanya satu tingkat.",
+      "new": "Kategori baru",
+      "moved": "{name} dipindahkan ke posisi {position}.",
+      "table": {
+        "caption": "Daftar kategori",
+        "name": "Nama",
+        "slug": "Slug",
+        "products": "Produk",
+        "subcategories": "Subkategori",
+        "order": "Urutan",
+        "actions": "Aksi",
+        "empty": "Belum ada kategori. Tambahkan kategori pertama Anda.",
+        "subcategoryOf": "Subkategori dari {parent}"
+      },
+      "actions": {
+        "edit": "Ubah {name}",
+        "delete": "Hapus {name}",
+        "moveUp": "Naikkan {name}",
+        "moveDown": "Turunkan {name}"
+      },
+      "form": {
+        "createTitle": "Kategori baru",
+        "editTitle": "Ubah kategori",
+        "description": "Isi nama dan slug dalam kedua bahasa.",
+        "name": "Nama",
+        "slug": "Slug",
+        "slugHint": "Bagian dari alamat halaman: huruf kecil, angka, dan tanda hubung, mis. kopi-arabika.",
+        "parent": "Kategori induk",
+        "topLevel": "Tidak ada (kategori utama)",
+        "parentLocked": "Kategori ini punya subkategori, jadi tetap menjadi kategori utama.",
+        "create": "Buat kategori",
+        "save": "Simpan perubahan",
+        "saving": "Menyimpan…"
+      },
+      "delete": {
+        "title": "Hapus {name}?",
+        "description": "Kategori ini kosong. Penghapusan tidak bisa dibatalkan.",
+        "inUse": "Kategori ini masih berisi {products} produk dan {subcategories} subkategori. Pindahkan atau hapus dulu isinya.",
+        "confirm": "Hapus",
+        "deleting": "Menghapus…"
+      }
     }
   }
 }
