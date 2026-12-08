@@ -1,4 +1,4 @@
-import { AuthApiError } from '@supabase/supabase-js';
+import { AuthApiError, AuthSessionMissingError } from '@supabase/supabase-js';
 import { describe, expect, it } from 'vitest';
 
 import { authErrorKey } from './auth-errors';
@@ -12,6 +12,10 @@ describe('authErrorKey', () => {
     expect(authErrorKey(new AuthApiError('slow down', 429, 'over_email_send_rate_limit'))).toBe(
       'rateLimited',
     );
+  });
+
+  it('treats a missing session as an invalid or expired link', () => {
+    expect(authErrorKey(new AuthSessionMissingError())).toBe('linkInvalid');
   });
 
   it('falls back to generic for unknown codes and other errors', () => {
