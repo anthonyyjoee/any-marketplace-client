@@ -1,6 +1,6 @@
 'use client';
 
-import { Coins } from 'lucide-react';
+import { Archive, Coins, Copy } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
@@ -21,10 +21,22 @@ type ProductTableProps = {
   sort: string;
   onSortChange: (sort: string) => void;
   onEditInventory: (product: AdminProductListItem) => void;
+  onDuplicate: (product: AdminProductListItem) => void;
+  onArchive: (product: AdminProductListItem) => void;
+  /** The product being copied, whose copy button waits. */
+  duplicatingId?: string | undefined;
 };
 
 /** One page of products: what they are, their price and stock, and what can be done to each. */
-export function ProductTable({ rows, sort, onSortChange, onEditInventory }: ProductTableProps) {
+export function ProductTable({
+  rows,
+  sort,
+  onSortChange,
+  onEditInventory,
+  onDuplicate,
+  onArchive,
+  duplicatingId,
+}: ProductTableProps) {
   const t = useTranslations('admin.products');
 
   const columns: DataTableColumn<AdminProductListItem>[] = [
@@ -99,6 +111,25 @@ export function ProductTable({ rows, sort, onSortChange, onEditInventory }: Prod
           >
             <Coins aria-hidden />
           </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t('actions.duplicate', { name: product.name.id })}
+            disabled={duplicatingId === product.id}
+            onClick={() => onDuplicate(product)}
+          >
+            <Copy aria-hidden />
+          </Button>
+          {product.status === 'archived' ? null : (
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={t('actions.archive', { name: product.name.id })}
+              onClick={() => onArchive(product)}
+            >
+              <Archive aria-hidden />
+            </Button>
+          )}
         </div>
       ),
     },

@@ -1,7 +1,8 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ApiError } from '@/lib/api/api-error';
 import { renderWithProviders } from '@/test/render';
 
 import * as api from '../products.api';
@@ -10,10 +11,10 @@ import { ProductList } from './ProductList';
 
 vi.mock('../products.api');
 
-const navigation = vi.hoisted(() => ({ search: '', replace: vi.fn() }));
+const navigation = vi.hoisted(() => ({ search: '', replace: vi.fn(), push: vi.fn() }));
 vi.mock('next/navigation', () => ({
   usePathname: () => '/admin/products',
-  useRouter: () => ({ replace: navigation.replace }),
+  useRouter: () => ({ replace: navigation.replace, push: navigation.push }),
   useSearchParams: () => new URLSearchParams(navigation.search),
 }));
 
@@ -36,6 +37,7 @@ const ebook = buildListItem({
 beforeEach(() => {
   navigation.search = '';
   navigation.replace.mockReset();
+  navigation.push.mockReset();
   vi.mocked(api.fetchProducts).mockResolvedValue({
     data: [coffee, ebook],
     meta: { page: 1, pageSize: 20, total: 2, totalPages: 1 },
@@ -145,5 +147,68 @@ describe('ProductList', () => {
       within(dialog).getAllByRole('button', { name: 'Close' })[0] as HTMLElement,
     );
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('duplicates a product and opens the copy', async () => {
+    const copy = buildProduct({ status: 'draft' });
+    vi.mocked(api.duplicateProduct).mockResolvedValue(copy);
+    renderWithProviders(<ProductList />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Duplicate Kopi Gayo' }));
+
+    expect(api.duplicateProduct).toHaveBeenCalledWith(coffee.id);
+    await waitFor(() => expect(navigation.push).toHaveBeenCalledWith(`/admin/products/${copy.id}`));
+  });
+
+  it('says why a product could not be duplicated', async () => {
+    vi.mocked(api.duplicateProduct).mockRejectedValue(
+      new ApiError(409, { error: { code: 'SKU_TAKEN', message: 'SKU taken' } }),
+    );
+    renderWithProviders(<ProductList />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Duplicate Kopi Gayo' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/^Couldn't duplicate Kopi Gayo: /);
+    expect(navigation.push).not.toHaveBeenCalled();
+  });
+
+  it('archives a product after asking', async () => {
+    vi.mocked(api.archiveProduct).mockResolvedValue(
+      buildProduct({ id: coffee.id, status: 'archived' }),
+    );
+    renderWithProviders(<ProductList />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Archive Kopi Gayo' }));
+    const dialog = screen.getByRole('dialog', { name: 'Archive this product?' });
+    expect(dialog).toHaveTextContent('Kopi Gayo is hidden from the store');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Archive' }));
+
+    expect(api.archiveProduct).toHaveBeenCalledWith(coffee.id);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(api.fetchProducts).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the archive dialog open with the reason when archiving fails', async () => {
+    vi.mocked(api.archiveProduct).mockRejectedValue(new TypeError('Failed to fetch'));
+    renderWithProviders(<ProductList />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Archive Kopi Gayo' }));
+    const dialog = screen.getByRole('dialog', { name: 'Archive this product?' });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Archive' }));
+
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent("Can't reach the server.");
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('offers no archive button for an archived product', async () => {
+    vi.mocked(api.fetchProducts).mockResolvedValue({
+      data: [{ ...coffee, status: 'archived' }],
+      meta: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
+    });
+    renderWithProviders(<ProductList />);
+
+    await screen.findByRole('button', { name: 'Duplicate Kopi Gayo' });
+    expect(screen.queryByRole('button', { name: 'Archive Kopi Gayo' })).not.toBeInTheDocument();
   });
 });

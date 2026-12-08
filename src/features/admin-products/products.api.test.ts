@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setAccessTokenProvider } from '@/lib/api/browser';
 
 import {
+  archiveProduct,
+  duplicateProduct,
   fetchProduct,
   fetchProducts,
   setProductOptions,
@@ -92,6 +94,24 @@ describe('products.api', () => {
     expect(lastRequest().method).toBe('PATCH');
     expect(new URL(lastRequest().url).pathname).toBe(
       `/api/v1/admin/products/${product.id}/variants/${ref.variantId}`,
+    );
+  });
+
+  it('archives and duplicates a product', async () => {
+    const copy = buildProduct({ status: 'draft' });
+    fetch.mockResolvedValueOnce(Response.json({ data: { ...product, status: 'archived' } }));
+    fetch.mockResolvedValueOnce(Response.json({ data: copy }, { status: 201 }));
+
+    await expect(archiveProduct(product.id)).resolves.toMatchObject({ status: 'archived' });
+    expect(lastRequest().method).toBe('POST');
+    expect(new URL(lastRequest().url).pathname).toBe(
+      `/api/v1/admin/products/${product.id}/archive`,
+    );
+
+    await expect(duplicateProduct(product.id)).resolves.toEqual(copy);
+    expect(lastRequest().method).toBe('POST');
+    expect(new URL(lastRequest().url).pathname).toBe(
+      `/api/v1/admin/products/${product.id}/duplicate`,
     );
   });
 });

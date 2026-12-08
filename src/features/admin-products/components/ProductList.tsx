@@ -2,6 +2,7 @@
 
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -9,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
 import { ADMIN_PRODUCTS } from '@/config/admin';
 import {
+  ConfirmDialog,
   FilterSelect,
   PageHeader,
   PAGE_PARAM,
@@ -30,6 +32,7 @@ import {
   STATUS_PARAM,
   TYPE_PARAM,
 } from '../admin-products.constants';
+import { useArchiveProduct, useDuplicateProduct } from '../hooks/useProductMutations';
 import { useProducts } from '../hooks/useProducts';
 import type { AdminProductListItem, ProductListQuery } from '../products.api';
 import { InventoryDialog } from './InventoryDialog';
@@ -38,13 +41,28 @@ import { ProductTable } from './ProductTable';
 const findIn = <T extends string>(values: readonly T[], value: string) =>
   values.find((item) => item === value);
 
-/** The products page: search, filters and pages in the URL, and quick price and stock edits. */
+/**
+ * The products page: search, filters and pages in the URL; quick price and stock edits, copies
+ * (opened once made) and archiving.
+ */
 export function ProductList() {
   const t = useTranslations('admin.products');
   const common = useTranslations('admin.form');
   const messages = useTranslations();
   const params = useTableParams({ sorts: PRODUCT_SORTS });
+  const router = useRouter();
   const [editing, setEditing] = useState<AdminProductListItem | null>(null);
+  const [archiving, setArchiving] = useState<AdminProductListItem | null>(null);
+  const [duplicated, setDuplicated] = useState<AdminProductListItem | null>(null);
+  const archive = useArchiveProduct();
+  const duplicate = useDuplicateProduct();
+
+  const duplicateProduct = (product: AdminProductListItem) => {
+    setDuplicated(product);
+    duplicate.mutate(product.id, {
+      onSuccess: (copy) => router.push(`${ADMIN_PRODUCTS}/${copy.id}`),
+    });
+  };
 
   const search = params.get(SEARCH_PARAM).trim().slice(0, SEARCH_MAX_LENGTH);
   const status = findIn(PRODUCT_STATUSES, params.get(STATUS_PARAM));
@@ -109,11 +127,22 @@ export function ProductList() {
           </Button>
         </FormAlert>
       ) : null}
+      {duplicate.error && duplicated ? (
+        <FormAlert>
+          {t('duplicateFailed', {
+            name: duplicated.name.id,
+            reason: messages(errorMessageKey(duplicate.error)),
+          })}
+        </FormAlert>
+      ) : null}
       <ProductTable
         rows={products.data?.data}
         sort={query.sort ?? DEFAULT_PRODUCT_SORT}
         onSortChange={(sort) => params.update({ [SORT_PARAM]: sort })}
         onEditInventory={setEditing}
+        onDuplicate={duplicateProduct}
+        onArchive={setArchiving}
+        duplicatingId={duplicate.isPending ? duplicated?.id : undefined}
       />
       {meta ? (
         <TablePagination
@@ -128,6 +157,21 @@ export function ProductList() {
           productId={editing.id}
           name={editing.name.id}
           onClose={() => setEditing(null)}
+        />
+      ) : null}
+      {archiving ? (
+        <ConfirmDialog
+          title={t('archiveDialog.title')}
+          description={t('archiveDialog.description', { name: archiving.name.id })}
+          confirmLabel={t('archiveDialog.confirm')}
+          pendingLabel={t('archiveDialog.archiving')}
+          isPending={archive.isPending}
+          error={archive.error}
+          onConfirm={() => archive.mutate(archiving.id, { onSuccess: () => setArchiving(null) })}
+          onClose={() => {
+            archive.reset();
+            setArchiving(null);
+          }}
         />
       ) : null}
     </div>

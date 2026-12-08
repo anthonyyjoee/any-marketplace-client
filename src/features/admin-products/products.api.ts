@@ -109,3 +109,22 @@ export async function updateVariant(
   );
   return data;
 }
+
+/** Hides the product from the store and from the default list; returns it. */
+export async function archiveProduct(id: string): Promise<AdminProduct> {
+  const { data } = await unwrap(
+    browserApi.POST(`${ID_PATH}/archive`, { params: { path: { id } } }),
+  );
+  return data;
+}
+
+/**
+ * Makes a draft copy with the options, variants and images (stock 0, no files or license keys);
+ * returns the copy.
+ */
+export async function duplicateProduct(id: string): Promise<AdminProduct> {
+  const { data } = await unwrap(
+    browserApi.POST(`${ID_PATH}/duplicate`, { params: { path: { id } } }),
+  );
+  return data;
+}
