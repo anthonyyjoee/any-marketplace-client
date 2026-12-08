@@ -113,6 +113,18 @@
     "shell": {
       "skipToContent": "Skip to content",
       "signOut": "Sign out"
+    },
+    "table": {
+      "loading": "Loading…",
+      "pagination": {
+        "label": "Pages",
+        "previous": "Previous",
+        "next": "Next",
+        "summary": "Page {page} of {totalPages} · {total, plural, one {# item} other {# items}}"
+      }
+    },
+    "form": {
+      "localizedInput": "{field} ({language})"
     }
   }
 }

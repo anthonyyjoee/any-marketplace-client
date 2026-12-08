@@ -20,3 +20,6 @@ export const ADMIN_STALE_TIME_MS = 30_000;
 
 /** Network failures and server errors are retried this many times; a 4xx never is. */
 export const ADMIN_QUERY_RETRIES = 2;
+
+/** How long the search waits after the last keystroke before asking the API. */
+export const SEARCH_DEBOUNCE_MS = 300;

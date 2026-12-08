@@ -20,6 +20,8 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Textarea } from '@/components/ui/textarea';
 import { brand } from '@/config/brand';
 
 import { PreviewFrame } from './_components/PreviewFrame';
@@ -168,6 +170,18 @@ export default function ThemePreviewPage() {
               <Input aria-invalid defaultValue="0812" />
             </label>
             <Input disabled placeholder="Disabled" aria-label="Disabled" />
+            <label className="grid gap-1.5 text-sm font-medium">
+              Status
+              <NativeSelect defaultValue="active">
+                <option value="active">Active</option>
+                <option value="draft">Draft</option>
+                <option value="archived">Archived</option>
+              </NativeSelect>
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium">
+              Description
+              <Textarea placeholder="Ceritakan produk Anda" />
+            </label>
           </div>
           <div className="flex flex-wrap gap-2">
             {BADGE_VARIANTS.map((variant) => (
