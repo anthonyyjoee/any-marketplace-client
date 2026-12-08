@@ -105,6 +105,14 @@
     "home": {
       "title": "Admin",
       "signedInAs": "Signed in as {name}."
+    },
+    "nav": {
+      "label": "Admin menu",
+      "home": "Home"
+    },
+    "shell": {
+      "skipToContent": "Skip to content",
+      "signOut": "Sign out"
     }
   }
 }

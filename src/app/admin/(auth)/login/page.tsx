@@ -3,8 +3,9 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import { FormAlert } from '@/components/ui/form-alert';
+import { ADMIN_HOME } from '@/config/admin';
 import { brand } from '@/config/brand';
-import { ADMIN_HOME, getAdminAccess } from '@/features/admin-auth';
+import { getAdminAccess } from '@/features/admin-auth';
 import { AuthCard, LoginForm } from '@/features/auth';
 
 type AdminLoginPageProps = { searchParams: Promise<{ error?: string }> };

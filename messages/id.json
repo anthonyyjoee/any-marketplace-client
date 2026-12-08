@@ -105,6 +105,14 @@
     "home": {
       "title": "Admin",
       "signedInAs": "Masuk sebagai {name}."
+    },
+    "nav": {
+      "label": "Menu admin",
+      "home": "Beranda"
+    },
+    "shell": {
+      "skipToContent": "Langsung ke konten",
+      "signOut": "Keluar"
     }
   }
 }

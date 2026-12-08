@@ -4,7 +4,7 @@ import { setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
 import { RootDocument } from '@/components/layout/RootDocument';
-import { ADMIN_LOCALE } from '@/features/admin-auth';
+import { ADMIN_LOCALE } from '@/config/admin';
 
 export const metadata: Metadata = {
   title: { default: 'Admin', template: '%s | Admin' },
