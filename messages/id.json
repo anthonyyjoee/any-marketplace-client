@@ -113,6 +113,18 @@
     "shell": {
       "skipToContent": "Langsung ke konten",
       "signOut": "Keluar"
+    },
+    "table": {
+      "loading": "Memuat…",
+      "pagination": {
+        "label": "Halaman",
+        "previous": "Sebelumnya",
+        "next": "Berikutnya",
+        "summary": "Halaman {page} dari {totalPages} · {total} data"
+      }
+    },
+    "form": {
+      "localizedInput": "{field} ({language})"
     }
   }
 }
