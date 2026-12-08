@@ -1,10 +1,13 @@
 'use client';
 
+import { Plus } from 'lucide-react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
+import { ADMIN_PRODUCTS } from '@/config/admin';
 import {
   FilterSelect,
   PageHeader,
@@ -59,7 +62,18 @@ export function ProductList() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={t('title')} description={t('description')} />
+      <PageHeader
+        title={t('title')}
+        description={t('description')}
+        actions={
+          <Button asChild>
+            <Link href={`${ADMIN_PRODUCTS}/new`}>
+              <Plus aria-hidden />
+              {t('new')}
+            </Link>
+          </Button>
+        }
+      />
       <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
         <SearchBox
           label={t('search')}

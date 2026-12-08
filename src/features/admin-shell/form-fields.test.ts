@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { optionalWholeNumber, wholeNumber } from './number-field';
+import {
+  optionalText,
+  optionalWholeNumber,
+  requiredText,
+  slugField,
+  wholeNumber,
+} from './form-fields';
 
 const firstMessage = (result: { error?: { issues: { message: string }[] } }) =>
   result.error?.issues[0]?.message;
@@ -28,5 +34,19 @@ describe('optionalWholeNumber', () => {
     expect(field.parse('  ')).toBeNull();
     expect(field.parse('0')).toBe(0);
     expect(firstMessage(field.safeParse('abc'))).toBe('wholeNumber');
+  });
+});
+
+describe('text fields', () => {
+  it('trims text and checks its length', () => {
+    expect(requiredText(5).parse(' Kopi ')).toBe('Kopi');
+    expect(firstMessage(requiredText(5).safeParse('  '))).toBe('required');
+    expect(firstMessage(requiredText(3).safeParse('Kopi'))).toBe('tooLong');
+    expect(optionalText(5).parse('  ')).toBe('');
+  });
+
+  it('lowercases slugs and checks their form', () => {
+    expect(slugField.parse(' Kopi-Gayo ')).toBe('kopi-gayo');
+    expect(firstMessage(slugField.safeParse('kopi gayo'))).toBe('slugFormat');
   });
 });

@@ -1,0 +1,151 @@
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { ApiError } from '@/lib/api/api-error';
+import { renderWithProviders } from '@/test/render';
+
+import * as api from '../products.api';
+import { buildProduct } from '../products.fixtures';
+import { ProductCreator } from './ProductCreator';
+import { ProductForm } from './ProductForm';
+
+vi.mock('../products.api');
+
+const router = vi.hoisted(() => ({ push: vi.fn() }));
+vi.mock('next/navigation', () => ({ useRouter: () => router }));
+
+const drinks = { id: '00000000-0000-4000-8000-0000000000d1', label: 'Minuman' };
+vi.mock('@/features/admin-categories', () => ({
+  useCategories: () => ({ data: [] }),
+  categoryOptions: () => [
+    { value: drinks.id, label: drinks.label },
+    { value: '00000000-0000-4000-8000-0000000000d2', label: 'Minuman › Kopi' },
+  ],
+}));
+
+beforeEach(() => {
+  router.push.mockReset();
+});
+
+const field = (name: string) => screen.getByRole('textbox', { name });
+
+async function fillNewProduct() {
+  await userEvent.type(field('Name (Bahasa Indonesia)'), 'Kopi Gayo');
+  await userEvent.type(field('Name (English)'), 'Gayo Coffee');
+  await userEvent.type(screen.getByLabelText('SKU'), 'kopi-250');
+  await userEvent.type(screen.getByLabelText('Price (Rp)'), '150.000');
+}
+
+describe('ProductForm', () => {
+  it('creates a physical product and opens its page', async () => {
+    const created = buildProduct();
+    vi.mocked(api.createProduct).mockResolvedValue(created);
+    renderWithProviders(<ProductCreator />);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'New product' })).toBeInTheDocument();
+    await fillNewProduct();
+    expect(field('Slug (English)')).toHaveValue('gayo-coffee');
+    await userEvent.type(screen.getByLabelText('Stock'), '10');
+    await userEvent.type(screen.getByLabelText('Weight (grams)'), '250');
+    await userEvent.selectOptions(screen.getByLabelText('Category'), 'Minuman');
+    await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
+
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith(`/admin/products/${created.id}`));
+    expect(vi.mocked(api.createProduct).mock.calls[0]?.[0]).toMatchObject({
+      type: 'physical',
+      categoryId: drinks.id,
+      slug: { id: 'kopi-gayo', en: 'gayo-coffee' },
+      variant: { sku: 'KOPI-250', price: 150_000, weightG: 250 },
+    });
+  });
+
+  it('asks how a digital product is delivered, and nothing about shipping', async () => {
+    vi.mocked(api.createProduct).mockResolvedValue(buildProduct());
+    renderWithProviders(<ProductForm />);
+
+    await userEvent.selectOptions(screen.getByLabelText('Product type'), 'Digital');
+    expect(screen.queryByLabelText('Weight (grams)')).not.toBeInTheDocument();
+    await fillNewProduct();
+    await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
+
+    expect(await screen.findByLabelText('Delivery')).toHaveAccessibleDescription(
+      'This field is required.',
+    );
+    await userEvent.selectOptions(screen.getByLabelText('Delivery'), 'License key');
+    await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
+
+    await waitFor(() => expect(api.createProduct).toHaveBeenCalled());
+    expect(vi.mocked(api.createProduct).mock.calls[0]?.[0]).toMatchObject({
+      type: 'digital',
+      digitalDelivery: 'license_key',
+      variant: { stock: 0, weightG: null },
+    });
+  });
+
+  it('shows a taken SKU next to its field', async () => {
+    vi.mocked(api.createProduct).mockRejectedValue(
+      new ApiError(409, {
+        error: {
+          code: 'SKU_TAKEN',
+          message: 'Taken',
+          details: [{ path: 'body.variant.sku', message: 'Taken' }],
+        },
+      }),
+    );
+    renderWithProviders(<ProductForm />);
+
+    await fillNewProduct();
+    await userEvent.type(screen.getByLabelText('Stock'), '1');
+    await userEvent.type(screen.getByLabelText('Weight (grams)'), '1');
+    await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
+
+    await waitFor(() =>
+      expect(screen.getByLabelText('SKU')).toHaveAccessibleDescription(
+        /Another variant already uses this SKU/,
+      ),
+    );
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('edits a product, keeping its slug as the name changes', async () => {
+    const product = buildProduct({ status: 'draft' });
+    vi.mocked(api.updateProduct).mockResolvedValue({ ...product, status: 'active' });
+    renderWithProviders(<ProductForm product={product} />);
+
+    expect(screen.queryByLabelText('SKU')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Product type')).toBeDisabled();
+    await userEvent.type(field('Name (Bahasa Indonesia)'), ' Premium');
+    expect(field('Slug (Bahasa Indonesia)')).toHaveValue('kopi-gayo');
+    await userEvent.selectOptions(screen.getByLabelText('Status'), 'Active');
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+
+    expect(await screen.findByRole('status')).toHaveTextContent('Changes saved.');
+    expect(api.updateProduct).toHaveBeenCalledWith(
+      product.id,
+      expect.objectContaining({
+        name: { id: 'Kopi Gayo Premium', en: 'Gayo Coffee' },
+        slug: product.slug,
+        status: 'active',
+      }),
+    );
+  });
+
+  it('explains how to bring back an archived product', () => {
+    renderWithProviders(<ProductForm product={buildProduct({ status: 'archived' })} />);
+
+    expect(screen.getByLabelText('Status')).toHaveValue('archived');
+    expect(screen.getByLabelText('Status')).toHaveAccessibleDescription(
+      'This product is archived. Choose draft or active to bring it back.',
+    );
+  });
+
+  it('shows a failure that is not about one field on the whole form', async () => {
+    vi.mocked(api.updateProduct).mockRejectedValue(new TypeError('Failed to fetch'));
+    renderWithProviders(<ProductForm product={buildProduct()} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent("Can't reach the server.");
+  });
+});

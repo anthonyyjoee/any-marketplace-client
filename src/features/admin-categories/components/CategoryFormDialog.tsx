@@ -3,7 +3,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import type { UseFormRegisterReturn } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -16,8 +15,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { FormAlert } from '@/components/ui/form-alert';
-import { Label } from '@/components/ui/label';
-import { NativeSelect } from '@/components/ui/native-select';
+import { SelectField } from '@/components/ui/select-field';
 import { LocalizedField, useFormErrors } from '@/features/admin-shell';
 import type { routing } from '@/i18n/routing';
 import { SLUG_MAX_LENGTH, slugify } from '@/lib/slug';
@@ -53,6 +51,7 @@ export function CategoryFormDialog({ category, categories, onClose }: CategoryFo
   const save = useSaveCategory();
   const isEditing = category !== undefined;
   const parents = parentChoices(categories, category);
+  const isParentLocked = isEditing && parents.length === 0;
   const {
     register,
     handleSubmit,
@@ -119,14 +118,21 @@ export function CategoryFormDialog({ category, categories, onClose }: CategoryFo
               en: fieldError(errors.slug?.en, SLUG_MAX_LENGTH),
             }}
           />
-          <ParentSelect
+          <SelectField
+            id="category-parent"
             label={t('parent')}
-            topLevelLabel={t('topLevel')}
-            hint={parents.length === 0 && isEditing ? t('parentLocked') : undefined}
+            hint={isParentLocked ? t('parentLocked') : undefined}
             error={fieldError(errors.parentId)}
-            parents={parents}
+            disabled={isParentLocked}
             {...register('parentId')}
-          />
+          >
+            <option value="">{t('topLevel')}</option>
+            {parents.map((parent) => (
+              <option key={parent.id} value={parent.id}>
+                {parent.name.id}
+              </option>
+            ))}
+          </SelectField>
         </form>
         <DialogFooter>
           <DialogClose asChild>
@@ -138,47 +144,5 @@ export function CategoryFormDialog({ category, categories, onClose }: CategoryFo
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  );
-}
-
-type ParentSelectProps = UseFormRegisterReturn<'parentId'> & {
-  label: string;
-  topLevelLabel: string;
-  hint?: string;
-  error?: string;
-  parents: readonly AdminCategory[];
-};
-
-function ParentSelect({ label, topLevelLabel, hint, error, parents, ...field }: ParentSelectProps) {
-  const id = 'category-parent';
-  const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
-  return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id}>{label}</Label>
-      <NativeSelect
-        id={id}
-        disabled={Boolean(hint)}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy || undefined}
-        {...field}
-      >
-        <option value="">{topLevelLabel}</option>
-        {parents.map((parent) => (
-          <option key={parent.id} value={parent.id}>
-            {parent.name.id}
-          </option>
-        ))}
-      </NativeSelect>
-      {hint ? (
-        <p id={`${id}-hint`} className="text-sm text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
-      {error ? (
-        <p id={`${id}-error`} className="text-sm text-destructive">
-          {error}
-        </p>
-      ) : null}
-    </div>
   );
 }

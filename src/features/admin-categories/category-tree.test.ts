@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildCategory } from './categories.fixtures';
-import { movedOrder, parentChoices, toCategoryRows } from './category-tree';
+import { categoryOptions, movedOrder, parentChoices, toCategoryRows } from './category-tree';
 
 const drinks = buildCategory({ name: { id: 'Minuman', en: 'Drinks' }, sort: 2, childCount: 2 });
 const snacks = buildCategory({ name: { id: 'Camilan', en: 'Snacks' }, sort: 1 });
@@ -60,5 +60,16 @@ describe('parentChoices', () => {
 
   it('offers nothing for a category with subcategories, which stays at the top', () => {
     expect(parentChoices(categories, drinks)).toEqual([]);
+  });
+});
+
+describe('categoryOptions', () => {
+  it('names subcategories after their parent, in store order', () => {
+    expect(categoryOptions(categories).map(({ label }) => label)).toEqual([
+      'Camilan',
+      'Minuman',
+      'Minuman › Kopi',
+      'Minuman › Teh',
+    ]);
   });
 });

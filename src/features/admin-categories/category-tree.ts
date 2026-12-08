@@ -60,3 +60,13 @@ export function parentChoices(
   if (editing && editing.childCount > 0) return [];
   return childrenOf(categories, null).filter((category) => category.id !== editing?.id);
 }
+
+/** Choices for a product's category, in store order: "Minuman", then "Minuman › Kopi". */
+export function categoryOptions(
+  categories: readonly AdminCategory[],
+): { value: string; label: string }[] {
+  return toCategoryRows(categories).map(({ category, parentName }) => ({
+    value: category.id,
+    label: parentName ? `${parentName} › ${category.name.id}` : category.name.id,
+  }));
+}

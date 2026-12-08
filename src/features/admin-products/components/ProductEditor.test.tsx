@@ -1,0 +1,43 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+
+import { ApiError } from '@/lib/api/api-error';
+import { renderWithProviders } from '@/test/render';
+
+import * as api from '../products.api';
+import { buildProduct } from '../products.fixtures';
+import { ProductEditor } from './ProductEditor';
+
+vi.mock('../products.api');
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock('@/features/admin-categories', () => ({
+  useCategories: () => ({ data: [] }),
+  categoryOptions: () => [],
+}));
+
+describe('ProductEditor', () => {
+  it('shows the product with its form', async () => {
+    const product = buildProduct({ name: { id: 'Kopi Gayo', en: 'Gayo Coffee' } });
+    vi.mocked(api.fetchProduct).mockResolvedValue(product);
+    renderWithProviders(<ProductEditor id={product.id} />);
+
+    expect(screen.getByText('Loading the product…')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Kopi Gayo' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'All products' })).toHaveAttribute(
+      'href',
+      '/admin/products',
+    );
+    expect(screen.getByRole('textbox', { name: 'Name (English)' })).toHaveValue('Gayo Coffee');
+  });
+
+  it('says why the product could not be loaded', async () => {
+    vi.mocked(api.fetchProduct).mockRejectedValue(
+      new ApiError(404, { error: { code: 'NOT_FOUND', message: 'Gone' } }),
+    );
+    renderWithProviders(<ProductEditor id="00000000-0000-4000-8000-000000000000" />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      "We couldn't find what you were looking for.",
+    );
+  });
+});

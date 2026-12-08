@@ -19,12 +19,32 @@ const VARIANT_PATH = '/api/v1/admin/products/{id}/variants/{variantId}';
 
 export type VariantRef = { productId: string; variantId: string };
 
+type JsonBody<Path extends keyof paths, Method extends 'post' | 'patch' | 'put'> =
+  NonNullable<paths[Path][Method] extends { requestBody?: infer Body } ? Body : never> extends {
+    content: { 'application/json': infer Json };
+  }
+    ? Json
+    : never;
+
+export type CreateProductBody = JsonBody<'/api/v1/admin/products', 'post'>;
+export type UpdateProductBody = JsonBody<'/api/v1/admin/products/{id}', 'patch'>;
+
 export async function fetchProducts(query: ProductListQuery): Promise<ProductPage> {
   return unwrap(browserApi.GET(PATH, { params: { query } }));
 }
 
 export async function fetchProduct(id: string): Promise<AdminProduct> {
   const { data } = await unwrap(browserApi.GET(ID_PATH, { params: { path: { id } } }));
+  return data;
+}
+
+export async function createProduct(body: CreateProductBody): Promise<AdminProduct> {
+  const { data } = await unwrap(browserApi.POST(PATH, { body }));
+  return data;
+}
+
+export async function updateProduct(id: string, body: UpdateProductBody): Promise<AdminProduct> {
+  const { data } = await unwrap(browserApi.PATCH(ID_PATH, { params: { path: { id } }, body }));
   return data;
 }
 

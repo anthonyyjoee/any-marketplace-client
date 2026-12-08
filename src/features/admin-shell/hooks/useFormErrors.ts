@@ -15,6 +15,17 @@ export type AdminValidationKey =
 /** Marks a field error that came from the API and is already translated. */
 const API_ERROR_TYPE = 'api';
 
+/** Translates one field's error: a zod key, or a message already translated from the API. */
+export function useFieldError() {
+  const t = useTranslations('admin.form.validation');
+  /** `max` fills in `tooLong` and `tooLarge`. */
+  return (error: FieldError | undefined, max?: number): string | undefined => {
+    if (!error?.message) return undefined;
+    if (error.type === API_ERROR_TYPE) return error.message;
+    return t(error.message as AdminValidationKey, { max: max ?? 0 });
+  };
+}
+
 /**
  * Error messages for an admin form: zod's keys and the API's errors, translated. `fields` are the
  * form's paths an API error may name (`body.slug.id` → `slug.id`); an error on any other field is
@@ -25,6 +36,7 @@ export function useFormErrors<Values extends FieldValues>(
   fields: readonly Path<Values>[],
 ) {
   const t = useTranslations();
+  const fieldError = useFieldError();
   const [formErrorKey, setFormErrorKey] = useState<ErrorMessageKey | null>(null);
 
   function showApiError(error: unknown) {
@@ -45,11 +57,6 @@ export function useFormErrors<Values extends FieldValues>(
     /** Shows an already translated message from the API's answer next to a field. */
     showFieldError: (field: Path<Values>, message: string) =>
       setError(field, { type: API_ERROR_TYPE, message }),
-    /** The message for one field; `max` fills in `tooLong` and `tooLarge`. */
-    fieldError: (error: FieldError | undefined, max?: number): string | undefined => {
-      if (!error?.message) return undefined;
-      if (error.type === API_ERROR_TYPE) return error.message;
-      return t(`admin.form.validation.${error.message as AdminValidationKey}`, { max: max ?? 0 });
-    },
+    fieldError,
   };
 }

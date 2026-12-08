@@ -1,10 +1,11 @@
 'use client';
 
 import { Coins } from 'lucide-react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
-import { ADMIN_LOCALE } from '@/config/admin';
+import { ADMIN_LOCALE, ADMIN_PRODUCTS } from '@/config/admin';
 import { DataTable } from '@/features/admin-shell';
 import type { DataTableColumn } from '@/features/admin-shell';
 import { formatDate, formatRupiah } from '@/lib/format';
@@ -35,9 +36,13 @@ export function ProductTable({ rows, sort, onSortChange, onEditInventory }: Prod
         <div className="flex items-center gap-3">
           <ProductThumbnail url={product.imageUrl} />
           <div className="flex flex-col gap-1">
-            <span className="font-medium" lang="id">
+            <Link
+              href={`${ADMIN_PRODUCTS}/${product.id}`}
+              lang="id"
+              className="rounded-sm font-medium outline-ring hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
               {product.name.id}
-            </span>
+            </Link>
             <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <ProductStatusBadge status={product.status} />
               {t(`type.${product.type}`)}
