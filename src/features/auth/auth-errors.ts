@@ -1,4 +1,4 @@
-import { isAuthError } from '@supabase/supabase-js';
+import { isAuthError, isAuthSessionMissingError } from '@supabase/supabase-js';
 
 export type AuthErrorKey =
   | 'invalidCredentials'
@@ -27,6 +27,8 @@ const BY_CODE: Record<string, AuthErrorKey> = {
 
 /** The `auth.errors` message key for a Supabase Auth error; Supabase's English text is never shown. */
 export function authErrorKey(error: unknown): AuthErrorKey {
+  // Raised by the client itself, without a code: the reset page was opened without a valid link.
+  if (isAuthSessionMissingError(error)) return 'linkInvalid';
   if (isAuthError(error) && error.code) return BY_CODE[error.code] ?? 'generic';
   return 'generic';
 }

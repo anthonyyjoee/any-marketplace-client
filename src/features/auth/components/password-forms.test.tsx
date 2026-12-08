@@ -1,4 +1,4 @@
-import { AuthApiError } from '@supabase/supabase-js';
+import { AuthApiError, AuthSessionMissingError } from '@supabase/supabase-js';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
@@ -85,9 +85,8 @@ describe('ResetPasswordForm', () => {
   });
 
   it('shows a translated error when the link has expired', async () => {
-    mocks.updateUser.mockResolvedValue({
-      error: new AuthApiError('Auth session missing!', 400, 'session_not_found'),
-    });
+    // What supabase-js returns when the page was opened without a valid reset link.
+    mocks.updateUser.mockResolvedValue({ error: new AuthSessionMissingError() });
     await submit('rahasia123', 'rahasia123');
     expect(await screen.findByRole('alert')).toHaveTextContent(en.auth.errors.linkInvalid);
   });
