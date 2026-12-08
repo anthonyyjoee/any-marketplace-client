@@ -8,6 +8,11 @@ const KNOWN_CODES: Record<ApiErrorCode, true> = {
   FORBIDDEN: true,
   NOT_FOUND: true,
   PAYLOAD_TOO_LARGE: true,
+  UNSUPPORTED_MEDIA_TYPE: true,
+  SLUG_TAKEN: true,
+  CATEGORY_IN_USE: true,
+  SKU_TAKEN: true,
+  STOCK_CHANGED: true,
   RATE_LIMITED: true,
   INTERNAL_ERROR: true,
 };
