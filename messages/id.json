@@ -357,6 +357,42 @@
           "confirm": "Hapus",
           "deleting": "Menghapus…"
         }
+      },
+      "files": {
+        "title": "File unduhan",
+        "description": "Pembeli mengunduh file ini lewat tautan bertanda tangan. Maks. {max} file, masing-masing hingga {size} MB.",
+        "none": "Belum ada file. Pembeli tidak akan menerima apa pun sampai file ditambahkan.",
+        "upload": "Unggah file",
+        "uploading": "Mengunggah…",
+        "details": "{size} · diunggah {date}",
+        "tooBig": "{name}: lebih dari {max} MB.",
+        "nameTooLong": "Nama file maksimal {max} karakter. Ganti namanya, lalu unggah lagi.",
+        "failed": "{name}: {reason}",
+        "full": "Produk ini sudah punya {max} file.",
+        "delete": "Hapus {name}",
+        "deleteDialog": {
+          "title": "Hapus {name}?",
+          "description": "File dihapus dari penyimpanan, dan pembeli berikutnya tidak menerimanya lagi.",
+          "confirm": "Hapus",
+          "deleting": "Menghapus…"
+        }
+      },
+      "keys": {
+        "title": "Kunci lisensi",
+        "description": "Setiap unit yang terjual memakai satu kunci yang belum terpakai. Kunci disimpan terenkripsi.",
+        "available": "kunci tersedia",
+        "low": "Tinggal sedikit",
+        "importLabel": "Impor kunci lisensi",
+        "keys": "Kunci baru",
+        "hint": "Satu kunci per baris, maks. {max} sekali impor. Saat ini: {count} kunci.",
+        "problems": {
+          "none": "Tempel minimal satu kunci.",
+          "tooMany": "Maks. {max} kunci sekali impor.",
+          "tooLong": "Setiap kunci maksimal {length} karakter."
+        },
+        "import": "Impor kunci",
+        "importing": "Mengimpor…",
+        "imported": "{added} kunci ditambahkan, {skipped} dilewati (ganda atau sudah ada). Tersedia: {available}."
       }
     }
   }

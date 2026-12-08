@@ -4,10 +4,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setAccessTokenProvider } from '@/lib/api/browser';
 
 import {
+  addDigitalFile,
   addProductImage,
+  deleteDigitalFile,
   deleteProductImage,
+  importLicenseKeys,
   reorderProductImages,
   updateImageAlt,
+  uploadDigitalFile,
   uploadImage,
 } from './media.api';
 import { buildProduct, uuid } from './products.fixtures';
@@ -76,5 +80,52 @@ describe('media.api', () => {
     await expect(deleteProductImage(product.id, imageId)).resolves.toBeUndefined();
     expect(lastRequest().method).toBe('DELETE');
     expect(new URL(lastRequest().url).pathname).toBe(`${imagesPath}/${imageId}`);
+  });
+
+  it('uploads a digital file privately and attaches it', async () => {
+    const uploaded = {
+      kind: 'digital-file',
+      storageKey: 'files/abc',
+      filename: 'Resep.pdf',
+      sizeBytes: 1024,
+      contentType: 'application/pdf',
+    };
+    fetch.mockResolvedValueOnce(Response.json({ data: uploaded }, { status: 201 }));
+
+    await expect(uploadDigitalFile(new File(['%PDF'], 'Resep.pdf'))).resolves.toEqual(uploaded);
+    expect((await lastRequest().formData()).get('kind')).toBe('digital-file');
+
+    fetch.mockResolvedValueOnce(Response.json({ data: product }, { status: 201 }));
+    await addDigitalFile(product.id, { storageKey: 'files/abc', filename: 'Resep.pdf' });
+    expect(new URL(lastRequest().url).pathname).toBe(`/api/v1/admin/products/${product.id}/files`);
+    expect(await lastRequest().json()).toEqual({ storageKey: 'files/abc', filename: 'Resep.pdf' });
+
+    fetch.mockResolvedValueOnce(new Response(null, { status: 204 }));
+    await deleteDigitalFile(product.id, imageId);
+    expect(new URL(lastRequest().url).pathname).toBe(
+      `/api/v1/admin/products/${product.id}/files/${imageId}`,
+    );
+  });
+
+  it('refuses a digital upload stored as an image', async () => {
+    fetch.mockResolvedValue(
+      Response.json(
+        { data: { kind: 'image', id: imageId, url: 'https://x.test/u' } },
+        { status: 201 },
+      ),
+    );
+
+    await expect(uploadDigitalFile(new File(['x'], 'x.pdf'))).rejects.toThrow('as an image');
+  });
+
+  it('imports license keys', async () => {
+    const imported = { added: 2, skipped: 0, available: 12, low: false };
+    fetch.mockResolvedValue(Response.json({ data: imported }, { status: 201 }));
+
+    await expect(importLicenseKeys(product.id, ['A', 'B'])).resolves.toEqual(imported);
+    expect(new URL(lastRequest().url).pathname).toBe(
+      `/api/v1/admin/products/${product.id}/license-keys`,
+    );
+    expect(await lastRequest().json()).toEqual({ keys: ['A', 'B'] });
   });
 });

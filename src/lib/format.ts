@@ -62,3 +62,16 @@ export function formatPhone(e164: string): string {
   if (e164.startsWith('+62')) return `0${e164.slice(3)}`;
   return e164;
 }
+
+const KIBIBYTE = 1024;
+const MEBIBYTE = KIBIBYTE * KIBIBYTE;
+
+/** A file's size, as file managers show it: `850 kB`, `12,4 MB` (1 MB = 1024 × 1024 bytes). */
+export function formatFileSize(bytes: number, locale: Locale): string {
+  const isLarge = bytes >= MEBIBYTE;
+  return new Intl.NumberFormat(INTL_LOCALES[locale], {
+    style: 'unit',
+    unit: isLarge ? 'megabyte' : 'kilobyte',
+    maximumFractionDigits: isLarge ? 1 : 0,
+  }).format(Math.max(bytes / (isLarge ? MEBIBYTE : KIBIBYTE), isLarge ? 0 : 1));
+}

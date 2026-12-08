@@ -10,7 +10,9 @@ import { formatDate } from '@/lib/format';
 
 import { useProduct } from '../hooks/useProducts';
 import { BackToProducts } from './BackToProducts';
+import { DigitalFilesEditor } from './DigitalFilesEditor';
 import { ImagesEditor } from './ImagesEditor';
+import { LicenseKeysEditor } from './LicenseKeysEditor';
 import { OptionsEditor } from './OptionsEditor';
 import { ProductForm } from './ProductForm';
 import { ProductStatusBadge } from './ProductStatusBadge';
@@ -49,6 +51,8 @@ export function ProductEditor({ id }: ProductEditorProps) {
       <ImagesEditor product={product} />
       <OptionsEditor key={`options-${product.id}`} product={product} />
       <VariantSections product={product} />
+      {product.digitalDelivery === 'file' ? <DigitalFilesEditor product={product} /> : null}
+      {product.digitalDelivery === 'license_key' ? <LicenseKeysEditor product={product} /> : null}
     </div>
   );
 }

@@ -67,3 +67,12 @@ export const IMAGE_TYPES = [
 ] as const;
 /** Screen readers read alt text aloud; longer descriptions belong in the product text. */
 export const ALT_TEXT_MAX_LENGTH = 150;
+
+/** Files per digital product, e.g. an e-book as PDF and EPUB, each up to 100 MB. */
+export const MAX_DIGITAL_FILES = 5;
+export const MAX_DIGITAL_FILE_MB = 100;
+export const MAX_DIGITAL_FILE_BYTES = MAX_DIGITAL_FILE_MB * 1024 * 1024;
+export const FILENAME_MAX_LENGTH = 255;
+/** License keys: one per line, up to 1000 per import, each up to 200 characters. */
+export const MAX_KEYS_PER_IMPORT = 1000;
+export const LICENSE_KEY_MAX_LENGTH = 200;
