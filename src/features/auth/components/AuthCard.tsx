@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 
 type AuthCardProps = {
   title: string;
@@ -13,9 +13,8 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>
-          <h1 className="text-2xl">{title}</h1>
-        </CardTitle>
+        {/* The page's only heading, so an <h1> in place of CardTitle's <h3> (headings can't nest). */}
+        <h1 className="text-2xl leading-none">{title}</h1>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
