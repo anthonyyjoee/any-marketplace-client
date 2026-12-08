@@ -51,3 +51,19 @@ export const productKeys = {
   list: (query: ProductListQuery) => [...productKeys.lists(), query] as const,
   detail: (id: string) => [...productKeys.all, 'detail', id] as const,
 };
+
+/** Images per product; the first one is the main image in lists and search results. */
+export const MAX_IMAGES = 10;
+export const MAX_IMAGE_MB = 10;
+export const MAX_IMAGE_BYTES = MAX_IMAGE_MB * 1024 * 1024;
+/** What the API turns into WebP; HEIC covers iPhone photos. */
+export const IMAGE_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/avif',
+  'image/heic',
+  'image/heif',
+] as const;
+/** Screen readers read alt text aloud; longer descriptions belong in the product text. */
+export const ALT_TEXT_MAX_LENGTH = 150;

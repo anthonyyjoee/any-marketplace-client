@@ -325,6 +325,38 @@
         "save": "Save",
         "saving": "Saving…",
         "saved": "Saved."
+      },
+      "images": {
+        "title": "Images",
+        "description": "Up to {max} images. The first one is the main image in lists and search results. Drag an image or use the arrow buttons to change the order.",
+        "none": "No images yet.",
+        "upload": "Upload images",
+        "uploading": "Uploading {done} of {total}…",
+        "full": "This product already has {max} images.",
+        "tooMany": "A product has at most {max} images; the rest weren't uploaded.",
+        "failed": "{name}: {reason}",
+        "problems": {
+          "tooBig": "{name}: larger than {max} MB.",
+          "wrongType": "{name}: not a JPEG, PNG, WebP, AVIF or HEIC image."
+        },
+        "main": "Main image",
+        "position": "Image {position} of {total}",
+        "moveEarlier": "Move image {position} earlier",
+        "moveLater": "Move image {position} later",
+        "delete": "Delete image {position}",
+        "moved": "Image moved to position {position}.",
+        "altFormLabel": "Alt text of image {position}",
+        "alt": "Alt text",
+        "altHint": "Describe the image for screen readers. Leave empty to use the product name.",
+        "saveAlt": "Save text",
+        "saving": "Saving…",
+        "saved": "Saved.",
+        "deleteDialog": {
+          "title": "Delete this image?",
+          "description": "The image is removed from the product and can't be brought back.",
+          "confirm": "Delete",
+          "deleting": "Deleting…"
+        }
       }
     }
   }

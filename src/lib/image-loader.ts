@@ -15,7 +15,7 @@ export function pickImageWidth(requested: number): number {
 
 /**
  * next/image loader for images stored in R2. The API returns each image as a base URL without a
- * size, e.g. https://images.example.com/products/<id>/<imageId>, and the files are stored as
+ * size, e.g. https://images.example.com/uploads/<uploadId>, and the files are stored as
  * `<base>-<width>.webp`. Local files (/brand/logo.svg) are served as they are.
  */
 export default function r2ImageLoader({ src, width }: ImageLoaderProps): string {

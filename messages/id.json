@@ -325,6 +325,38 @@
         "save": "Simpan",
         "saving": "Menyimpan…",
         "saved": "Tersimpan."
+      },
+      "images": {
+        "title": "Gambar",
+        "description": "Maks. {max} gambar. Gambar pertama menjadi gambar utama di daftar dan hasil pencarian. Seret gambar atau pakai tombol panah untuk mengubah urutan.",
+        "none": "Belum ada gambar.",
+        "upload": "Unggah gambar",
+        "uploading": "Mengunggah {done} dari {total}…",
+        "full": "Produk ini sudah punya {max} gambar.",
+        "tooMany": "Satu produk maksimal {max} gambar; sisanya tidak diunggah.",
+        "failed": "{name}: {reason}",
+        "problems": {
+          "tooBig": "{name}: lebih dari {max} MB.",
+          "wrongType": "{name}: bukan gambar JPEG, PNG, WebP, AVIF, atau HEIC."
+        },
+        "main": "Gambar utama",
+        "position": "Gambar {position} dari {total}",
+        "moveEarlier": "Pindahkan gambar {position} ke depan",
+        "moveLater": "Pindahkan gambar {position} ke belakang",
+        "delete": "Hapus gambar {position}",
+        "moved": "Gambar dipindahkan ke posisi {position}.",
+        "altFormLabel": "Teks alternatif gambar {position}",
+        "alt": "Teks alternatif",
+        "altHint": "Jelaskan isi gambar untuk pembaca layar. Kosongkan untuk memakai nama produk.",
+        "saveAlt": "Simpan teks",
+        "saving": "Menyimpan…",
+        "saved": "Tersimpan.",
+        "deleteDialog": {
+          "title": "Hapus gambar ini?",
+          "description": "Gambar dihapus dari produk dan tidak bisa dikembalikan.",
+          "confirm": "Hapus",
+          "deleting": "Menghapus…"
+        }
       }
     }
   }

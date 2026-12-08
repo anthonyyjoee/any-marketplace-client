@@ -10,6 +10,7 @@ import { formatDate } from '@/lib/format';
 
 import { useProduct } from '../hooks/useProducts';
 import { BackToProducts } from './BackToProducts';
+import { ImagesEditor } from './ImagesEditor';
 import { OptionsEditor } from './OptionsEditor';
 import { ProductForm } from './ProductForm';
 import { ProductStatusBadge } from './ProductStatusBadge';
@@ -45,6 +46,7 @@ export function ProductEditor({ id }: ProductEditorProps) {
         actions={<ProductStatusBadge status={product.status} />}
       />
       <ProductForm key={product.id} product={product} />
+      <ImagesEditor product={product} />
       <OptionsEditor key={`options-${product.id}`} product={product} />
       <VariantSections product={product} />
     </div>
