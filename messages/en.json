@@ -142,7 +142,9 @@
         "wholeNumber": "Enter a whole number, e.g. 150000.",
         "tooLarge": "Use at most {max, number}.",
         "compareAtTooLow": "The compare-at price must be higher than the price.",
-        "skuFormat": "Use letters, digits, dots, dashes or underscores, e.g. GAYO-250."
+        "skuFormat": "Use letters, digits, dots, dashes or underscores, e.g. GAYO-250.",
+        "positive": "Must be more than 0.",
+        "duplicate": "This value is already in the option."
       }
     },
     "categories": {
@@ -237,7 +239,8 @@
         "saving": "Saving…",
         "saved": "Saved.",
         "inactive": "Switched off",
-        "stockChanged": "The stock just changed to {stock}, perhaps because of an order. Check it and save again."
+        "stockChanged": "The stock just changed to {stock}, perhaps because of an order. Check it and save again.",
+        "sectionDescription": "Every price and stock change is recorded in the audit log."
       },
       "new": "New product",
       "delivery": {
@@ -296,6 +299,32 @@
         "save": "Save changes",
         "saving": "Saving…",
         "saved": "Changes saved."
+      },
+      "options": {
+        "title": "Options",
+        "description": "Such as size or grind. Every combination of values is a variant; variants whose combination remains keep their SKU, price and stock.",
+        "none": "This product has no options yet, so it has a single variant.",
+        "optionNumber": "Option {number}",
+        "valueNumber": "Value {number}",
+        "name": "Option name",
+        "addOption": "Add option",
+        "addValue": "Add a value to {name}",
+        "removeOption": "Remove option {name}",
+        "removeValue": "Remove {value} from {name}",
+        "variantCount": "Makes {count, plural, one {# variant} other {# variants}}.",
+        "tooManyVariants": "These options make {count} variants; the most is {max}. Remove some values.",
+        "save": "Save options",
+        "saving": "Saving…",
+        "saved": "Options saved; the variants are updated."
+      },
+      "variants": {
+        "title": "Variants",
+        "description": "{count, plural, one {# variant} other {# variants}}. Each one's SKU, weight and size.",
+        "isActive": "On sale",
+        "isActiveHint": "Variants that aren't on sale stay listed but can't be bought.",
+        "save": "Save",
+        "saving": "Saving…",
+        "saved": "Saved."
       }
     }
   }

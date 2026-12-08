@@ -3,7 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setAccessTokenProvider } from '@/lib/api/browser';
 
-import { fetchProduct, fetchProducts, setVariantPrice, setVariantStock } from './products.api';
+import {
+  fetchProduct,
+  fetchProducts,
+  setProductOptions,
+  setVariantPrice,
+  setVariantStock,
+  updateVariant,
+} from './products.api';
 import { buildListItem, buildProduct } from './products.fixtures';
 
 const fetch = vi.fn<(request: Request) => Promise<Response>>();
@@ -69,5 +76,22 @@ describe('products.api', () => {
     expect(lastRequest().method).toBe('PUT');
     expect(new URL(lastRequest().url).pathname).toBe(`${variantPath}/stock`);
     expect(await lastRequest().json()).toEqual({ stock: 5, expectedStock: 12 });
+  });
+
+  it('sets the options and edits a variant', async () => {
+    fetch.mockImplementation(() => Promise.resolve(Response.json({ data: product })));
+
+    await setProductOptions(product.id, []);
+    expect(lastRequest().method).toBe('PUT');
+    expect(new URL(lastRequest().url).pathname).toBe(
+      `/api/v1/admin/products/${product.id}/options`,
+    );
+    expect(await lastRequest().json()).toEqual({ options: [] });
+
+    await updateVariant(ref, { isActive: false });
+    expect(lastRequest().method).toBe('PATCH');
+    expect(new URL(lastRequest().url).pathname).toBe(
+      `/api/v1/admin/products/${product.id}/variants/${ref.variantId}`,
+    );
   });
 });

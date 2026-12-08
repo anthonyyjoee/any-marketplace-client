@@ -28,6 +28,11 @@ type JsonBody<Path extends keyof paths, Method extends 'post' | 'patch' | 'put'>
 
 export type CreateProductBody = JsonBody<'/api/v1/admin/products', 'post'>;
 export type UpdateProductBody = JsonBody<'/api/v1/admin/products/{id}', 'patch'>;
+export type UpdateVariantBody = JsonBody<
+  '/api/v1/admin/products/{id}/variants/{variantId}',
+  'patch'
+>;
+type SetOptionsBody = JsonBody<'/api/v1/admin/products/{id}/options', 'put'>;
 
 export async function fetchProducts(query: ProductListQuery): Promise<ProductPage> {
   return unwrap(browserApi.GET(PATH, { params: { query } }));
@@ -73,6 +78,34 @@ export async function setVariantStock(
 ): Promise<AdminProduct> {
   const { data } = await unwrap(
     browserApi.PUT(`${VARIANT_PATH}/stock`, { params: variantParams(ref), body }),
+  );
+  return data;
+}
+
+/**
+ * Replaces the product's options; the API makes one variant per combination, keeping the SKU,
+ * price and stock of variants whose combination remains. Returns the product.
+ */
+export async function setProductOptions(
+  productId: string,
+  options: SetOptionsBody['options'],
+): Promise<AdminProduct> {
+  const { data } = await unwrap(
+    browserApi.PUT(`${ID_PATH}/options`, {
+      params: { path: { id: productId } },
+      body: { options },
+    }),
+  );
+  return data;
+}
+
+/** Changes a variant's SKU, weight, size or on-sale switch; returns the product. */
+export async function updateVariant(
+  ref: VariantRef,
+  body: UpdateVariantBody,
+): Promise<AdminProduct> {
+  const { data } = await unwrap(
+    browserApi.PATCH(VARIANT_PATH, { params: variantParams(ref), body }),
   );
   return data;
 }

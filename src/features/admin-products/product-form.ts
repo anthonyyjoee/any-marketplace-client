@@ -40,7 +40,8 @@ export const skuField = z
   .max(SKU_MAX_LENGTH, 'tooLong')
   .regex(SKU_PATTERN, 'skuFormat');
 
-const centimetres = optionalWholeNumber(MAX_DIMENSION_CM);
+export const centimetres = optionalWholeNumber(MAX_DIMENSION_CM, { positive: true });
+export const grams = wholeNumber(MAX_WEIGHT_G, { positive: true });
 
 /** The first variant, created with the product; physical ones need a weight for shipping. */
 function firstVariant(type: ProductType) {
@@ -52,7 +53,7 @@ function firstVariant(type: ProductType) {
       price: wholeNumber(MAX_PRICE),
       compareAtPrice: optionalWholeNumber(MAX_PRICE),
       stock: isPhysical ? wholeNumber(MAX_STOCK) : z.string().transform(() => 0),
-      weightG: isPhysical ? wholeNumber(MAX_WEIGHT_G) : skip,
+      weightG: isPhysical ? grams : skip,
       lengthCm: isPhysical ? centimetres : skip,
       widthCm: isPhysical ? centimetres : skip,
       heightCm: isPhysical ? centimetres : skip,

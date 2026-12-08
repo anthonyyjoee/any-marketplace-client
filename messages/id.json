@@ -142,7 +142,9 @@
         "wholeNumber": "Masukkan angka bulat tanpa koma, mis. 150000.",
         "tooLarge": "Maksimal {max, number}.",
         "compareAtTooLow": "Harga coret harus lebih tinggi dari harga.",
-        "skuFormat": "Gunakan huruf, angka, titik, tanda hubung, atau garis bawah, mis. KOPI-250."
+        "skuFormat": "Gunakan huruf, angka, titik, tanda hubung, atau garis bawah, mis. KOPI-250.",
+        "positive": "Harus lebih dari 0.",
+        "duplicate": "Nilai ini sudah ada di opsi yang sama."
       }
     },
     "categories": {
@@ -237,7 +239,8 @@
         "saving": "Menyimpan…",
         "saved": "Tersimpan.",
         "inactive": "Nonaktif",
-        "stockChanged": "Stok baru saja berubah menjadi {stock}, mungkin karena ada pesanan. Periksa lalu simpan lagi."
+        "stockChanged": "Stok baru saja berubah menjadi {stock}, mungkin karena ada pesanan. Periksa lalu simpan lagi.",
+        "sectionDescription": "Setiap perubahan harga dan stok tercatat di log audit."
       },
       "new": "Produk baru",
       "delivery": {
@@ -296,6 +299,32 @@
         "save": "Simpan perubahan",
         "saving": "Menyimpan…",
         "saved": "Perubahan tersimpan."
+      },
+      "options": {
+        "title": "Opsi",
+        "description": "Mis. ukuran atau gilingan. Setiap kombinasi nilai menjadi satu varian; varian yang kombinasinya tetap ada menyimpan SKU, harga, dan stoknya.",
+        "none": "Produk ini belum punya opsi, jadi hanya punya satu varian.",
+        "optionNumber": "Opsi {number}",
+        "valueNumber": "Nilai {number}",
+        "name": "Nama opsi",
+        "addOption": "Tambah opsi",
+        "addValue": "Tambah nilai untuk {name}",
+        "removeOption": "Hapus opsi {name}",
+        "removeValue": "Hapus {value} dari {name}",
+        "variantCount": "Menghasilkan {count} varian.",
+        "tooManyVariants": "Opsi ini menghasilkan {count} varian; maksimal {max}. Kurangi nilainya.",
+        "save": "Simpan opsi",
+        "saving": "Menyimpan…",
+        "saved": "Opsi tersimpan; varian sudah diperbarui."
+      },
+      "variants": {
+        "title": "Varian",
+        "description": "{count} varian. SKU, berat, dan ukuran tiap varian.",
+        "isActive": "Dijual",
+        "isActiveHint": "Varian yang tidak dijual tetap tampil, tetapi tidak bisa dibeli.",
+        "save": "Simpan",
+        "saving": "Menyimpan…",
+        "saved": "Tersimpan."
       }
     }
   }
