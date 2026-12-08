@@ -38,4 +38,22 @@ describe('toFormErrors', () => {
 
     expect(toFormErrors(error)).toEqual({ fields: {}, form: 'errors.VALIDATION_ERROR' });
   });
+
+  it('shows a taken slug or SKU next to the field that holds it', () => {
+    const error = new ApiError(409, {
+      error: {
+        code: 'SLUG_TAKEN',
+        message: 'Another category uses this slug',
+        details: [{ path: 'body.slug.en', message: 'Already used by another category' }],
+      },
+    });
+
+    expect(toFormErrors(error)).toEqual({ fields: { 'slug.en': 'errors.SLUG_TAKEN' } });
+  });
+
+  it('reports a taken slug on the whole form when the API cannot say which one', () => {
+    const error = new ApiError(409, { error: { code: 'SLUG_TAKEN', message: 'Just taken' } });
+
+    expect(toFormErrors(error)).toEqual({ fields: {}, form: 'errors.SLUG_TAKEN' });
+  });
 });
