@@ -107,7 +107,7 @@ describe('GoogleSignIn', () => {
 });
 
 describe('AuthCard', () => {
-  it('renders the title as the page heading, with the footer', () => {
+  it('renders the title as the only heading, with the footer', () => {
     render(
       <AuthCard
         title="Sign in"
@@ -117,7 +117,10 @@ describe('AuthCard', () => {
         <form />
       </AuthCard>,
     );
-    expect(screen.getByRole('heading', { level: 1, name: 'Sign in' })).toBeInTheDocument();
+    // One heading only: a heading nested in another is invalid HTML and breaks hydration.
+    expect(screen.getAllByRole('heading')).toEqual([
+      screen.getByRole('heading', { level: 1, name: 'Sign in' }),
+    ]);
     expect(screen.getByRole('link', { name: 'Create one' })).toBeInTheDocument();
   });
 });
