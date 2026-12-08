@@ -225,7 +225,9 @@
         "notTracked": "Tanpa stok"
       },
       "actions": {
-        "inventory": "Ubah harga dan stok {name}"
+        "inventory": "Ubah harga dan stok {name}",
+        "duplicate": "Duplikat {name}",
+        "archive": "Arsipkan {name}"
       },
       "inventory": {
         "title": "Harga dan stok",
@@ -393,6 +395,13 @@
         "import": "Impor kunci",
         "importing": "Mengimpor…",
         "imported": "{added} kunci ditambahkan, {skipped} dilewati (ganda atau sudah ada). Tersedia: {available}."
+      },
+      "duplicateFailed": "Gagal menduplikat {name}: {reason}",
+      "archiveDialog": {
+        "title": "Arsipkan produk ini?",
+        "description": "{name} disembunyikan dari toko dan dari daftar ini. Untuk mengembalikannya, saring dengan status Diarsipkan, buka produknya, lalu ubah statusnya ke Draf atau Aktif.",
+        "confirm": "Arsipkan",
+        "archiving": "Mengarsipkan…"
       }
     }
   }

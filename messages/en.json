@@ -225,7 +225,9 @@
         "notTracked": "Not tracked"
       },
       "actions": {
-        "inventory": "Edit price and stock of {name}"
+        "inventory": "Edit price and stock of {name}",
+        "duplicate": "Duplicate {name}",
+        "archive": "Archive {name}"
       },
       "inventory": {
         "title": "Price and stock",
@@ -393,6 +395,13 @@
         "import": "Import keys",
         "importing": "Importing…",
         "imported": "{added, plural, one {# key} other {# keys}} added, {skipped} skipped (repeated or already in a pool). Available: {available}."
+      },
+      "duplicateFailed": "Couldn't duplicate {name}: {reason}",
+      "archiveDialog": {
+        "title": "Archive this product?",
+        "description": "{name} is hidden from the store and from this list. To bring it back, filter by Archived, open it and set its status to Draft or Active.",
+        "confirm": "Archive",
+        "archiving": "Archiving…"
       }
     }
   }
