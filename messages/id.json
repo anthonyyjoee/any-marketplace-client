@@ -114,7 +114,8 @@
     "nav": {
       "label": "Menu admin",
       "home": "Beranda",
-      "categories": "Kategori"
+      "categories": "Kategori",
+      "products": "Produk"
     },
     "shell": {
       "skipToContent": "Langsung ke konten",
@@ -137,7 +138,10 @@
       "validation": {
         "required": "Wajib diisi.",
         "tooLong": "Maksimal {max} karakter.",
-        "slugFormat": "Gunakan huruf kecil, angka, dan satu tanda hubung di antara kata, mis. kopi-arabika."
+        "slugFormat": "Gunakan huruf kecil, angka, dan satu tanda hubung di antara kata, mis. kopi-arabika.",
+        "wholeNumber": "Masukkan angka bulat tanpa koma, mis. 150000.",
+        "tooLarge": "Maksimal {max, number}.",
+        "compareAtTooLow": "Harga coret harus lebih tinggi dari harga."
       }
     },
     "categories": {
@@ -183,6 +187,56 @@
         "inUse": "Kategori ini masih berisi {products} produk dan {subcategories} subkategori. Pindahkan atau hapus dulu isinya.",
         "confirm": "Hapus",
         "deleting": "Menghapus…"
+      }
+    },
+    "products": {
+      "metaTitle": "Produk",
+      "title": "Produk",
+      "description": "Kelola katalog, harga, dan stok toko.",
+      "search": "Cari nama atau SKU",
+      "filters": {
+        "status": "Status",
+        "allStatuses": "Semua kecuali arsip",
+        "type": "Jenis",
+        "allTypes": "Semua jenis"
+      },
+      "status": {
+        "draft": "Draf",
+        "active": "Aktif",
+        "archived": "Diarsipkan"
+      },
+      "type": {
+        "physical": "Fisik",
+        "digital": "Digital"
+      },
+      "table": {
+        "caption": "Daftar produk",
+        "product": "Produk",
+        "price": "Harga",
+        "stock": "Stok",
+        "updated": "Diubah",
+        "actions": "Aksi",
+        "empty": "Tidak ada produk yang cocok.",
+        "priceRange": "{min} – {max}",
+        "variants": "{count} varian",
+        "notTracked": "Tanpa stok"
+      },
+      "actions": {
+        "inventory": "Ubah harga dan stok {name}"
+      },
+      "inventory": {
+        "title": "Harga dan stok",
+        "description": "{name}. Setiap perubahan tercatat di log audit.",
+        "loading": "Memuat varian…",
+        "price": "Harga (Rp)",
+        "compareAtPrice": "Harga coret (Rp)",
+        "compareAtHint": "Kosongkan jika tidak ada diskon.",
+        "stock": "Stok",
+        "save": "Simpan",
+        "saving": "Menyimpan…",
+        "saved": "Tersimpan.",
+        "inactive": "Nonaktif",
+        "stockChanged": "Stok baru saja berubah menjadi {stock}, mungkin karena ada pesanan. Periksa lalu simpan lagi."
       }
     }
   }

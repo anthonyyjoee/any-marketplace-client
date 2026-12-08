@@ -114,7 +114,8 @@
     "nav": {
       "label": "Admin menu",
       "home": "Home",
-      "categories": "Categories"
+      "categories": "Categories",
+      "products": "Products"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -137,7 +138,10 @@
       "validation": {
         "required": "This field is required.",
         "tooLong": "Use at most {max} characters.",
-        "slugFormat": "Use lowercase letters, digits and single hyphens between words, e.g. arabica-coffee."
+        "slugFormat": "Use lowercase letters, digits and single hyphens between words, e.g. arabica-coffee.",
+        "wholeNumber": "Enter a whole number, e.g. 150000.",
+        "tooLarge": "Use at most {max, number}.",
+        "compareAtTooLow": "The compare-at price must be higher than the price."
       }
     },
     "categories": {
@@ -183,6 +187,56 @@
         "inUse": "It still has {products, plural, one {# product} other {# products}} and {subcategories, plural, one {# subcategory} other {# subcategories}}. Move or delete them first.",
         "confirm": "Delete",
         "deleting": "Deleting…"
+      }
+    },
+    "products": {
+      "metaTitle": "Products",
+      "title": "Products",
+      "description": "Manage the store's catalogue, prices and stock.",
+      "search": "Search name or SKU",
+      "filters": {
+        "status": "Status",
+        "allStatuses": "All but archived",
+        "type": "Type",
+        "allTypes": "All types"
+      },
+      "status": {
+        "draft": "Draft",
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "type": {
+        "physical": "Physical",
+        "digital": "Digital"
+      },
+      "table": {
+        "caption": "Products",
+        "product": "Product",
+        "price": "Price",
+        "stock": "Stock",
+        "updated": "Updated",
+        "actions": "Actions",
+        "empty": "No products match.",
+        "priceRange": "{min} – {max}",
+        "variants": "{count, plural, one {# variant} other {# variants}}",
+        "notTracked": "Not tracked"
+      },
+      "actions": {
+        "inventory": "Edit price and stock of {name}"
+      },
+      "inventory": {
+        "title": "Price and stock",
+        "description": "{name}. Every change is recorded in the audit log.",
+        "loading": "Loading variants…",
+        "price": "Price (Rp)",
+        "compareAtPrice": "Compare-at price (Rp)",
+        "compareAtHint": "Leave empty when there's no discount.",
+        "stock": "Stock",
+        "save": "Save",
+        "saving": "Saving…",
+        "saved": "Saved.",
+        "inactive": "Switched off",
+        "stockChanged": "The stock just changed to {stock}, perhaps because of an order. Check it and save again."
       }
     }
   }
