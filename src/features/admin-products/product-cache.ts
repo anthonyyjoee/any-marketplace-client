@@ -11,3 +11,11 @@ export function storeProduct(queryClient: QueryClient, product: AdminProduct): P
   queryClient.setQueryData(productKeys.detail(product.id), product);
   return queryClient.invalidateQueries({ queryKey: productKeys.lists() });
 }
+
+/** After a write that answers without the product (a delete): fetch it and the lists again. */
+export async function refreshProduct(queryClient: QueryClient, id: string): Promise<void> {
+  await Promise.all([
+    queryClient.invalidateQueries({ queryKey: productKeys.detail(id) }),
+    queryClient.invalidateQueries({ queryKey: productKeys.lists() }),
+  ]);
+}
