@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
+import { optionalWholeNumber, wholeNumber } from '@/features/admin-shell';
 import { ApiError } from '@/lib/api/api-error';
 
 import { MAX_PRICE, MAX_STOCK } from './admin-products.constants';
-import { optionalWholeNumber, wholeNumber } from './number-field';
 import type { AdminVariant } from './products.api';
 
 const price = wholeNumber(MAX_PRICE);

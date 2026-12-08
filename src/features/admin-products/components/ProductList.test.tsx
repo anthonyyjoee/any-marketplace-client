@@ -56,6 +56,14 @@ describe('ProductList', () => {
     expect(ebookRow).toHaveTextContent('Draft');
     expect(ebookRow).toHaveTextContent('Not tracked');
     expect(screen.getByText('Page 1 of 1 · 2 items')).toBeInTheDocument();
+    expect(within(coffeeRow).getByRole('link', { name: 'Kopi Gayo' })).toHaveAttribute(
+      'href',
+      `/admin/products/${coffee.id}`,
+    );
+    expect(screen.getByRole('link', { name: 'New product' })).toHaveAttribute(
+      'href',
+      '/admin/products/new',
+    );
   });
 
   it('asks the API for the search, filters, sort and page in the URL', async () => {

@@ -141,7 +141,8 @@
         "slugFormat": "Use lowercase letters, digits and single hyphens between words, e.g. arabica-coffee.",
         "wholeNumber": "Enter a whole number, e.g. 150000.",
         "tooLarge": "Use at most {max, number}.",
-        "compareAtTooLow": "The compare-at price must be higher than the price."
+        "compareAtTooLow": "The compare-at price must be higher than the price.",
+        "skuFormat": "Use letters, digits, dots, dashes or underscores, e.g. GAYO-250."
       }
     },
     "categories": {
@@ -237,6 +238,64 @@
         "saved": "Saved.",
         "inactive": "Switched off",
         "stockChanged": "The stock just changed to {stock}, perhaps because of an order. Check it and save again."
+      },
+      "new": "New product",
+      "delivery": {
+        "file": "Downloadable file",
+        "license_key": "License key"
+      },
+      "create": {
+        "metaTitle": "New product",
+        "title": "New product",
+        "description": "Start with the basics. Options, more variants, images and files are added once the product exists."
+      },
+      "editor": {
+        "metaTitle": "Edit product",
+        "back": "All products",
+        "loading": "Loading the product…",
+        "updated": "Last updated {date}"
+      },
+      "form": {
+        "sections": {
+          "details": "Details",
+          "settings": "Settings",
+          "firstVariant": "Price and stock"
+        },
+        "firstVariantHint": "For the first variant. Sizes, colours and other options can be added later.",
+        "name": "Name",
+        "slug": "Slug",
+        "slugHint": "Part of the product page's address, e.g. gayo-coffee.",
+        "slugEditHint": "Changing a slug changes the product page's address.",
+        "description": "Description",
+        "seoTitle": "SEO title",
+        "seoTitleHint": "The title in search results, up to {max} characters. Leave empty to use the product name.",
+        "seoDescription": "SEO description",
+        "seoDescriptionHint": "The summary in search results, up to {max} characters.",
+        "type": "Product type",
+        "typeHint": "Can't be changed once the product is created.",
+        "delivery": "Delivery",
+        "deliveryChoose": "Choose how it's delivered",
+        "status": "Status",
+        "statusHint": "Draft products aren't shown in the store.",
+        "archivedHint": "This product is archived. Choose draft or active to bring it back.",
+        "category": "Category",
+        "noCategory": "No category",
+        "sku": "SKU",
+        "skuHint": "A unique stock code, e.g. GAYO-250.",
+        "price": "Price (Rp)",
+        "compareAtPrice": "Compare-at price (Rp)",
+        "compareAtHint": "Leave empty when there's no discount.",
+        "stock": "Stock",
+        "weight": "Weight (grams)",
+        "weightHint": "Used to work out shipping costs.",
+        "lengthCm": "Length (cm)",
+        "widthCm": "Width (cm)",
+        "heightCm": "Height (cm)",
+        "create": "Create product",
+        "creating": "Creating…",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "saved": "Changes saved."
       }
     }
   }

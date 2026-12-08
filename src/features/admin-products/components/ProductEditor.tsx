@@ -1,0 +1,48 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+
+import { FormAlert } from '@/components/ui/form-alert';
+import { ADMIN_LOCALE } from '@/config/admin';
+import { PageHeader } from '@/features/admin-shell';
+import { errorMessageKey } from '@/lib/api/error-messages';
+import { formatDate } from '@/lib/format';
+
+import { useProduct } from '../hooks/useProducts';
+import { BackToProducts } from './BackToProducts';
+import { ProductForm } from './ProductForm';
+import { ProductStatusBadge } from './ProductStatusBadge';
+
+type ProductEditorProps = { id: string };
+
+/** A product's page: its details, and the sections for its variants, images and files. */
+export function ProductEditor({ id }: ProductEditorProps) {
+  const t = useTranslations('admin.products.editor');
+  const messages = useTranslations();
+  const { data: product, error } = useProduct(id);
+
+  if (!product) {
+    return (
+      <div className="flex flex-col gap-6">
+        <BackToProducts />
+        {error ? (
+          <FormAlert>{messages(errorMessageKey(error))}</FormAlert>
+        ) : (
+          <p className="text-muted-foreground">{t('loading')}</p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <BackToProducts />
+      <PageHeader
+        title={product.name.id}
+        description={t('updated', { date: formatDate(product.updatedAt, ADMIN_LOCALE) })}
+        actions={<ProductStatusBadge status={product.status} />}
+      />
+      <ProductForm key={product.id} product={product} />
+    </div>
+  );
+}

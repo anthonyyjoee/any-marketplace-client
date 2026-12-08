@@ -141,7 +141,8 @@
         "slugFormat": "Gunakan huruf kecil, angka, dan satu tanda hubung di antara kata, mis. kopi-arabika.",
         "wholeNumber": "Masukkan angka bulat tanpa koma, mis. 150000.",
         "tooLarge": "Maksimal {max, number}.",
-        "compareAtTooLow": "Harga coret harus lebih tinggi dari harga."
+        "compareAtTooLow": "Harga coret harus lebih tinggi dari harga.",
+        "skuFormat": "Gunakan huruf, angka, titik, tanda hubung, atau garis bawah, mis. KOPI-250."
       }
     },
     "categories": {
@@ -237,6 +238,64 @@
         "saved": "Tersimpan.",
         "inactive": "Nonaktif",
         "stockChanged": "Stok baru saja berubah menjadi {stock}, mungkin karena ada pesanan. Periksa lalu simpan lagi."
+      },
+      "new": "Produk baru",
+      "delivery": {
+        "file": "File unduhan",
+        "license_key": "Kunci lisensi"
+      },
+      "create": {
+        "metaTitle": "Produk baru",
+        "title": "Produk baru",
+        "description": "Isi detail dasar dulu. Opsi, varian lain, gambar, dan file ditambahkan setelah produk dibuat."
+      },
+      "editor": {
+        "metaTitle": "Ubah produk",
+        "back": "Semua produk",
+        "loading": "Memuat produk…",
+        "updated": "Terakhir diubah {date}"
+      },
+      "form": {
+        "sections": {
+          "details": "Detail",
+          "settings": "Pengaturan",
+          "firstVariant": "Harga dan stok"
+        },
+        "firstVariantHint": "Untuk varian pertama. Ukuran, warna, dan opsi lain bisa ditambahkan nanti.",
+        "name": "Nama",
+        "slug": "Slug",
+        "slugHint": "Bagian dari alamat halaman produk, mis. kopi-gayo.",
+        "slugEditHint": "Mengubah slug mengubah alamat halaman produk.",
+        "description": "Deskripsi",
+        "seoTitle": "Judul SEO",
+        "seoTitleHint": "Judul di hasil pencarian, maks. {max} karakter. Kosongkan untuk memakai nama produk.",
+        "seoDescription": "Deskripsi SEO",
+        "seoDescriptionHint": "Ringkasan di hasil pencarian, maks. {max} karakter.",
+        "type": "Jenis produk",
+        "typeHint": "Tidak bisa diubah setelah produk dibuat.",
+        "delivery": "Cara pengiriman",
+        "deliveryChoose": "Pilih cara pengiriman",
+        "status": "Status",
+        "statusHint": "Produk draf tidak tampil di toko.",
+        "archivedHint": "Produk ini diarsipkan. Pilih draf atau aktif untuk mengembalikannya.",
+        "category": "Kategori",
+        "noCategory": "Tanpa kategori",
+        "sku": "SKU",
+        "skuHint": "Kode unik untuk stok, mis. KOPI-GAYO-250.",
+        "price": "Harga (Rp)",
+        "compareAtPrice": "Harga coret (Rp)",
+        "compareAtHint": "Kosongkan jika tidak ada diskon.",
+        "stock": "Stok",
+        "weight": "Berat (gram)",
+        "weightHint": "Untuk menghitung ongkos kirim.",
+        "lengthCm": "Panjang (cm)",
+        "widthCm": "Lebar (cm)",
+        "heightCm": "Tinggi (cm)",
+        "create": "Buat produk",
+        "creating": "Membuat…",
+        "save": "Simpan perubahan",
+        "saving": "Menyimpan…",
+        "saved": "Perubahan tersimpan."
       }
     }
   }
