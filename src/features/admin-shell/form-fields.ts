@@ -30,19 +30,23 @@ export const slugField = z
 const SEPARATORS = /[.\s]/g;
 const DIGITS = /^\d+$/;
 
-type ParseResult = { value: number | null } | { problem: 'wholeNumber' | 'tooLarge' };
+type NumberProblem = 'wholeNumber' | 'tooLarge' | 'positive';
+type ParseResult = { value: number | null } | { problem: NumberProblem };
 
-function parseWholeNumber(text: string, max: number): ParseResult {
+function parseWholeNumber(text: string, max: number, isPositive: boolean): ParseResult {
   const digits = text.replace(SEPARATORS, '');
   if (digits === '') return { value: null };
   if (!DIGITS.test(digits)) return { problem: 'wholeNumber' };
   const value = Number(digits);
-  return value > max ? { problem: 'tooLarge' } : { value };
+  if (value > max) return { problem: 'tooLarge' };
+  return isPositive && value === 0 ? { problem: 'positive' } : { value };
 }
 
-function numberField(max: number, isOptional: boolean) {
+type NumberFieldOptions = { isOptional: boolean; isPositive: boolean };
+
+function numberField(max: number, { isOptional, isPositive }: NumberFieldOptions) {
   return z.string().transform((text, context) => {
-    const result = parseWholeNumber(text, max);
+    const result = parseWholeNumber(text, max, isPositive);
     if ('problem' in result) {
       context.addIssue({ code: 'custom', message: result.problem });
       return z.NEVER;
@@ -56,14 +60,17 @@ function numberField(max: number, isOptional: boolean) {
 }
 
 /**
- * A whole number typed into a text field, up to `max`; empty is `required`. Messages are
- * `admin.form.validation` keys.
+ * A whole number typed into a text field, from 0 (or 1 when `positive`) up to `max`; empty is
+ * `required`.
  */
-export function wholeNumber(max: number): z.ZodType<number, string> {
-  return numberField(max, false) as z.ZodType<number, string>;
+export function wholeNumber(max: number, { positive = false } = {}): z.ZodType<number, string> {
+  return numberField(max, { isOptional: false, isPositive: positive }) as z.ZodType<number, string>;
 }
 
 /** Like `wholeNumber`, but empty means null. */
-export function optionalWholeNumber(max: number): z.ZodType<number | null, string> {
-  return numberField(max, true);
+export function optionalWholeNumber(
+  max: number,
+  { positive = false } = {},
+): z.ZodType<number | null, string> {
+  return numberField(max, { isOptional: true, isPositive: positive });
 }

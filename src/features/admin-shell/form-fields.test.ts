@@ -24,6 +24,10 @@ describe('wholeNumber', () => {
     expect(firstMessage(field.safeParse('12,5'))).toBe('wholeNumber');
     expect(firstMessage(field.safeParse('-3'))).toBe('wholeNumber');
     expect(firstMessage(field.safeParse('1001'))).toBe('tooLarge');
+    expect(firstMessage(wholeNumber(10, { positive: true }).safeParse('0'))).toBe('positive');
+    expect(firstMessage(optionalWholeNumber(10, { positive: true }).safeParse('0'))).toBe(
+      'positive',
+    );
   });
 });
 

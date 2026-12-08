@@ -28,6 +28,9 @@ describe('ProductEditor', () => {
       '/admin/products',
     );
     expect(screen.getByRole('textbox', { name: 'Name (English)' })).toHaveValue('Gayo Coffee');
+    for (const section of ['Options', 'Variants', 'Price and stock']) {
+      expect(screen.getByRole('region', { name: section })).toBeInTheDocument();
+    }
   });
 
   it('says why the product could not be loaded', async () => {

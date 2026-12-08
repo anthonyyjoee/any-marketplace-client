@@ -38,6 +38,11 @@ export const SKU_PATTERN = /^[A-Z0-9][A-Z0-9._-]*$/;
 /** 100 kg, the most a courier rate is asked for; sizes up to 3 m. */
 export const MAX_WEIGHT_G = 100_000;
 export const MAX_DIMENSION_CM = 300;
+/** Options such as size: up to 3, each with up to 20 values, and up to 100 variants in all. */
+export const MAX_OPTIONS = 3;
+export const MAX_OPTION_VALUES = 20;
+export const MAX_VARIANTS = 100;
+export const OPTION_NAME_MAX_LENGTH = 40;
 
 /** TanStack Query keys: every list under `lists()`, so one write can refresh them all. */
 export const productKeys = {
