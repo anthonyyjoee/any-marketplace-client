@@ -141,7 +141,7 @@ describe('ProductList', () => {
     );
 
     const dialog = screen.getByRole('dialog', { name: 'Price and stock' });
-    expect(await within(dialog).findByLabelText('Price (Rp)')).toHaveValue('150000');
+    expect(await within(dialog).findByLabelText('Price (Rp), Main variant')).toHaveValue('150000');
     expect(api.fetchProduct).toHaveBeenCalledWith(coffee.id);
     await userEvent.click(
       within(dialog).getAllByRole('button', { name: 'Close' })[0] as HTMLElement,

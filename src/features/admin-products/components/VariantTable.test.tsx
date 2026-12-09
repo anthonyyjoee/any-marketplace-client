@@ -1,0 +1,189 @@
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+
+import { ApiError } from '@/lib/api/api-error';
+import { renderWithProviders } from '@/test/render';
+
+import * as api from '../products.api';
+import type { AdminProduct } from '../products.api';
+import { buildProduct, buildVariant } from '../products.fixtures';
+import { VariantTable } from './VariantTable';
+
+vi.mock('../products.api');
+
+const small = buildVariant({ sku: 'KOPI-250', optionValues: { size: '250g' }, stock: 12 });
+const large = buildVariant({
+  sku: 'KOPI-1KG',
+  optionValues: { size: '1kg' },
+  price: 400_000,
+  stock: 3,
+  weightG: 1000,
+});
+const coffee = buildProduct({
+  options: [
+    {
+      key: 'size',
+      name: { id: 'Ukuran', en: 'Size' },
+      values: [
+        { key: '250g', label: { id: '250 g', en: '250 g' } },
+        { key: '1kg', label: { id: '1 kg', en: '1 kg' } },
+      ],
+    },
+  ],
+  variants: [small, large],
+});
+
+const cell = (column: string, variant: string) =>
+  screen.getByRole('textbox', { name: `${column}, ${variant}` });
+const save = () => userEvent.click(screen.getByRole('button', { name: 'Save variants' }));
+
+function renderTable(product: AdminProduct = coffee) {
+  renderWithProviders(<VariantTable product={product} />);
+}
+
+async function retype(input: HTMLElement, value: string) {
+  await userEvent.clear(input);
+  await userEvent.type(input, value);
+}
+
+describe('VariantTable', () => {
+  it('shows every variant as a row and saves only once something changed', async () => {
+    renderTable();
+
+    expect(cell('SKU', '250 g')).toHaveValue('KOPI-250');
+    expect(cell('Price (Rp)', '1 kg')).toHaveValue('400000');
+    expect(cell('Weight (g)', '1 kg')).toHaveValue('1000');
+    expect(screen.getByRole('checkbox', { name: 'On sale, 1 kg' })).toBeChecked();
+    expect(screen.getByRole('button', { name: 'Save variants' })).toBeDisabled();
+
+    await userEvent.click(screen.getByRole('checkbox', { name: 'On sale, 1 kg' }));
+    expect(screen.getByRole('button', { name: 'Save variants' })).toBeEnabled();
+  });
+
+  it('saves every changed field of every row in one request', async () => {
+    vi.mocked(api.saveVariants).mockResolvedValue({
+      ...coffee,
+      variants: [
+        { ...small, price: 135_000, compareAtPrice: 150_000 },
+        { ...large, stock: 10, isActive: false },
+      ],
+    });
+    renderTable();
+
+    await retype(cell('Price (Rp)', '250 g'), '135.000');
+    await userEvent.type(cell('Compare-at price (Rp)', '250 g'), '150000');
+    await retype(cell('Stock', '1 kg'), '10');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'On sale, 1 kg' }));
+    await save();
+
+    expect(await screen.findByText('Saved.')).toBeInTheDocument();
+    expect(api.saveVariants).toHaveBeenCalledWith(coffee.id, [
+      { id: small.id, price: 135_000, compareAtPrice: 150_000 },
+      { id: large.id, isActive: false, stock: 10, expectedStock: 3 },
+    ]);
+    expect(cell('Price (Rp)', '250 g')).toHaveValue('135000');
+    expect(screen.getByRole('button', { name: 'Save variants' })).toBeDisabled();
+  });
+
+  it('fills a column of every row at once', async () => {
+    vi.mocked(api.saveVariants).mockResolvedValue(coffee);
+    renderTable();
+
+    await userEvent.type(screen.getByRole('textbox', { name: 'Stock for every variant' }), '50');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
+
+    expect(screen.getByText('Applied to 2 variants. Check the table, then save.')).toBeVisible();
+    expect(cell('Stock', '250 g')).toHaveValue('50');
+    expect(cell('Stock', '1 kg')).toHaveValue('50');
+    expect(cell('Price (Rp)', '1 kg')).toHaveValue('400000');
+
+    await save();
+    await waitFor(() =>
+      expect(api.saveVariants).toHaveBeenCalledWith(coffee.id, [
+        { id: small.id, stock: 50, expectedStock: 12 },
+        { id: large.id, stock: 50, expectedStock: 3 },
+      ]),
+    );
+  });
+
+  it('saves stock only if an order hasn’t changed it, then retries from the new stock', async () => {
+    vi.mocked(api.saveVariants)
+      .mockRejectedValueOnce(
+        new ApiError(409, {
+          error: {
+            code: 'STOCK_CHANGED',
+            message: 'Changed',
+            details: { variants: [{ id: small.id, stock: 11 }] },
+          },
+        }),
+      )
+      .mockResolvedValueOnce({ ...coffee, variants: [{ ...small, stock: 20 }, large] });
+    renderTable();
+
+    await retype(cell('Stock', '250 g'), '20');
+    await save();
+
+    await waitFor(() =>
+      expect(cell('Stock', '250 g')).toHaveAccessibleDescription(
+        'The stock just changed to 11, perhaps because of an order. Check it and save again.',
+      ),
+    );
+    await save();
+
+    expect(await screen.findByText('Saved.')).toBeInTheDocument();
+    expect(api.saveVariants).toHaveBeenLastCalledWith(coffee.id, [
+      { id: small.id, stock: 20, expectedStock: 11 },
+      { id: large.id },
+    ]);
+  });
+
+  it('shows a taken SKU on its row', async () => {
+    vi.mocked(api.saveVariants).mockRejectedValue(
+      new ApiError(409, {
+        error: {
+          code: 'SKU_TAKEN',
+          message: 'Taken',
+          details: [{ path: 'body.variants.1.sku', message: 'Taken' }],
+        },
+      }),
+    );
+    renderTable();
+
+    await retype(cell('SKU', '1 kg'), 'gayo-250');
+    await save();
+
+    await waitFor(() =>
+      expect(cell('SKU', '1 kg')).toHaveAccessibleDescription(
+        'Another variant already uses this SKU. Choose another one.',
+      ),
+    );
+    expect(api.saveVariants).toHaveBeenCalledWith(coffee.id, [
+      { id: small.id },
+      { id: large.id, sku: 'GAYO-250' },
+    ]);
+  });
+
+  it('checks each row before saving', async () => {
+    renderTable();
+
+    await userEvent.type(cell('Compare-at price (Rp)', '250 g'), '100');
+    await retype(cell('Stock', '1 kg'), '2,5');
+    await save();
+
+    expect(cell('Compare-at price (Rp)', '250 g')).toHaveAccessibleDescription(
+      'The compare-at price must be higher than the price.',
+    );
+    expect(cell('Stock', '1 kg')).toHaveAccessibleDescription('Enter a whole number, e.g. 150000.');
+    expect(api.saveVariants).not.toHaveBeenCalled();
+  });
+
+  it('has no stock, weight or size for a digital product, and no fill-in for one variant', () => {
+    renderTable(buildProduct({ type: 'digital', digitalDelivery: 'file' }));
+
+    expect(cell('Price (Rp)', 'Main variant')).toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Stock' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Weight (g)' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Fill in at once' })).not.toBeInTheDocument();
+  });
+});
