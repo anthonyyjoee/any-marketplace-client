@@ -23,6 +23,8 @@
     "CATEGORY_IN_USE": "This category still has products or subcategories. Move or delete them first.",
     "SKU_TAKEN": "Another variant already uses this SKU. Choose another one.",
     "STOCK_CHANGED": "The stock changed since you opened this page. Reload and try again.",
+    "OUT_OF_STOCK": "There isn’t enough stock for this quantity.",
+    "CART_FULL": "Your cart is full. Remove some items first.",
     "RATE_LIMITED": "Too many attempts. Please wait a moment and try again.",
     "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
     "NETWORK_ERROR": "Can't reach the server. Check your connection and try again.",
