@@ -242,7 +242,7 @@
       "create": {
         "metaTitle": "New product",
         "title": "New product",
-        "description": "Start with the basics. Options, more variants, images and files are added once the product exists."
+        "description": "Fill in the details, options and variants. Images and files are added once the product exists."
       },
       "editor": {
         "metaTitle": "Edit product",
@@ -254,9 +254,8 @@
         "sections": {
           "details": "Details",
           "settings": "Settings",
-          "firstVariant": "Price and stock"
+          "variants": "Variants, prices and stock"
         },
-        "firstVariantHint": "For the first variant. Sizes, colours and other options can be added later.",
         "name": "Name",
         "slug": "Slug",
         "slugHint": "Part of the product page's address, e.g. gayo-coffee.",
@@ -290,7 +289,9 @@
         "creating": "Creating…",
         "save": "Save changes",
         "saving": "Saving…",
-        "saved": "Changes saved."
+        "saved": "Changes saved.",
+        "variantsHint": "Add options such as size or colour when the product comes in several variants; each combination of values is one variant. Without options, the product has a single variant.",
+        "variantsTableHint": "One row for each combination. Leave the compare-at price empty when there's no discount."
       },
       "options": {
         "title": "Options",

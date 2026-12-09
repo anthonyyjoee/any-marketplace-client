@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -106,6 +106,118 @@ describe('ProductForm', () => {
       ),
     );
     expect(router.push).not.toHaveBeenCalled();
+  });
+
+  async function addSizes() {
+    await userEvent.click(screen.getByRole('button', { name: 'Add option' }));
+    const option = screen.getByRole('group', { name: 'Option 1' });
+    await userEvent.type(
+      within(option).getByRole('textbox', { name: 'Option name (Bahasa Indonesia)' }),
+      'Ukuran',
+    );
+    await userEvent.type(
+      within(option).getByRole('textbox', { name: 'Option name (English)' }),
+      'Size',
+    );
+    const ukuran = screen.getByRole('group', { name: 'Ukuran' });
+    await userEvent.type(
+      within(ukuran).getByRole('textbox', { name: 'Value 1 (Bahasa Indonesia)' }),
+      '250 g',
+    );
+    await userEvent.type(
+      within(ukuran).getByRole('textbox', { name: 'Value 1 (English)' }),
+      '250 g',
+    );
+    await userEvent.click(within(ukuran).getByRole('button', { name: 'Add a value to Ukuran' }));
+    await userEvent.type(
+      within(ukuran).getByRole('textbox', { name: 'Value 2 (Bahasa Indonesia)' }),
+      '1 kg',
+    );
+    await userEvent.type(
+      within(ukuran).getByRole('textbox', { name: 'Value 2 (English)' }),
+      '1 kg',
+    );
+  }
+
+  it('creates a product with options and a variant for each combination', async () => {
+    vi.mocked(api.createProduct).mockResolvedValue(buildProduct());
+    renderWithProviders(<ProductForm />);
+
+    await userEvent.type(field('Name (Bahasa Indonesia)'), 'Kopi Gayo');
+    await userEvent.type(field('Name (English)'), 'Gayo Coffee');
+    await userEvent.type(screen.getByLabelText('Price (Rp)'), '85000');
+    await userEvent.type(screen.getByLabelText('Weight (grams)'), '250');
+    await addSizes();
+
+    expect(field('Price (Rp), 250 g')).toHaveValue('85000');
+    expect(field('Price (Rp), 1 kg')).toHaveValue('85000');
+    expect(field('Weight (g)')).toHaveValue('250');
+    await userEvent.type(field('SKU, 250 g'), 'kopi-250');
+    await userEvent.type(field('SKU, 1 kg'), 'kopi-1kg');
+    await userEvent.clear(field('Price (Rp), 1 kg'));
+    await userEvent.type(field('Price (Rp), 1 kg'), '300000');
+    await userEvent.type(field('Stock for every variant'), '10');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
+
+    await waitFor(() => expect(api.createProduct).toHaveBeenCalled());
+    const body = vi.mocked(api.createProduct).mock.calls[0]?.[0];
+    expect(body).not.toHaveProperty('variant');
+    expect(body).toMatchObject({
+      options: [
+        {
+          key: 'ukuran',
+          name: { id: 'Ukuran', en: 'Size' },
+          values: [{ key: '250-g' }, { key: '1-kg' }],
+        },
+      ],
+      variants: [
+        {
+          sku: 'KOPI-250',
+          price: 85_000,
+          stock: 10,
+          weightG: 250,
+          optionValues: { ukuran: '250-g' },
+        },
+        {
+          sku: 'KOPI-1KG',
+          price: 300_000,
+          stock: 10,
+          weightG: 250,
+          optionValues: { ukuran: '1-kg' },
+        },
+      ],
+    });
+  });
+
+  it('shows a taken SKU on its variant’s row', async () => {
+    vi.mocked(api.createProduct).mockRejectedValue(
+      new ApiError(409, {
+        error: {
+          code: 'SKU_TAKEN',
+          message: 'Taken',
+          details: [{ path: 'body.variants.1.sku', message: 'Taken' }],
+        },
+      }),
+    );
+    renderWithProviders(<ProductForm />);
+
+    await userEvent.type(field('Name (Bahasa Indonesia)'), 'Kopi Gayo');
+    await userEvent.type(field('Name (English)'), 'Gayo Coffee');
+    await addSizes();
+    await userEvent.type(field('SKU, 250 g'), 'kopi-250');
+    await userEvent.type(field('SKU, 1 kg'), 'kopi-1kg');
+    await userEvent.type(field('Price (Rp) for every variant'), '85000');
+    await userEvent.type(field('Stock for every variant'), '10');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
+    await userEvent.type(field('Weight (g)'), '250');
+    await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
+
+    await waitFor(() =>
+      expect(field('SKU, 1 kg')).toHaveAccessibleDescription(
+        /Another variant already uses this SKU/,
+      ),
+    );
   });
 
   it('edits a product, keeping its slug as the name changes', async () => {

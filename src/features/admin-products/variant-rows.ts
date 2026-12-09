@@ -13,8 +13,8 @@ import {
   SKU_MAX_LENGTH,
 } from './admin-products.constants';
 import type { ProductType } from './admin-products.constants';
-import { centimetres, grams, skuField } from './product-form';
 import type { AdminProduct, AdminVariant, VariantChange } from './products.api';
+import { centimetres, grams, skip, skuField } from './variant-fields';
 
 /* The variant table: one row per variant, every field typed as text until it is validated. */
 
@@ -49,10 +49,8 @@ export const ROW_FIELD_MAX: Record<TextRowField, number> = {
   heightCm: MAX_DIMENSION_CM,
 };
 
-const skip = z.string().transform(() => null);
-
 /** Physical variants need a weight for shipping rates; digital ones skip weight and size. */
-function shippingShape(type: ProductType) {
+export function shippingShape(type: ProductType) {
   const isPhysical = type === 'physical';
   return {
     weightG: isPhysical ? grams : skip,

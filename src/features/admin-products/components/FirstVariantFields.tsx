@@ -17,7 +17,7 @@ import type { ProductFormValues } from '../product-form';
 
 const DIMENSIONS = ['lengthCm', 'widthCm', 'heightCm'] as const;
 
-/** SKU, price and stock of a new product; options and more variants come after it's created. */
+/** SKU, price and stock of a new product without options, which has a single variant. */
 export function FirstVariantFields() {
   const t = useTranslations('admin.products.form');
   const {

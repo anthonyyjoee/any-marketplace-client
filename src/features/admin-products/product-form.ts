@@ -11,42 +11,31 @@ import {
 import {
   DIGITAL_DELIVERIES,
   EDITABLE_STATUSES,
-  MAX_DIMENSION_CM,
   MAX_PRICE,
   MAX_STOCK,
-  MAX_WEIGHT_G,
   PRODUCT_DESCRIPTION_MAX_LENGTH,
   PRODUCT_NAME_MAX_LENGTH,
   PRODUCT_STATUSES,
   PRODUCT_TYPES,
   SEO_DESCRIPTION_MAX_LENGTH,
   SEO_TITLE_MAX_LENGTH,
-  SKU_MAX_LENGTH,
-  SKU_PATTERN,
 } from './admin-products.constants';
 import type { ProductType } from './admin-products.constants';
+import { optionCombinations } from './new-variants';
+import { optionsFormSchema, toOptionsBody } from './options-form';
 import type { AdminProduct, CreateProductBody, UpdateProductBody } from './products.api';
+import { centimetres, grams, skip, skuField } from './variant-fields';
+import { shippingShape, variantRowSchema } from './variant-rows';
+import type { VariantRowOutput } from './variant-rows';
 
 /* Mirrors the API's create and edit bodies. Messages are `admin.form.validation` keys. */
 
 const localized = <T extends z.ZodType<string, string>>(field: T) =>
   z.object({ id: field, en: field });
 
-export const skuField = z
-  .string()
-  .trim()
-  .toUpperCase()
-  .min(1, 'required')
-  .max(SKU_MAX_LENGTH, 'tooLong')
-  .regex(SKU_PATTERN, 'skuFormat');
-
-export const centimetres = optionalWholeNumber(MAX_DIMENSION_CM, { positive: true });
-export const grams = wholeNumber(MAX_WEIGHT_G, { positive: true });
-
 /** The first variant, created with the product; physical ones need a weight for shipping. */
 function firstVariant(type: ProductType) {
   const isPhysical = type === 'physical';
-  const skip = z.string().transform(() => null);
   return z
     .object({
       sku: skuField,
@@ -77,11 +66,19 @@ const unusedVariant = z
   })
   .transform(() => null);
 
+type TableChoices = { hasOptions?: boolean; sameShipping?: boolean };
+
 /**
- * The product form's schema. Creating also sets the type and the first variant; the type decides
- * which variant fields count, so it is built from the type chosen.
+ * The product form's schema. Creating also sets the type and either the single variant or, with
+ * options, one variant per combination of values in a table. The type and those choices decide
+ * which fields count, so the schema is built from what is chosen.
  */
-export function productFormSchema(type: ProductType, isCreating: boolean) {
+export function productFormSchema(
+  type: ProductType,
+  isCreating: boolean,
+  { hasOptions = false, sameShipping = false }: TableChoices = {},
+) {
+  const isTable = isCreating && hasOptions;
   return z.object({
     type: z.enum(PRODUCT_TYPES),
     digitalDelivery:
@@ -98,7 +95,12 @@ export function productFormSchema(type: ProductType, isCreating: boolean) {
       description: localized(optionalText(SEO_DESCRIPTION_MAX_LENGTH)),
     }),
     // Editing keeps the same fields so the form's shape never changes; variants are edited apart.
-    variant: isCreating ? firstVariant(type) : unusedVariant,
+    variant: isCreating && !hasOptions ? firstVariant(type) : unusedVariant,
+    // Empty unless creating with options; the table's rows follow the combinations of values.
+    options: optionsFormSchema.shape.options,
+    sameShipping: z.boolean(),
+    shared: z.object(shippingShape(isTable && sameShipping ? type : 'digital')),
+    variants: z.array(variantRowSchema(type, { shipping: !sameShipping })),
   });
 }
 
@@ -143,6 +145,13 @@ const EMPTY_VARIANT = {
   heightCm: '',
 };
 
+const NO_TABLE = {
+  options: [],
+  sameShipping: true,
+  shared: { weightG: '', lengthCm: '', widthCm: '', heightCm: '' },
+  variants: [],
+};
+
 export function toProductFormValues(product?: AdminProduct): ProductFormValues {
   if (!product) {
     return {
@@ -155,6 +164,7 @@ export function toProductFormValues(product?: AdminProduct): ProductFormValues {
       description: both('', ''),
       seo: { title: both('', ''), description: both('', '') },
       variant: EMPTY_VARIANT,
+      ...NO_TABLE,
     };
   }
   return {
@@ -170,6 +180,7 @@ export function toProductFormValues(product?: AdminProduct): ProductFormValues {
       description: both(product.seo.description.id, product.seo.description.en),
     },
     variant: EMPTY_VARIANT,
+    ...NO_TABLE,
   };
 }
 
@@ -187,16 +198,47 @@ function sharedFields(values: ProductFormOutput) {
   };
 }
 
+type CreateVariant = NonNullable<CreateProductBody['variants']>[number];
+
+/** Each row of the table as a variant of its combination, with the shared weight and size. */
+function tableVariants(values: ProductFormOutput, options: CreateProductBody['options']) {
+  const combinations = optionCombinations(values.options);
+  return values.variants.map((row: VariantRowOutput, index): CreateVariant => {
+    const shipping = values.sameShipping ? values.shared : row;
+    const combination = combinations[index] ?? [];
+    return {
+      sku: row.sku,
+      price: row.price,
+      compareAtPrice: row.compareAtPrice,
+      stock: row.stock ?? 0,
+      weightG: shipping.weightG,
+      lengthCm: shipping.lengthCm,
+      widthCm: shipping.widthCm,
+      heightCm: shipping.heightCm,
+      optionValues: Object.fromEntries(
+        (options ?? []).map((option, position) => [
+          option.key,
+          option.values[combination[position] ?? 0]?.key ?? '',
+        ]),
+      ),
+    };
+  });
+}
+
 export function toCreateBody(values: ProductFormOutput): CreateProductBody {
-  const { variant } = values;
-  if (!variant) throw new Error('A new product needs its first variant');
-  return {
+  const base = {
     type: values.type,
     digitalDelivery: values.digitalDelivery,
     status: editableStatus(values.status) ?? 'draft',
     ...sharedFields(values),
-    variant,
   };
+  if (values.options.length > 0) {
+    const options = toOptionsBody({ options: values.options });
+    return { ...base, options, variants: tableVariants(values, options) };
+  }
+  const { variant } = values;
+  if (!variant) throw new Error('A new product needs its first variant');
+  return { ...base, variant };
 }
 
 export function toUpdateBody(values: ProductFormOutput): UpdateProductBody {
