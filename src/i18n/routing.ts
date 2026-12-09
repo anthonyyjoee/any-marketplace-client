@@ -9,6 +9,7 @@ export const routing = defineRouting({
   pathnames: {
     '/': '/',
     '/products': { id: '/produk', en: '/products' },
+    '/products/[slug]': { id: '/produk/[slug]', en: '/products/[slug]' },
     '/cart': { id: '/keranjang', en: '/cart' },
     '/terms': { id: '/syarat-ketentuan', en: '/terms' },
     '/privacy': { id: '/kebijakan-privasi', en: '/privacy' },

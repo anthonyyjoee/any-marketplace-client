@@ -1,13 +1,18 @@
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { JsonLd } from '@/components/seo/JsonLd';
 import { brand } from '@/config/brand';
+import { getFeaturedProducts, getLandingContent, LandingPage } from '@/features/landing';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 import { organization, website } from '@/lib/structured-data';
 
 type HomePageProps = { params: Promise<{ locale: string }> };
+
+// Refreshed when the API revalidates the landing content or products; the hourly refresh only
+// heals a page built while the API was unreachable.
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
   const locale = (await params).locale as Locale;
@@ -23,12 +28,19 @@ export default async function HomePage({ params }: HomePageProps) {
   // The [locale] layout has already rejected unknown locales with a 404.
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  // Stand-in until the landing page sections are built: the store name and tagline.
+  const t = await getTranslations('landing');
+  const content = await getLandingContent(locale);
+  const featured = await getFeaturedProducts(content?.featuredProductIds ?? [], locale);
+
   return (
-    <div className="mx-auto flex max-w-page flex-col gap-2 px-4 py-section">
+    <>
       <JsonLd data={[organization(locale), website(locale)]} />
-      <h1 className="text-4xl">{brand.name}</h1>
-      <p className="text-muted-foreground">{brand.tagline[locale]}</p>
-    </div>
+      <LandingPage
+        content={content}
+        featured={featured}
+        locale={locale}
+        fallbackCta={t('fallbackCta')}
+      />
+    </>
   );
 }
