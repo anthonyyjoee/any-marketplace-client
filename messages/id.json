@@ -641,6 +641,15 @@
       "previous": "Sebelumnya",
       "next": "Berikutnya",
       "position": "Halaman {page} dari {total}"
+    },
+    "gallery": {
+      "label": "Foto produk",
+      "show": "Tampilkan foto {number} dari {total}"
+    },
+    "detail": {
+      "soldOut": "Stok habis",
+      "digital": "Produk digital: tautan unduhan dikirim lewat email setelah pembayaran.",
+      "description": "Deskripsi"
     }
   }
 }

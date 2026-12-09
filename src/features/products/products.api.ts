@@ -6,7 +6,7 @@ import type { components } from '@/types/api';
 
 import { PAGE_SIZE } from './listing-query';
 import type { ProductSort } from './listing-query';
-import type { ProductListItem } from './products.types';
+import type { Product, ProductListItem } from './products.types';
 
 /** Cache tag the API revalidates whenever any product changes. */
 export const PRODUCTS_TAG = 'products';
@@ -34,4 +34,18 @@ export async function listProducts({
   } catch {
     return null;
   }
+}
+
+/**
+ * A product on sale by its slug in either language, or null when there is none. Throws when the
+ * API can't be reached, so a cached page is kept instead of being replaced by a "not found".
+ */
+export async function getProduct(slug: string, locale: Locale): Promise<Product | null> {
+  const { data, error, response } = await serverApi({ tags: [PRODUCTS_TAG] }).GET(
+    '/api/v1/products/{slug}',
+    { params: { path: { slug }, query: { locale } } },
+  );
+  if (data) return data.data;
+  if (response.status === 404 || response.status === 400) return null;
+  throw new Error(`Product request failed: ${error?.error.code ?? response.status}`);
 }

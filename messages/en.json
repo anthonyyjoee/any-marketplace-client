@@ -641,6 +641,15 @@
       "previous": "Previous",
       "next": "Next",
       "position": "Page {page} of {total}"
+    },
+    "gallery": {
+      "label": "Product photos",
+      "show": "Show photo {number} of {total}"
+    },
+    "detail": {
+      "soldOut": "Sold out",
+      "digital": "Digital product: the download link is emailed after payment.",
+      "description": "Description"
     }
   }
 }

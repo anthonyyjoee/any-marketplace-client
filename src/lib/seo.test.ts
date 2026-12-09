@@ -72,3 +72,26 @@ describe('absoluteUrl', () => {
     expect(absoluteUrl('/id/produk')).toBe(`${env.NEXT_PUBLIC_SITE_URL}/id/produk`);
   });
 });
+
+describe('pageMetadata with a route per language', () => {
+  it('uses each language’s own slug in the alternates', () => {
+    const metadata = pageMetadata({
+      href: {
+        id: { pathname: '/products/[slug]', params: { slug: 'kopi-gayo' } },
+        en: { pathname: '/products/[slug]', params: { slug: 'gayo-coffee' } },
+      },
+      locale: 'en',
+      title: 'Gayo coffee',
+      description: 'd',
+    });
+    expect(metadata.alternates).toEqual({
+      canonical: '/en/products/gayo-coffee',
+      languages: {
+        id: '/id/produk/kopi-gayo',
+        en: '/en/products/gayo-coffee',
+        'x-default': '/id/produk/kopi-gayo',
+      },
+    });
+    expect(metadata.openGraph).toMatchObject({ url: '/en/products/gayo-coffee' });
+  });
+});
