@@ -426,5 +426,29 @@
         "archiving": "Archiving…"
       }
     }
+  },
+  "store": {
+    "header": {
+      "home": "Home",
+      "navLabel": "Main navigation",
+      "products": "Products",
+      "cart": "Cart"
+    },
+    "footer": {
+      "contact": "Contact",
+      "whatsapp": "WhatsApp {phone}",
+      "follow": "Follow us",
+      "social": {
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "facebook": "Facebook",
+        "youtube": "YouTube"
+      },
+      "copyright": "© {year} {name}. All rights reserved."
+    },
+    "whatsapp": {
+      "label": "Chat on WhatsApp",
+      "message": "Hi {name}, I have a question."
+    }
   }
 }

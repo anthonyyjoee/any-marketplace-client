@@ -8,6 +8,8 @@ export const routing = defineRouting({
   // Each route's path in each language. Add new routes here (docs/how-to/add-page.md).
   pathnames: {
     '/': '/',
+    '/products': { id: '/produk', en: '/products' },
+    '/cart': { id: '/keranjang', en: '/cart' },
     '/login': { id: '/masuk', en: '/login' },
     '/register': { id: '/daftar', en: '/register' },
     '/forgot-password': { id: '/lupa-kata-sandi', en: '/forgot-password' },

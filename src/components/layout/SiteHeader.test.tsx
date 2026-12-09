@@ -1,0 +1,36 @@
+import { render, screen } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import type { ComponentProps } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+
+import en from '../../../messages/en.json';
+import { SiteHeader } from './SiteHeader';
+
+vi.mock('next/navigation', () => ({ useParams: () => ({}) }));
+
+vi.mock('@/i18n/navigation', () => ({
+  usePathname: () => '/',
+  Link: ({
+    href,
+    locale = 'en',
+    ...props
+  }: Omit<ComponentProps<'a'>, 'href'> & {
+    href: string | { pathname: string };
+    locale?: string;
+  }) => <a href={`/${locale}${typeof href === 'string' ? href : href.pathname}`} {...props} />,
+}));
+
+describe('SiteHeader', () => {
+  it('links home, to the products, to the cart and to each language', () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <SiteHeader />
+      </NextIntlClientProvider>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/en/');
+    expect(screen.getByRole('link', { name: 'Products' })).toHaveAttribute('href', '/en/products');
+    expect(screen.getByRole('link', { name: 'Cart' })).toHaveAttribute('href', '/en/cart');
+    expect(screen.getByRole('link', { name: 'Bahasa Indonesia' })).toBeInTheDocument();
+  });
+});

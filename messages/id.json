@@ -426,5 +426,29 @@
         "archiving": "Mengarsipkan…"
       }
     }
+  },
+  "store": {
+    "header": {
+      "home": "Beranda",
+      "navLabel": "Navigasi utama",
+      "products": "Produk",
+      "cart": "Keranjang"
+    },
+    "footer": {
+      "contact": "Kontak",
+      "whatsapp": "WhatsApp {phone}",
+      "follow": "Ikuti kami",
+      "social": {
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "facebook": "Facebook",
+        "youtube": "YouTube"
+      },
+      "copyright": "© {year} {name}. Hak cipta dilindungi."
+    },
+    "whatsapp": {
+      "label": "Chat via WhatsApp",
+      "message": "Halo {name}, saya ingin bertanya."
+    }
   }
 }
