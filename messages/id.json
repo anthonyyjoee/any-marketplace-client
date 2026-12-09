@@ -295,7 +295,7 @@
         "saving": "Menyimpan…",
         "saved": "Perubahan tersimpan.",
         "variantsHint": "Tambahkan opsi seperti ukuran atau warna jika produk punya beberapa varian; setiap kombinasi nilai menjadi satu varian. Tanpa opsi, produk punya satu varian.",
-        "variantsTableHint": "Satu baris untuk setiap kombinasi. Kosongkan harga coret jika tidak ada diskon."
+        "variantsTableHint": "Satu baris untuk setiap kombinasi. Hapus centang Dijual untuk kombinasi yang tidak dijual: pembeli tidak bisa memilihnya. Kosongkan harga coret jika tidak ada diskon."
       },
       "options": {
         "title": "Opsi",
@@ -348,6 +348,11 @@
             "percent": "Persen (%)"
           },
           "percentRounding": "Harga yang diubah dengan persen dibulatkan ke Rp 100 terdekat.",
+          "sale": {
+            "keep": "Biarkan",
+            "on": "Dijual",
+            "off": "Tidak dijual"
+          },
           "label": "{column} yang diterapkan",
           "apply": "Terapkan ke semua varian",
           "applied": "Diterapkan ke {count} varian. Periksa tabel, lalu simpan.",

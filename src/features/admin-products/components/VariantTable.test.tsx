@@ -149,6 +149,30 @@ describe('VariantTable', () => {
     expect(cell('Stock', 'Pro / 128GB')).toHaveValue('12');
   });
 
+  it('puts the rows of a chosen value on or off sale at once', async () => {
+    vi.mocked(api.saveVariants).mockResolvedValue(coffee);
+    renderTable();
+
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Ukuran' }), '1 kg');
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: 'On sale to apply' }),
+      'Off sale',
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Apply to 1 variant' }));
+
+    expect(screen.getByRole('checkbox', { name: 'On sale, 1 kg' })).not.toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'On sale, 250 g' })).toBeChecked();
+    expect(screen.getByRole('combobox', { name: 'On sale to apply' })).toHaveValue('keep');
+
+    await save();
+    await waitFor(() =>
+      expect(api.saveVariants).toHaveBeenCalledWith(coffee.id, [
+        { id: small.id },
+        { id: large.id, isActive: false },
+      ]),
+    );
+  });
+
   it('adds to or takes from each row, by an amount or a percentage of prices', async () => {
     renderTable();
     const mode = screen.getByRole('combobox', { name: 'Change' });
