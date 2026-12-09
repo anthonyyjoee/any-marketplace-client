@@ -338,7 +338,12 @@
         "save": "Save variants",
         "saving": "Saving…",
         "saved": "Saved.",
-        "stockChanged": "The stock just changed to {stock}, perhaps because of an order. Check it and save again."
+        "stockChanged": "The stock just changed to {stock}, perhaps because of an order. Check it and save again.",
+        "shipping": {
+          "title": "Parcel weight and size",
+          "same": "Same for every variant",
+          "hint": "Used to work out shipping rates. Switch it off when variants have their own weight or size; the size may be left empty."
+        }
       },
       "images": {
         "title": "Images",
