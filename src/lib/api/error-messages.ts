@@ -13,6 +13,8 @@ const KNOWN_CODES: Record<ApiErrorCode, true> = {
   CATEGORY_IN_USE: true,
   SKU_TAKEN: true,
   STOCK_CHANGED: true,
+  OUT_OF_STOCK: true,
+  CART_FULL: true,
   RATE_LIMITED: true,
   INTERNAL_ERROR: true,
 };

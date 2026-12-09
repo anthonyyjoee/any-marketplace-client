@@ -23,6 +23,8 @@
     "CATEGORY_IN_USE": "Kategori ini masih berisi produk atau subkategori. Pindahkan atau hapus dulu isinya.",
     "SKU_TAKEN": "SKU ini sudah dipakai varian lain. Pilih SKU lain.",
     "STOCK_CHANGED": "Stok berubah sejak halaman ini dibuka. Muat ulang, lalu coba lagi.",
+    "OUT_OF_STOCK": "Stok tidak mencukupi untuk jumlah ini.",
+    "CART_FULL": "Keranjang sudah penuh. Hapus beberapa produk dulu.",
     "RATE_LIMITED": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
     "INTERNAL_ERROR": "Terjadi kesalahan di sistem kami. Silakan coba lagi.",
     "NETWORK_ERROR": "Tidak dapat terhubung ke server. Periksa koneksi Anda, lalu coba lagi.",
