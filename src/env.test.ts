@@ -39,4 +39,11 @@ describe('parseEnv', () => {
       /APP_ENV[\s\S]*NEXT_PUBLIC_API_URL/,
     );
   });
+
+  it('keeps the analytics token optional', () => {
+    expect(parseEnv({}).NEXT_PUBLIC_CF_ANALYTICS_TOKEN).toBeUndefined();
+    expect(
+      parseEnv({ NEXT_PUBLIC_CF_ANALYTICS_TOKEN: 'abc123' }).NEXT_PUBLIC_CF_ANALYTICS_TOKEN,
+    ).toBe('abc123');
+  });
 });

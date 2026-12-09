@@ -5,7 +5,9 @@ import { setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
 import { RootDocument } from '@/components/layout/RootDocument';
+import { WebAnalytics } from '@/components/layout/WebAnalytics';
 import { brand } from '@/config/brand';
+import { env } from '@/env';
 import { routing } from '@/i18n/routing';
 
 type LocaleLayoutProps = { children: ReactNode; params: Promise<{ locale: string }> };
@@ -29,6 +31,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <RootDocument lang={locale}>
       <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      <WebAnalytics token={env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN} />
     </RootDocument>
   );
 }
