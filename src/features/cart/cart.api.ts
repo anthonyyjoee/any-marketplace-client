@@ -21,3 +21,20 @@ export async function addCartItem(
   );
   return data;
 }
+
+export async function updateCartItem(locale: Locale, id: string, quantity: number): Promise<Cart> {
+  const { data } = await unwrap(
+    browserApi.PATCH('/api/v1/cart/items/{id}', {
+      params: { path: { id }, query: { locale } },
+      body: { quantity },
+    }),
+  );
+  return data;
+}
+
+export async function removeCartItem(locale: Locale, id: string): Promise<Cart> {
+  const { data } = await unwrap(
+    browserApi.DELETE('/api/v1/cart/items/{id}', { params: { path: { id }, query: { locale } } }),
+  );
+  return data;
+}

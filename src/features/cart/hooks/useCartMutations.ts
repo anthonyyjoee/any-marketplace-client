@@ -6,7 +6,7 @@ import { useLocale } from 'next-intl';
 
 import type { Locale } from '@/i18n/routing';
 
-import { addCartItem } from '../cart.api';
+import { addCartItem, removeCartItem, updateCartItem } from '../cart.api';
 import { CART_QUERY_ROOT, cartQueryKey } from '../cart.constants';
 import type { Cart } from '../cart.types';
 
@@ -28,6 +28,26 @@ export function useAddToCart() {
   const locale = useLocale();
   return useMutation({
     mutationFn: (item: { variantId: string; quantity: number }) => addCartItem(locale, item),
+    onSuccess: (cart) => storeCart(queryClient, locale, cart),
+  });
+}
+
+/** Sets a line's quantity (1 up to the line's maxQuantity). */
+export function useUpdateCartItem() {
+  const queryClient = useQueryClient();
+  const locale = useLocale();
+  return useMutation({
+    mutationFn: ({ id, quantity }: { id: string; quantity: number }) =>
+      updateCartItem(locale, id, quantity),
+    onSuccess: (cart) => storeCart(queryClient, locale, cart),
+  });
+}
+
+export function useRemoveCartItem() {
+  const queryClient = useQueryClient();
+  const locale = useLocale();
+  return useMutation({
+    mutationFn: (id: string) => removeCartItem(locale, id),
     onSuccess: (cart) => storeCart(queryClient, locale, cart),
   });
 }

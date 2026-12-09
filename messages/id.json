@@ -670,8 +670,6 @@
     },
     "add": {
       "quantity": "Jumlah",
-      "decrease": "Kurangi jumlah",
-      "increase": "Tambah jumlah",
       "submit": "Tambah ke keranjang",
       "adding": "Menambahkan…",
       "soldOut": "Stok habis",
@@ -679,6 +677,34 @@
       "viewCart": "Lihat keranjang",
       "notEnoughStock": "Stok tersisa {available}.",
       "notEnoughStockInCart": "Stok tersisa {available}, dan {inCart} sudah ada di keranjang Anda."
+    },
+    "quantity": {
+      "decrease": "Kurangi jumlah",
+      "increase": "Tambah jumlah"
+    },
+    "page": {
+      "title": "Keranjang",
+      "description": "Produk yang akan Anda beli.",
+      "loading": "Memuat keranjang…",
+      "retry": "Coba lagi",
+      "empty": "Keranjang Anda masih kosong.",
+      "browse": "Lihat produk",
+      "itemsLabel": "Isi keranjang",
+      "summary": "Ringkasan",
+      "subtotal": "Subtotal ({count} barang)",
+      "shippingNote": "Ongkos kirim dihitung saat checkout.",
+      "checkout": "Lanjut ke checkout",
+      "fixIssues": "Perbaiki produk yang ditandai sebelum checkout."
+    },
+    "line": {
+      "unitPrice": "{price} per barang",
+      "quantity": "Jumlah {name}",
+      "remove": "Hapus",
+      "removeLabel": "Hapus {name} dari keranjang",
+      "unavailable": "Produk ini tidak dijual lagi. Hapus dari keranjang.",
+      "soldOut": "Stok habis. Hapus dari keranjang.",
+      "exceedsStock": "Hanya tersisa {max}. Kurangi jumlahnya.",
+      "useMax": "Ubah jadi {max}"
     }
   }
 }
