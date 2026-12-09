@@ -15,8 +15,10 @@ const variant = buildVariant({ sku: 'KOPI-250', price: 85_000, stock: 12, weight
 const product = buildProduct({ variants: [variant] });
 
 function parse(changes: Record<string, string | boolean>, type = product.type) {
-  const [row] = toVariantTableValues(product).variants;
-  return variantTableSchema(type).parse({ variants: [{ ...row, ...changes }] }).variants;
+  const values = toVariantTableValues(product);
+  const [row] = values.variants;
+  return variantTableSchema(type, false).parse({ ...values, variants: [{ ...row, ...changes }] })
+    .variants;
 }
 
 describe('variant rows', () => {
@@ -44,6 +46,20 @@ describe('variant rows', () => {
         expectedStock: 11,
       },
     ]);
+  });
+
+  it('copies a shared weight and size into every row', () => {
+    const two = buildProduct({ variants: [variant, buildVariant({ weightG: 250 })] });
+    const values = toVariantTableValues(two);
+
+    expect(values.sameShipping).toBe(true);
+    const parsed = variantTableSchema('physical', true).parse({
+      ...values,
+      shared: { ...values.shared, weightG: '300' },
+      variants: values.variants.map((row) => ({ ...row, weightG: '' })),
+    });
+    expect(parsed.variants.map(({ weightG }) => weightG)).toEqual([300, 300]);
+    expect(toVariantTableValues(product).sameShipping).toBe(false);
   });
 
   it('leaves out stock and shipping for a digital product', () => {

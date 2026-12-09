@@ -338,7 +338,12 @@
         "save": "Simpan varian",
         "saving": "Menyimpan…",
         "saved": "Tersimpan.",
-        "stockChanged": "Stok baru saja berubah menjadi {stock}, mungkin karena ada pesanan. Periksa lalu simpan lagi."
+        "stockChanged": "Stok baru saja berubah menjadi {stock}, mungkin karena ada pesanan. Periksa lalu simpan lagi.",
+        "shipping": {
+          "title": "Berat dan ukuran paket",
+          "same": "Sama untuk semua varian",
+          "hint": "Dipakai untuk menghitung ongkos kirim. Matikan jika tiap varian punya berat atau ukuran sendiri; ukuran boleh dikosongkan."
+        }
       },
       "images": {
         "title": "Gambar",

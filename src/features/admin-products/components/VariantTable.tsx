@@ -1,9 +1,8 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
@@ -13,16 +12,17 @@ import { useSaveVariants } from '../hooks/useVariantMutations';
 import { variantLabel } from '../product-display';
 import type { AdminProduct } from '../products.api';
 import {
-  DIMENSIONS,
+  SHIPPING_FIELDS,
   hasChanges,
   movedStocks,
   toVariantChanges,
   toVariantTableValues,
   variantTableFields,
-  variantTableSchema,
+  variantTableResolver,
 } from '../variant-rows';
 import type { RowField, TextRowField, VariantTableValues } from '../variant-rows';
 import { ApplyToAll } from './ApplyToAll';
+import { SharedShipping } from './SharedShipping';
 import { VariantRowsTable } from './VariantRowsTable';
 
 type VariantTableProps = {
@@ -34,11 +34,15 @@ type VariantTableProps = {
 const stocksOf = (product: AdminProduct) =>
   new Map(product.variants.map(({ id, stock }) => [id, stock]));
 
-function columnsFor(product: AdminProduct, mode: VariantTableProps['mode']): RowField[] {
+function columnsFor(
+  product: AdminProduct,
+  mode: VariantTableProps['mode'],
+  sameShipping: boolean,
+): RowField[] {
   const isPhysical = product.type === 'physical';
   const prices: RowField[] = ['price', 'compareAtPrice', ...(isPhysical ? ['stock' as const] : [])];
   if (mode === 'inventory') return prices;
-  const shipping: RowField[] = isPhysical ? ['weightG', ...DIMENSIONS] : [];
+  const shipping: RowField[] = isPhysical && !sameShipping ? [...SHIPPING_FIELDS] : [];
   return ['sku', ...prices, ...shipping, 'isActive'];
 }
 
@@ -54,17 +58,23 @@ export function VariantTable({ product, mode = 'all' }: VariantTableProps) {
   const [expectedStocks, setExpectedStocks] = useState(() => stocksOf(product));
   const [isSaved, setIsSaved] = useState(false);
   const form = useForm({
-    resolver: zodResolver(variantTableSchema(product.type)),
+    resolver: variantTableResolver(product.type),
     defaultValues: toVariantTableValues(product),
   });
   const { formError, clearFormError, showApiError, showFieldError } =
     useFormErrors<VariantTableValues>(form.setError, variantTableFields(product.variants.length));
   const { isSubmitting, isDirty } = form.formState;
-  const columns = columnsFor(product, mode);
+  const sameShipping = useWatch({ control: form.control, name: 'sameShipping' });
+  const columns = columnsFor(product, mode, sameShipping);
+  const hasManyVariants = product.variants.length > 1;
   const fillable = columns.filter(
     (column): column is TextRowField => column !== 'sku' && column !== 'isActive',
   );
   const labels = product.variants.map((variant) => variantLabel(product, variant) ?? t('main'));
+
+  // Keeps the admin's choice: per-variant sizes that happen to be equal stay per variant.
+  const showSaved = (saved: AdminProduct) =>
+    form.reset({ ...toVariantTableValues(saved), sameShipping: form.getValues('sameShipping') });
 
   const submit = form.handleSubmit(async (values) => {
     clearFormError();
@@ -72,13 +82,13 @@ export function VariantTable({ product, mode = 'all' }: VariantTableProps) {
     const changes = toVariantChanges(product, values.variants, expectedStocks);
     if (!hasChanges(changes)) {
       // Typed differently but the same, e.g. "85.000" for 85000: show the values as saved.
-      form.reset(toVariantTableValues(product));
+      showSaved(product);
       return;
     }
     try {
       const saved = await save.mutateAsync(changes);
       setExpectedStocks(stocksOf(saved));
-      form.reset(toVariantTableValues(saved));
+      showSaved(saved);
       setIsSaved(true);
     } catch (error) {
       const moved = movedStocks(error);
@@ -104,7 +114,10 @@ export function VariantTable({ product, mode = 'all' }: VariantTableProps) {
         className="flex flex-col gap-4"
       >
         {formError ? <FormAlert>{formError}</FormAlert> : null}
-        {product.variants.length > 1 ? (
+        {mode === 'all' && hasManyVariants && product.type === 'physical' ? (
+          <SharedShipping rowCount={product.variants.length} />
+        ) : null}
+        {hasManyVariants ? (
           <ApplyToAll rowCount={product.variants.length} fields={fillable} />
         ) : null}
         <VariantRowsTable labels={labels} columns={columns} />

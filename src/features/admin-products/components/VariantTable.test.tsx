@@ -54,6 +54,7 @@ describe('VariantTable', () => {
     expect(cell('SKU', '250 g')).toHaveValue('KOPI-250');
     expect(cell('Price (Rp)', '1 kg')).toHaveValue('400000');
     expect(cell('Weight (g)', '1 kg')).toHaveValue('1000');
+    expect(screen.getByRole('checkbox', { name: 'Same for every variant' })).not.toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'On sale, 1 kg' })).toBeChecked();
     expect(screen.getByRole('button', { name: 'Save variants' })).toBeDisabled();
 
@@ -176,6 +177,58 @@ describe('VariantTable', () => {
     );
     expect(cell('Stock', '1 kg')).toHaveAccessibleDescription('Enter a whole number, e.g. 150000.');
     expect(api.saveVariants).not.toHaveBeenCalled();
+  });
+
+  it('shares one weight and size when every variant has the same', async () => {
+    const same = { ...coffee, variants: [small, { ...large, weightG: 250 }] };
+    vi.mocked(api.saveVariants).mockResolvedValue(same);
+    renderTable(same);
+
+    expect(screen.getByRole('checkbox', { name: 'Same for every variant' })).toBeChecked();
+    expect(screen.queryByRole('columnheader', { name: 'Weight (g)' })).not.toBeInTheDocument();
+    await retype(screen.getByRole('textbox', { name: 'Weight (g)' }), '300');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Length (cm)' }), '20');
+    await save();
+
+    await waitFor(() =>
+      expect(api.saveVariants).toHaveBeenCalledWith(coffee.id, [
+        { id: small.id, weightG: 300, lengthCm: 20 },
+        { id: large.id, weightG: 300, lengthCm: 20 },
+      ]),
+    );
+  });
+
+  it('checks the shared weight once', async () => {
+    renderTable({ ...coffee, variants: [small, { ...large, weightG: 250 }] });
+
+    await userEvent.clear(screen.getByRole('textbox', { name: 'Weight (g)' }));
+    await save();
+
+    expect(screen.getByRole('textbox', { name: 'Weight (g)' })).toHaveAccessibleDescription(
+      'This field is required.',
+    );
+    expect(api.saveVariants).not.toHaveBeenCalled();
+  });
+
+  it('gives each variant its own weight once sharing is switched off', async () => {
+    const same = { ...coffee, variants: [small, { ...large, weightG: 250 }] };
+    vi.mocked(api.saveVariants).mockResolvedValue(same);
+    renderTable(same);
+
+    await retype(screen.getByRole('textbox', { name: 'Weight (g)' }), '300');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Same for every variant' }));
+
+    expect(cell('Weight (g)', '250 g')).toHaveValue('300');
+    await retype(cell('Weight (g)', '1 kg'), '1200');
+    await save();
+
+    await waitFor(() =>
+      expect(api.saveVariants).toHaveBeenCalledWith(coffee.id, [
+        { id: small.id, weightG: 300 },
+        { id: large.id, weightG: 1200 },
+      ]),
+    );
+    expect(screen.getByRole('checkbox', { name: 'Same for every variant' })).not.toBeChecked();
   });
 
   it('has no stock, weight or size for a digital product, and no fill-in for one variant', () => {

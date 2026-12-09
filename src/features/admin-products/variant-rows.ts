@@ -1,3 +1,5 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import type { Resolver } from 'react-hook-form';
 import { z } from 'zod';
 
 import { optionalWholeNumber, wholeNumber } from '@/features/admin-shell';
@@ -17,6 +19,9 @@ import type { AdminProduct, AdminVariant, VariantChange } from './products.api';
 /* The variant table: one row per variant, every field typed as text until it is validated. */
 
 export const DIMENSIONS = ['lengthCm', 'widthCm', 'heightCm'] as const;
+/** What shipping rates are worked out from; the same for every variant unless switched off. */
+export const SHIPPING_FIELDS = ['weightG', ...DIMENSIONS] as const;
+export type ShippingField = (typeof SHIPPING_FIELDS)[number];
 
 /** The columns a row can have, in the table's order. */
 export const ROW_FIELDS = [
@@ -46,22 +51,30 @@ export const ROW_FIELD_MAX: Record<TextRowField, number> = {
 
 const skip = z.string().transform(() => null);
 
-/**
- * One row's rules. Physical variants have stock and a weight for shipping rates; a compare-at
- * price is the price before a discount, so it must be above the price.
- */
-export function variantRowSchema(type: ProductType) {
+/** Physical variants need a weight for shipping rates; digital ones skip weight and size. */
+function shippingShape(type: ProductType) {
   const isPhysical = type === 'physical';
+  return {
+    weightG: isPhysical ? grams : skip,
+    lengthCm: isPhysical ? centimetres : skip,
+    widthCm: isPhysical ? centimetres : skip,
+    heightCm: isPhysical ? centimetres : skip,
+  };
+}
+
+/**
+ * One row's rules. Physical variants have stock and, unless `shipping` is false because the
+ * table shares one weight and size, their own weight and size. A compare-at price is the price
+ * before a discount, so it must be above the price.
+ */
+export function variantRowSchema(type: ProductType, { shipping = true } = {}) {
   return z
     .object({
       sku: skuField,
       price: wholeNumber(MAX_PRICE),
       compareAtPrice: optionalWholeNumber(MAX_PRICE),
-      stock: isPhysical ? wholeNumber(MAX_STOCK) : skip,
-      weightG: isPhysical ? grams : skip,
-      lengthCm: isPhysical ? centimetres : skip,
-      widthCm: isPhysical ? centimetres : skip,
-      heightCm: isPhysical ? centimetres : skip,
+      stock: type === 'physical' ? wholeNumber(MAX_STOCK) : skip,
+      ...shippingShape(shipping ? type : 'digital'),
       isActive: z.boolean(),
     })
     .refine(({ price, compareAtPrice }) => compareAtPrice === null || compareAtPrice > price, {
@@ -73,12 +86,34 @@ export function variantRowSchema(type: ProductType) {
 export type VariantRowValues = z.input<ReturnType<typeof variantRowSchema>>;
 export type VariantRowOutput = z.output<ReturnType<typeof variantRowSchema>>;
 
-export function variantTableSchema(type: ProductType) {
-  return z.object({ variants: z.array(variantRowSchema(type)) });
+/**
+ * The whole table. With `sameShipping`, the `shared` weight and size are checked once and copied
+ * into every row; without it each row's own are checked and `shared` is ignored.
+ */
+export function variantTableSchema(type: ProductType, sameShipping: boolean) {
+  return z
+    .object({
+      sameShipping: z.boolean(),
+      shared: z.object(shippingShape(sameShipping ? type : 'digital')),
+      variants: z.array(variantRowSchema(type, { shipping: !sameShipping })),
+    })
+    .transform(({ shared, variants }): { variants: VariantRowOutput[] } => ({
+      variants: sameShipping ? variants.map((row) => ({ ...row, ...shared })) : variants,
+    }));
 }
 
 export type VariantTableValues = z.input<ReturnType<typeof variantTableSchema>>;
 export type VariantTableOutput = z.output<ReturnType<typeof variantTableSchema>>;
+
+/** Checks the table with the rules its `sameShipping` switch picks. */
+export function variantTableResolver(
+  type: ProductType,
+): Resolver<VariantTableValues, unknown, VariantTableOutput> {
+  const shared = zodResolver(variantTableSchema(type, true));
+  const perVariant = zodResolver(variantTableSchema(type, false));
+  return (values, context, options) =>
+    values.sameShipping ? shared(values, context, options) : perVariant(values, context, options);
+}
 
 const text = (value: number | null) => (value === null ? '' : String(value));
 
@@ -96,8 +131,21 @@ export function toVariantRow(variant: AdminVariant): VariantRowValues {
   };
 }
 
+/** Physical variants that all weigh and measure the same share one weight and size. */
 export function toVariantTableValues(product: AdminProduct): VariantTableValues {
-  return { variants: product.variants.map(toVariantRow) };
+  const variants = product.variants.map(toVariantRow);
+  const [first] = variants;
+  const shared = {
+    weightG: first?.weightG ?? '',
+    lengthCm: first?.lengthCm ?? '',
+    widthCm: first?.widthCm ?? '',
+    heightCm: first?.heightCm ?? '',
+  };
+  const sameShipping =
+    product.type === 'physical' &&
+    variants.length > 1 &&
+    variants.every((row) => SHIPPING_FIELDS.every((field) => row[field] === shared[field]));
+  return { sameShipping, shared, variants };
 }
 
 /** The form paths an API error can name as `body.variants.<row>.<field>`. */
