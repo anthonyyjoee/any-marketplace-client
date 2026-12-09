@@ -15,9 +15,6 @@ export type ProductPage = {
 
 const PATH = '/api/v1/admin/products';
 const ID_PATH = '/api/v1/admin/products/{id}';
-const VARIANT_PATH = '/api/v1/admin/products/{id}/variants/{variantId}';
-
-export type VariantRef = { productId: string; variantId: string };
 
 type JsonBody<Path extends keyof paths, Method extends 'post' | 'patch' | 'put'> =
   NonNullable<paths[Path][Method] extends { requestBody?: infer Body } ? Body : never> extends {
@@ -28,10 +25,11 @@ type JsonBody<Path extends keyof paths, Method extends 'post' | 'patch' | 'put'>
 
 export type CreateProductBody = JsonBody<'/api/v1/admin/products', 'post'>;
 export type UpdateProductBody = JsonBody<'/api/v1/admin/products/{id}', 'patch'>;
-export type UpdateVariantBody = JsonBody<
-  '/api/v1/admin/products/{id}/variants/{variantId}',
-  'patch'
->;
+/** One entry of `PUT …/variants`: a variant's id and the fields that change. */
+export type VariantChange = JsonBody<
+  '/api/v1/admin/products/{id}/variants',
+  'put'
+>['variants'][number];
 type SetOptionsBody = JsonBody<'/api/v1/admin/products/{id}/options', 'put'>;
 
 export async function fetchProducts(query: ProductListQuery): Promise<ProductPage> {
@@ -53,31 +51,20 @@ export async function updateProduct(id: string, body: UpdateProductBody): Promis
   return data;
 }
 
-const variantParams = ({ productId, variantId }: VariantRef) => ({
-  path: { id: productId, variantId },
-});
-
-/** Sets a variant's price and compare-at price (null for none); returns the product. */
-export async function setVariantPrice(
-  ref: VariantRef,
-  body: { price: number; compareAtPrice: number | null },
-): Promise<AdminProduct> {
-  const { data } = await unwrap(
-    browserApi.PUT(`${VARIANT_PATH}/price`, { params: variantParams(ref), body }),
-  );
-  return data;
-}
-
 /**
- * Sets a physical variant's stock, if it is still `expectedStock`; otherwise the API refuses with
- * STOCK_CHANGED and `details.stock`. Returns the product.
+ * Saves many variants at once: each entry names a variant and the fields that change. Stock is
+ * saved only where it is still `expectedStock`; otherwise the API refuses with STOCK_CHANGED and
+ * `details.variants` = `[{ id, stock }]`. Returns the product.
  */
-export async function setVariantStock(
-  ref: VariantRef,
-  body: { stock: number; expectedStock: number },
+export async function saveVariants(
+  productId: string,
+  variants: VariantChange[],
 ): Promise<AdminProduct> {
   const { data } = await unwrap(
-    browserApi.PUT(`${VARIANT_PATH}/stock`, { params: variantParams(ref), body }),
+    browserApi.PUT(`${ID_PATH}/variants`, {
+      params: { path: { id: productId } },
+      body: { variants },
+    }),
   );
   return data;
 }
@@ -95,17 +82,6 @@ export async function setProductOptions(
       params: { path: { id: productId } },
       body: { options },
     }),
-  );
-  return data;
-}
-
-/** Changes a variant's SKU, weight, size or on-sale switch; returns the product. */
-export async function updateVariant(
-  ref: VariantRef,
-  body: UpdateVariantBody,
-): Promise<AdminProduct> {
-  const { data } = await unwrap(
-    browserApi.PATCH(VARIANT_PATH, { params: variantParams(ref), body }),
   );
   return data;
 }

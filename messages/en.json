@@ -232,17 +232,7 @@
       "inventory": {
         "title": "Price and stock",
         "description": "{name}. Every change is recorded in the audit log.",
-        "loading": "Loading variants…",
-        "price": "Price (Rp)",
-        "compareAtPrice": "Compare-at price (Rp)",
-        "compareAtHint": "Leave empty when there's no discount.",
-        "stock": "Stock",
-        "save": "Save",
-        "saving": "Saving…",
-        "saved": "Saved.",
-        "inactive": "Switched off",
-        "stockChanged": "The stock just changed to {stock}, perhaps because of an order. Check it and save again.",
-        "sectionDescription": "Every price and stock change is recorded in the audit log."
+        "loading": "Loading variants…"
       },
       "new": "New product",
       "delivery": {
@@ -320,13 +310,35 @@
         "saved": "Options saved; the variants are updated."
       },
       "variants": {
-        "title": "Variants",
-        "description": "{count, plural, one {# variant} other {# variants}}. Each one's SKU, weight and size.",
-        "isActive": "On sale",
-        "isActiveHint": "Variants that aren't on sale stay listed but can't be bought.",
-        "save": "Save",
+        "title": "Variants, prices and stock",
+        "description": "{count, plural, one {# variant} other {# variants}}. Edit them in the table, then save once. Price and stock changes are recorded in the audit log.",
+        "caption": "Variants",
+        "variant": "Variant",
+        "main": "Main variant",
+        "columns": {
+          "sku": "SKU",
+          "price": "Price (Rp)",
+          "compareAtPrice": "Compare-at price (Rp)",
+          "stock": "Stock",
+          "weightG": "Weight (g)",
+          "lengthCm": "Length (cm)",
+          "widthCm": "Width (cm)",
+          "heightCm": "Height (cm)",
+          "isActive": "On sale"
+        },
+        "cell": "{column}, {variant}",
+        "hint": "Leave the compare-at price empty when there's no discount. Variants that aren't on sale stay listed but can't be bought.",
+        "applyAll": {
+          "title": "Fill in at once",
+          "hint": "Fill in the columns to set on every variant; leave the others empty.",
+          "label": "{column} for every variant",
+          "apply": "Apply to all variants",
+          "applied": "Applied to {count, plural, one {# variant} other {# variants}}. Check the table, then save."
+        },
+        "save": "Save variants",
         "saving": "Saving…",
-        "saved": "Saved."
+        "saved": "Saved.",
+        "stockChanged": "The stock just changed to {stock}, perhaps because of an order. Check it and save again."
       },
       "images": {
         "title": "Images",

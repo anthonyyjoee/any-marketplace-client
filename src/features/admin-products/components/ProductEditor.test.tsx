@@ -28,7 +28,7 @@ describe('ProductEditor', () => {
       '/admin/products',
     );
     expect(screen.getByRole('textbox', { name: 'Name (English)' })).toHaveValue('Gayo Coffee');
-    for (const section of ['Options', 'Variants', 'Price and stock']) {
+    for (const section of ['Options', 'Variants, prices and stock']) {
       expect(screen.getByRole('region', { name: section })).toBeInTheDocument();
     }
   });

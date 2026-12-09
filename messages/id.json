@@ -232,17 +232,7 @@
       "inventory": {
         "title": "Harga dan stok",
         "description": "{name}. Setiap perubahan tercatat di log audit.",
-        "loading": "Memuat varian…",
-        "price": "Harga (Rp)",
-        "compareAtPrice": "Harga coret (Rp)",
-        "compareAtHint": "Kosongkan jika tidak ada diskon.",
-        "stock": "Stok",
-        "save": "Simpan",
-        "saving": "Menyimpan…",
-        "saved": "Tersimpan.",
-        "inactive": "Nonaktif",
-        "stockChanged": "Stok baru saja berubah menjadi {stock}, mungkin karena ada pesanan. Periksa lalu simpan lagi.",
-        "sectionDescription": "Setiap perubahan harga dan stok tercatat di log audit."
+        "loading": "Memuat varian…"
       },
       "new": "Produk baru",
       "delivery": {
@@ -320,13 +310,35 @@
         "saved": "Opsi tersimpan; varian sudah diperbarui."
       },
       "variants": {
-        "title": "Varian",
-        "description": "{count} varian. SKU, berat, dan ukuran tiap varian.",
-        "isActive": "Dijual",
-        "isActiveHint": "Varian yang tidak dijual tetap tampil, tetapi tidak bisa dibeli.",
-        "save": "Simpan",
+        "title": "Varian, harga, dan stok",
+        "description": "{count} varian. Ubah langsung di tabel, lalu simpan sekali. Perubahan harga dan stok tercatat di log audit.",
+        "caption": "Daftar varian",
+        "variant": "Varian",
+        "main": "Varian utama",
+        "columns": {
+          "sku": "SKU",
+          "price": "Harga (Rp)",
+          "compareAtPrice": "Harga coret (Rp)",
+          "stock": "Stok",
+          "weightG": "Berat (g)",
+          "lengthCm": "Panjang (cm)",
+          "widthCm": "Lebar (cm)",
+          "heightCm": "Tinggi (cm)",
+          "isActive": "Dijual"
+        },
+        "cell": "{column}, {variant}",
+        "hint": "Kosongkan harga coret jika tidak ada diskon. Varian yang tidak dijual tetap tampil, tetapi tidak bisa dibeli.",
+        "applyAll": {
+          "title": "Isi sekaligus",
+          "hint": "Isi kolom yang ingin disamakan untuk semua varian; kosongkan yang lain.",
+          "label": "{column} untuk semua varian",
+          "apply": "Terapkan ke semua varian",
+          "applied": "Diterapkan ke {count} varian. Periksa tabel, lalu simpan."
+        },
+        "save": "Simpan varian",
         "saving": "Menyimpan…",
-        "saved": "Tersimpan."
+        "saved": "Tersimpan.",
+        "stockChanged": "Stok baru saja berubah menjadi {stock}, mungkin karena ada pesanan. Periksa lalu simpan lagi."
       },
       "images": {
         "title": "Gambar",

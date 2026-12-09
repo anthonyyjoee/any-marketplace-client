@@ -8,17 +8,14 @@ import {
   duplicateProduct,
   fetchProduct,
   fetchProducts,
+  saveVariants,
   setProductOptions,
-  setVariantPrice,
-  setVariantStock,
-  updateVariant,
 } from './products.api';
 import { buildListItem, buildProduct } from './products.fixtures';
 
 const fetch = vi.fn<(request: Request) => Promise<Response>>();
 const product = buildProduct();
-const variant = product.variants[0];
-const ref = { productId: product.id, variantId: variant?.id ?? '' };
+const variantId = product.variants[0]?.id ?? '';
 
 beforeEach(() => {
   vi.stubGlobal('fetch', fetch);
@@ -66,35 +63,22 @@ describe('products.api', () => {
     expect(new URL(lastRequest().url).pathname).toBe(`/api/v1/admin/products/${product.id}`);
   });
 
-  it('sets a variant’s price and its stock on their own endpoints', async () => {
+  it('sets the options and saves the variants in one request', async () => {
     fetch.mockImplementation(() => Promise.resolve(Response.json({ data: product })));
-    const variantPath = `/api/v1/admin/products/${product.id}/variants/${ref.variantId}`;
-
-    await setVariantPrice(ref, { price: 100, compareAtPrice: null });
-    expect(new URL(lastRequest().url).pathname).toBe(`${variantPath}/price`);
-    expect(await lastRequest().json()).toEqual({ price: 100, compareAtPrice: null });
-
-    await setVariantStock(ref, { stock: 5, expectedStock: 12 });
-    expect(lastRequest().method).toBe('PUT');
-    expect(new URL(lastRequest().url).pathname).toBe(`${variantPath}/stock`);
-    expect(await lastRequest().json()).toEqual({ stock: 5, expectedStock: 12 });
-  });
-
-  it('sets the options and edits a variant', async () => {
-    fetch.mockImplementation(() => Promise.resolve(Response.json({ data: product })));
+    const productPath = `/api/v1/admin/products/${product.id}`;
 
     await setProductOptions(product.id, []);
     expect(lastRequest().method).toBe('PUT');
-    expect(new URL(lastRequest().url).pathname).toBe(
-      `/api/v1/admin/products/${product.id}/options`,
-    );
+    expect(new URL(lastRequest().url).pathname).toBe(`${productPath}/options`);
     expect(await lastRequest().json()).toEqual({ options: [] });
 
-    await updateVariant(ref, { isActive: false });
-    expect(lastRequest().method).toBe('PATCH');
-    expect(new URL(lastRequest().url).pathname).toBe(
-      `/api/v1/admin/products/${product.id}/variants/${ref.variantId}`,
-    );
+    const variants = [
+      { id: variantId, price: 100, compareAtPrice: null, stock: 5, expectedStock: 12 },
+    ];
+    await expect(saveVariants(product.id, variants)).resolves.toEqual(product);
+    expect(lastRequest().method).toBe('PUT');
+    expect(new URL(lastRequest().url).pathname).toBe(`${productPath}/variants`);
+    expect(await lastRequest().json()).toEqual({ variants });
   });
 
   it('archives and duplicates a product', async () => {

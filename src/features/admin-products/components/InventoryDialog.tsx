@@ -16,11 +16,11 @@ import { FormAlert } from '@/components/ui/form-alert';
 import { errorMessageKey } from '@/lib/api/error-messages';
 
 import { useProduct } from '../hooks/useProducts';
-import { VariantInventoryForm } from './VariantInventoryForm';
+import { VariantTable } from './VariantTable';
 
 type InventoryDialogProps = { productId: string; name: string; onClose: () => void };
 
-/** Price and stock of every variant of one product, each saved on its own (ADM-2). */
+/** Price and stock of every variant of one product, in one table saved at once (ADM-2). */
 export function InventoryDialog({ productId, name, onClose }: InventoryDialogProps) {
   const t = useTranslations('admin.products.inventory');
   const common = useTranslations('admin.form');
@@ -29,9 +29,7 @@ export function InventoryDialog({ productId, name, onClose }: InventoryDialogPro
 
   let body;
   if (product) {
-    body = product.variants.map((variant) => (
-      <VariantInventoryForm key={variant.id} product={product} variant={variant} />
-    ));
+    body = <VariantTable product={product} mode="inventory" />;
   } else if (error) {
     body = <FormAlert>{messages(errorMessageKey(error))}</FormAlert>;
   } else {
@@ -45,7 +43,7 @@ export function InventoryDialog({ productId, name, onClose }: InventoryDialogPro
           <DialogTitle>{t('title')}</DialogTitle>
           <DialogDescription>{t('description', { name })}</DialogDescription>
         </DialogHeader>
-        <div className="flex max-h-96 flex-col gap-3 overflow-y-auto">{body}</div>
+        <div className="max-h-96 overflow-y-auto">{body}</div>
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline">{common('close')}</Button>

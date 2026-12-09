@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { FormAlert } from '@/components/ui/form-alert';
 import { ADMIN_LOCALE } from '@/config/admin';
-import { PageHeader } from '@/features/admin-shell';
+import { FormSection, PageHeader } from '@/features/admin-shell';
 import { errorMessageKey } from '@/lib/api/error-messages';
 import { formatDate } from '@/lib/format';
 
@@ -16,13 +16,14 @@ import { LicenseKeysEditor } from './LicenseKeysEditor';
 import { OptionsEditor } from './OptionsEditor';
 import { ProductForm } from './ProductForm';
 import { ProductStatusBadge } from './ProductStatusBadge';
-import { VariantSections } from './VariantSections';
+import { VariantTable } from './VariantTable';
 
 type ProductEditorProps = { id: string };
 
 /** A product's page: its details, and the sections for its variants, images and files. */
 export function ProductEditor({ id }: ProductEditorProps) {
   const t = useTranslations('admin.products.editor');
+  const variants = useTranslations('admin.products.variants');
   const messages = useTranslations();
   const { data: product, error } = useProduct(id);
 
@@ -50,7 +51,13 @@ export function ProductEditor({ id }: ProductEditorProps) {
       <ProductForm key={product.id} product={product} />
       <ImagesEditor product={product} />
       <OptionsEditor key={`options-${product.id}`} product={product} />
-      <VariantSections product={product} />
+      <FormSection
+        title={variants('title')}
+        description={variants('description', { count: product.variants.length })}
+      >
+        {/* New options mean new variants: the table starts again from them. */}
+        <VariantTable key={product.variants.map(({ id }) => id).join()} product={product} />
+      </FormSection>
       {product.digitalDelivery === 'file' ? <DigitalFilesEditor product={product} /> : null}
       {product.digitalDelivery === 'license_key' ? <LicenseKeysEditor product={product} /> : null}
     </div>
