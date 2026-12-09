@@ -11,3 +11,6 @@ NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH
 # true once the Google provider is configured in Supabase Auth.
 NEXT_PUBLIC_AUTH_GOOGLE=false
+# Cloudflare Web Analytics site token (dashboard > Web Analytics). Leave unset to load no beacon;
+# set it only for production in wrangler.jsonc.
+# NEXT_PUBLIC_CF_ANALYTICS_TOKEN=

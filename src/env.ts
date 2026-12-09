@@ -26,6 +26,8 @@ const envSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
+  /** Cloudflare Web Analytics site token; the beacon loads only when it is set (production). */
+  NEXT_PUBLIC_CF_ANALYTICS_TOKEN: z.string().min(1).optional(),
 });
 
 export type Env = {
@@ -35,6 +37,7 @@ export type Env = {
   NEXT_PUBLIC_SUPABASE_URL: string;
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: string;
   NEXT_PUBLIC_AUTH_GOOGLE: boolean;
+  NEXT_PUBLIC_CF_ANALYTICS_TOKEN?: string;
 };
 
 /** Validates the environment; throws one error listing every missing or invalid variable. */
@@ -69,4 +72,5 @@ export const env = parseEnv({
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
   NEXT_PUBLIC_AUTH_GOOGLE: process.env.NEXT_PUBLIC_AUTH_GOOGLE,
+  NEXT_PUBLIC_CF_ANALYTICS_TOKEN: process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN,
 });
