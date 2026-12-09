@@ -77,7 +77,7 @@ export default defineConfig(
       ],
       // Styling goes through Tailwind token classes (see docs/theming.md), never inline styles.
       'react/forbid-dom-props': ['error', { forbid: ['style'] }],
-      // Only src/env.ts reads process.env, so every variable is validated in one place.
+      // Only src/env.ts (public values) and src/env.server.ts (secrets) read process.env.
       'no-restricted-properties': [
         'error',
         { object: 'process', property: 'env', message: 'Import `env` from @/env instead.' },
@@ -103,7 +103,7 @@ export default defineConfig(
     rules: { '@next/next/no-html-link-for-pages': 'off' },
   },
   {
-    files: ['src/env.ts', '*.config.{js,ts}'],
+    files: ['src/env.ts', 'src/env.server.ts', '*.config.{js,ts}'],
     rules: { 'no-restricted-properties': 'off' },
   },
   {
