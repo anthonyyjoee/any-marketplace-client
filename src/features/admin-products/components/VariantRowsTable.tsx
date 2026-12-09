@@ -52,8 +52,14 @@ function SharedStockCell({ row, lead, label, leadLabel }: SharedStockCellProps) 
         value={stock}
         className="min-w-24 bg-muted"
       />
-      <p id={hintId} className="text-xs text-muted-foreground">
-        {t('sharedStock', { variant: leadLabel })}
+      {/* Short to keep rows low in long tables; the whole sentence for screen readers and on hover. */}
+      <p
+        id={hintId}
+        title={t('sharedStock', { variant: leadLabel })}
+        className="text-xs whitespace-nowrap text-muted-foreground"
+      >
+        <span aria-hidden>{t('sharedStockShort')}</span>
+        <span className="sr-only">{t('sharedStock', { variant: leadLabel })}</span>
       </p>
     </div>
   );

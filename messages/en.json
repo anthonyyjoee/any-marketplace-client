@@ -322,6 +322,7 @@
         "description": "{count, plural, one {# variant} other {# variants}}. Edit them in the table, then save once. Price and stock changes are recorded in the audit log.",
         "caption": "Variants",
         "sharedStock": "Shares stock with {variant}",
+        "sharedStockShort": "Shared stock",
         "variant": "Variant",
         "main": "Main variant",
         "columns": {

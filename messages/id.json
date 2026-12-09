@@ -322,6 +322,7 @@
         "description": "{count} varian. Ubah langsung di tabel, lalu simpan sekali. Perubahan harga dan stok tercatat di log audit.",
         "caption": "Daftar varian",
         "sharedStock": "Berbagi stok dengan {variant}",
+        "sharedStockShort": "Stok bersama",
         "variant": "Varian",
         "main": "Varian utama",
         "columns": {

@@ -157,6 +157,7 @@ describe('ApplyToAll in the variant table', () => {
 
     expect(cell('Stock', 'ground')).toHaveAttribute('readonly');
     expect(cell('Stock', 'ground')).toHaveAccessibleDescription('Shares stock with whole');
+    expect(screen.getByText('Shared stock')).toHaveAttribute('aria-hidden');
     await retype(cell('Stock', 'whole'), '9');
     expect(cell('Stock', 'ground')).toHaveValue('9');
 
