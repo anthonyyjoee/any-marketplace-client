@@ -48,6 +48,18 @@ describe('ProductPurchase', () => {
     expect(screen.getByText('Rp 320.000')).toBeInTheDocument();
   });
 
+  it('shows how much a value changes the price', async () => {
+    renderPurchase();
+
+    expect(screen.getByRole('radio', { name: /^1 kg \(Rp\s215\.000 more\)$/ })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /^1 kg/ }));
+
+    expect(
+      screen.getByRole('radio', { name: /^250 g \(Rp\s215\.000 less\)$/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('−Rp 215.000')).toBeInTheDocument();
+  });
+
   it('shows the price alone for a product without options', () => {
     renderPurchase({
       options: [],

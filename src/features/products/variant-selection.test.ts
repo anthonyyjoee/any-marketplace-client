@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { product } from './products.fixtures';
-import { findVariant, initialSelection, selectValue, valueState } from './variant-selection';
+import {
+  findVariant,
+  initialSelection,
+  priceDifference,
+  selectValue,
+  valueState,
+} from './variant-selection';
 
 // 250g+whole (v1), 250g+ground (v2, sold out), 1kg+whole (v3); no 1kg+ground.
 const { options, variants } = product();
@@ -56,5 +62,20 @@ describe('selectValue', () => {
       size: '1kg',
       grind: 'whole',
     });
+  });
+});
+
+describe('priceDifference', () => {
+  it('compares the variant a value leads to with the chosen one', () => {
+    const chosen = { size: '250g', grind: 'whole' };
+    expect(priceDifference(options, variants, chosen, 'size', '1kg')).toBe(215_000);
+    expect(priceDifference(options, variants, chosen, 'grind', 'ground')).toBe(0);
+    expect(
+      priceDifference(options, variants, { size: '1kg', grind: 'whole' }, 'size', '250g'),
+    ).toBe(-215_000);
+  });
+
+  it('is null until a whole variant is chosen', () => {
+    expect(priceDifference(options, variants, { size: '250g' }, 'size', '1kg')).toBeNull();
   });
 });
