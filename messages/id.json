@@ -308,6 +308,9 @@
         "addValue": "Tambah nilai untuk {name}",
         "removeOption": "Hapus opsi {name}",
         "removeValue": "Hapus {value} dari {name}",
+        "splitsStock": "Setiap nilai punya stok sendiri",
+        "splitsStockHint": "Hapus centang jika semua nilai diambil dari satu stok, misalnya gilingan dari biji yang sama atau pilihan bungkus kado.",
+        "splitsStockSaved": "Saat disimpan, stoknya dijumlahkan; jika dicentang lagi nanti, stok tetap di nilai pertama.",
         "variantCount": "Menghasilkan {count} varian.",
         "tooManyVariants": "Opsi ini menghasilkan {count} varian; maksimal {max}. Kurangi nilainya.",
         "save": "Simpan opsi",
@@ -318,6 +321,7 @@
         "title": "Varian, harga, dan stok",
         "description": "{count} varian. Ubah langsung di tabel, lalu simpan sekali. Perubahan harga dan stok tercatat di log audit.",
         "caption": "Daftar varian",
+        "sharedStock": "Berbagi stok dengan {variant}",
         "variant": "Varian",
         "main": "Varian utama",
         "columns": {

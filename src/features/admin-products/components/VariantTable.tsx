@@ -12,6 +12,7 @@ import { useSaveVariants } from '../hooks/useVariantMutations';
 import { variantPositions } from '../option-filters';
 import { variantLabel } from '../product-display';
 import type { AdminProduct } from '../products.api';
+import { savedPoolLeads } from '../stock-pools';
 import {
   SHIPPING_FIELDS,
   hasChanges,
@@ -72,6 +73,7 @@ export function VariantTable({ product, mode = 'all' }: VariantTableProps) {
     (column): column is TextRowField => column !== 'sku' && column !== 'isActive',
   );
   const labels = product.variants.map((variant) => variantLabel(product, variant) ?? t('main'));
+  const stockLeads = savedPoolLeads(product.variants);
 
   // Keeps the admin's choice: per-variant sizes that happen to be equal stay per variant.
   const showSaved = (saved: AdminProduct) =>
@@ -127,9 +129,10 @@ export function VariantTable({ product, mode = 'all' }: VariantTableProps) {
               values: option.values.map(({ label }) => label.id),
             }))}
             positions={variantPositions(product)}
+            stockLeads={stockLeads}
           />
         ) : null}
-        <VariantRowsTable labels={labels} columns={columns} />
+        <VariantRowsTable labels={labels} columns={columns} stockLeads={stockLeads} />
         {mode === 'all' ? <p className="text-sm text-muted-foreground">{t('hint')}</p> : null}
         <div className="flex items-center justify-end gap-3">
           <p role="status" className="text-sm text-muted-foreground">

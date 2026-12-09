@@ -308,6 +308,9 @@
         "addValue": "Add a value to {name}",
         "removeOption": "Remove option {name}",
         "removeValue": "Remove {value} from {name}",
+        "splitsStock": "Each value has its own stock",
+        "splitsStockHint": "Untick when the values come out of one stock, such as grinds of the same beans or a gift wrap choice.",
+        "splitsStockSaved": "Saving adds their stock together; ticking it again later leaves the stock with the first value.",
         "variantCount": "Makes {count, plural, one {# variant} other {# variants}}.",
         "tooManyVariants": "These options make {count} variants; the most is {max}. Remove some values.",
         "save": "Save options",
@@ -318,6 +321,7 @@
         "title": "Variants, prices and stock",
         "description": "{count, plural, one {# variant} other {# variants}}. Edit them in the table, then save once. Price and stock changes are recorded in the audit log.",
         "caption": "Variants",
+        "sharedStock": "Shares stock with {variant}",
         "variant": "Variant",
         "main": "Main variant",
         "columns": {

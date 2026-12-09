@@ -176,6 +176,32 @@ describe('ProductForm', () => {
     });
   });
 
+  it('creates variants that share stock when an option doesn’t split it', async () => {
+    vi.mocked(api.createProduct).mockResolvedValue(buildProduct());
+    renderWithProviders(<ProductForm />);
+
+    await userEvent.type(field('Name (Bahasa Indonesia)'), 'Kopi Gayo');
+    await showLanguage('Name', 'English');
+    await userEvent.type(field('Name (English)'), 'Gayo Coffee');
+    await userEvent.type(screen.getByLabelText('Price (Rp)'), '85000');
+    await userEvent.type(screen.getByLabelText('Weight (grams)'), '250');
+    await addSizes();
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Each value has its own stock' }));
+    await userEvent.type(field('SKU, 250 g'), 'kopi-250');
+    await userEvent.type(field('SKU, 1 kg'), 'kopi-1kg');
+    await userEvent.type(field('Stock, 250 g'), '20');
+
+    expect(field('Stock, 1 kg')).toHaveValue('20');
+    expect(field('Stock, 1 kg')).toHaveAccessibleDescription('Shares stock with 250 g');
+    await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
+
+    await waitFor(() => expect(api.createProduct).toHaveBeenCalled());
+    expect(vi.mocked(api.createProduct).mock.calls[0]?.[0]).toMatchObject({
+      options: [{ key: 'ukuran', splitsStock: false }],
+      variants: [{ stock: 20 }, { stock: 20 }],
+    });
+  });
+
   it('shows a taken SKU on its variant’s row', async () => {
     vi.mocked(api.createProduct).mockRejectedValue(
       new ApiError(409, {

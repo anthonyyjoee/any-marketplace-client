@@ -61,7 +61,7 @@ export function OptionsEditor({ product }: OptionsEditorProps) {
           className="flex flex-col gap-4"
         >
           {formError ? <FormAlert>{formError}</FormAlert> : null}
-          <OptionList />
+          <OptionList stockChoice={product.type === 'physical' ? 'saved' : undefined} />
           <div className="flex items-center justify-end gap-3">
             <p role="status" className="text-sm text-muted-foreground">
               {isSaved ? t('saved') : null}

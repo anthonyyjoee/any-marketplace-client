@@ -11,10 +11,16 @@ import { MAX_OPTION_VALUES, OPTION_NAME_MAX_LENGTH } from '../admin-products.con
 import { emptyValue } from '../options-form';
 import type { OptionsFormValues } from '../options-form';
 
-type OptionFieldsProps = { index: number; onRemove: () => void };
+/** Whether an option may share stock: for a new product, or a saved one (saving moves stock). */
+export type StockChoice = 'new' | 'saved';
 
-/** One option: its name in both languages and its values, each in both languages. */
-export function OptionFields({ index, onRemove }: OptionFieldsProps) {
+type OptionFieldsProps = { index: number; onRemove: () => void; stockChoice?: StockChoice };
+
+/**
+ * One option: its name in both languages, its values, each in both languages, and, for physical
+ * products, whether each value has its own stock.
+ */
+export function OptionFields({ index, onRemove, stockChoice }: OptionFieldsProps) {
   const t = useTranslations('admin.products.options');
   const fieldError = useFieldError();
   const {
@@ -55,6 +61,24 @@ export function OptionFields({ index, onRemove }: OptionFieldsProps) {
           <Trash2 aria-hidden />
         </Button>
       </div>
+      {stockChoice ? (
+        <label className="flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="mt-0.5 size-4 accent-primary"
+            aria-labelledby={`option-${index}-stock`}
+            aria-describedby={`option-${index}-stock-hint`}
+            {...register(`options.${index}.splitsStock`)}
+          />
+          <span className="flex flex-col gap-1">
+            <span id={`option-${index}-stock`}>{t('splitsStock')}</span>
+            <span id={`option-${index}-stock-hint`} className="text-xs text-muted-foreground">
+              {t('splitsStockHint')}
+              {stockChoice === 'saved' ? ` ${t('splitsStockSaved')}` : null}
+            </span>
+          </span>
+        </label>
+      ) : null}
       <ul className="flex flex-col gap-3 ps-4">
         {values.fields.map((field, valueIndex) => {
           const valueErrors = optionErrors?.values?.[valueIndex]?.label;

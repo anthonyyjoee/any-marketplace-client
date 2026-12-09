@@ -18,6 +18,7 @@ import {
 import type { Change, ChangeMode, ChangeUnit } from '../bulk-change';
 import { matchingRows } from '../option-filters';
 import type { OptionFilter } from '../option-filters';
+import { leadRows } from '../stock-pools';
 import type { TextRowField, VariantRowValues } from '../variant-rows';
 
 type ApplyToAllProps = {
@@ -28,6 +29,8 @@ type ApplyToAllProps = {
   filters?: readonly OptionFilter[];
   /** Each row's value per option, as positions in `filters`' values. */
   positions?: readonly (readonly number[])[];
+  /** Rows that share stock with another show its stock; stock changes go to that row once. */
+  stockLeads?: readonly number[];
 };
 
 const EMPTY: Partial<Record<TextRowField, string>> = {};
@@ -41,7 +44,13 @@ type SaleChoice = (typeof SALE_CHOICES)[number];
  * leave their column as it is; the option filters narrow it to the rows of the values chosen.
  * Taking a combination off sale is how a product leaves out one it doesn't sell.
  */
-export function ApplyToAll({ rowCount, fields, filters = [], positions = [] }: ApplyToAllProps) {
+export function ApplyToAll({
+  rowCount,
+  fields,
+  filters = [],
+  positions = [],
+  stockLeads,
+}: ApplyToAllProps) {
   const t = useTranslations('admin.products.variants');
   const { getValues, setValue } = useFormContext<{ variants: VariantRowValues[] }>();
   const [values, setValues] = useState(EMPTY);
@@ -64,7 +73,8 @@ export function ApplyToAll({ rowCount, fields, filters = [], positions = [] }: A
 
   function apply() {
     for (const field of filled) {
-      for (const row of rows) {
+      const targets = field === 'stock' && stockLeads ? leadRows(rows, stockLeads) : rows;
+      for (const row of targets) {
         const current = getValues(`variants.${row}.${field}`);
         const next = changedValue(current, values[field] ?? '', field, change);
         if (next !== null && next !== current) {

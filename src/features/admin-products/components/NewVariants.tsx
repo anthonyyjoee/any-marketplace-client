@@ -7,6 +7,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { MAX_VARIANTS } from '../admin-products.constants';
 import { combinationLabels, matchRows, optionCombinations } from '../new-variants';
 import type { ProductFormValues } from '../product-form';
+import { newPoolLeads } from '../stock-pools';
 import { SHIPPING_FIELDS } from '../variant-rows';
 import type { RowField, TextRowField } from '../variant-rows';
 import { ApplyToAll } from './ApplyToAll';
@@ -55,7 +56,7 @@ export function NewVariants() {
   if (options.length === 0) {
     return (
       <div className="flex flex-col gap-6">
-        <OptionList />
+        <OptionList stockChoice={isPhysical ? 'new' : undefined} />
         <FirstVariantFields />
       </div>
     );
@@ -69,6 +70,7 @@ export function NewVariants() {
   const shipping: TextRowField[] = isPhysical && !sameShipping ? [...SHIPPING_FIELDS] : [];
   const columns: RowField[] = ['sku', ...prices, ...shipping, 'isActive'];
   const positions = optionCombinations(options);
+  const stockLeads = isPhysical ? newPoolLeads(options) : undefined;
   // An unnamed value is called by its place among its option's values, e.g. "Nilai 2".
   const labels = combinations.map((labels, row) =>
     labels
@@ -81,7 +83,7 @@ export function NewVariants() {
 
   return (
     <div className="flex flex-col gap-6">
-      <OptionList />
+      <OptionList stockChoice={isPhysical ? 'new' : undefined} />
       {isTooMany ? null : (
         <>
           {isPhysical ? <SharedShipping rowCount={labels.length} /> : null}
@@ -97,9 +99,10 @@ export function NewVariants() {
                 ),
               }))}
               positions={positions}
+              stockLeads={stockLeads}
             />
           ) : null}
-          <VariantRowsTable labels={labels} columns={columns} />
+          <VariantRowsTable labels={labels} columns={columns} stockLeads={stockLeads} />
           <p className="text-sm text-muted-foreground">{t('form.variantsTableHint')}</p>
         </>
       )}
