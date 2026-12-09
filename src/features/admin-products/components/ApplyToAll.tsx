@@ -8,6 +8,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { NativeSelect } from '@/components/ui/native-select';
 
+import {
+  CHANGE_MODES,
+  CHANGE_UNITS,
+  changeableFields,
+  changedValue,
+  isValidInput,
+} from '../bulk-change';
+import type { Change, ChangeMode, ChangeUnit } from '../bulk-change';
 import { matchingRows } from '../option-filters';
 import type { OptionFilter } from '../option-filters';
 import type { TextRowField, VariantRowValues } from '../variant-rows';
@@ -26,16 +34,20 @@ const EMPTY: Partial<Record<TextRowField, string>> = {};
 
 /**
  * Fills a column of many rows at once, like Shopee's "apply to all": the admin types a price or a
- * stock once and checks the table before saving. Empty fields leave their column as it is; the
+ * stock once and checks the table before saving. It sets the column, or adds to or takes from
+ * each row's number (prices also by a percentage). Empty fields leave their column as it is; the
  * option filters narrow it to the rows of the values chosen.
  */
 export function ApplyToAll({ rowCount, fields, filters = [], positions = [] }: ApplyToAllProps) {
   const t = useTranslations('admin.products.variants');
-  const { setValue } = useFormContext<{ variants: VariantRowValues[] }>();
+  const { getValues, setValue } = useFormContext<{ variants: VariantRowValues[] }>();
   const [values, setValues] = useState(EMPTY);
+  const [change, setChange] = useState<Change>({ mode: 'set', unit: 'amount' });
   const [chosen, setChosen] = useState<(number | null)[]>([]);
   const [applied, setApplied] = useState<number | null>(null);
-  const filled = fields.filter((field) => values[field]?.trim());
+  const shown = changeableFields(fields, change);
+  const filled = shown.filter((field) => isValidInput(values[field] ?? '', change));
+  const canUsePercent = changeableFields(fields, { mode: 'increase', unit: 'percent' }).length > 0;
   // Choices beyond the options there are now (one was just removed) no longer count.
   const activeChoices = filters.map((filter, option) => {
     const position = chosen[option] ?? null;
@@ -49,11 +61,21 @@ export function ApplyToAll({ rowCount, fields, filters = [], positions = [] }: A
   function apply() {
     for (const field of filled) {
       for (const row of rows) {
-        setValue(`variants.${row}.${field}`, values[field]?.trim() ?? '', { shouldDirty: true });
+        const current = getValues(`variants.${row}.${field}`);
+        const next = changedValue(current, values[field] ?? '', field, change);
+        if (next !== null && next !== current) {
+          setValue(`variants.${row}.${field}`, next, { shouldDirty: true });
+        }
       }
     }
     setValues(EMPTY);
     setApplied(rows.length);
+  }
+
+  function changeHow(next: Partial<Change>) {
+    setApplied(null);
+    setValues(EMPTY);
+    setChange((current) => ({ ...current, ...next }));
   }
 
   function choose(option: number, value: string) {
@@ -89,12 +111,44 @@ export function ApplyToAll({ rowCount, fields, filters = [], positions = [] }: A
         </div>
       ) : null}
       <div className="flex flex-wrap items-end gap-3">
-        {fields.map((field) => (
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="text-xs text-muted-foreground">{t('applyAll.mode')}</span>
+          <NativeSelect
+            className="w-40"
+            value={change.mode}
+            onChange={(event) => changeHow({ mode: event.target.value as ChangeMode })}
+          >
+            {CHANGE_MODES.map((mode) => (
+              <option key={mode} value={mode}>
+                {t(`applyAll.modes.${mode}`)}
+              </option>
+            ))}
+          </NativeSelect>
+        </label>
+        {change.mode !== 'set' && canUsePercent ? (
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="text-xs text-muted-foreground">{t('applyAll.unit')}</span>
+            <NativeSelect
+              className="w-40"
+              value={change.unit}
+              onChange={(event) => changeHow({ unit: event.target.value as ChangeUnit })}
+            >
+              {CHANGE_UNITS.map((unit) => (
+                <option key={unit} value={unit}>
+                  {t(`applyAll.units.${unit}`)}
+                </option>
+              ))}
+            </NativeSelect>
+          </label>
+        ) : null}
+        {shown.map((field) => (
           <label key={field} className="flex flex-col gap-1 text-sm">
             <span className="text-xs text-muted-foreground">{t(`columns.${field}`)}</span>
             <Input
               aria-label={t('applyAll.label', { column: t(`columns.${field}`) })}
-              inputMode={field === 'sku' ? undefined : 'numeric'}
+              inputMode={
+                field === 'sku' ? undefined : change.unit === 'percent' ? 'decimal' : 'numeric'
+              }
               className="w-36"
               value={values[field] ?? ''}
               onChange={(event) => {
@@ -113,6 +167,9 @@ export function ApplyToAll({ rowCount, fields, filters = [], positions = [] }: A
           {isFiltered ? t('applyAll.applySome', { count: rows.length }) : t('applyAll.apply')}
         </Button>
       </div>
+      {change.mode !== 'set' && change.unit === 'percent' ? (
+        <p className="text-sm text-muted-foreground">{t('applyAll.percentRounding')}</p>
+      ) : null}
       <p role="status" className="text-sm text-muted-foreground">
         {applied === null ? null : t('applyAll.applied', { count: applied })}
       </p>

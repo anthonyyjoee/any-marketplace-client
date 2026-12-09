@@ -149,6 +149,31 @@ describe('VariantTable', () => {
     expect(cell('Stock', 'Pro / 128GB')).toHaveValue('12');
   });
 
+  it('adds to or takes from each row, by an amount or a percentage of prices', async () => {
+    renderTable();
+    const mode = screen.getByRole('combobox', { name: 'Change' });
+
+    await userEvent.selectOptions(mode, 'Increase by');
+    expect(screen.queryByRole('textbox', { name: 'SKU to apply' })).not.toBeInTheDocument();
+    await userEvent.type(screen.getByRole('textbox', { name: 'Stock to apply' }), '5');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
+
+    expect(cell('Stock', '250 g')).toHaveValue('17');
+    expect(cell('Stock', '1 kg')).toHaveValue('8');
+
+    await userEvent.selectOptions(mode, 'Decrease by');
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'By' }), 'Percent (%)');
+    expect(screen.queryByRole('textbox', { name: 'Stock to apply' })).not.toBeInTheDocument();
+    expect(
+      screen.getByText('Prices changed by a percent round to the nearest Rp 100.'),
+    ).toBeVisible();
+    await userEvent.type(screen.getByRole('textbox', { name: 'Price (Rp) to apply' }), '12,5');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
+
+    expect(cell('Price (Rp)', '250 g')).toHaveValue('131300');
+    expect(cell('Price (Rp)', '1 kg')).toHaveValue('350000');
+  });
+
   it('saves stock only if an order hasn’t changed it, then retries from the new stock', async () => {
     vi.mocked(api.saveVariants)
       .mockRejectedValueOnce(
