@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
+import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { brand } from '@/config/brand';
@@ -8,6 +9,12 @@ import { formatPhone } from '@/lib/format';
 
 import en from '../../../messages/en.json';
 import { SiteFooter } from './SiteFooter';
+
+vi.mock('@/i18n/navigation', () => ({
+  Link: ({ href, ...props }: Omit<ComponentProps<'a'>, 'href'> & { href: string }) => (
+    <a href={`/en${href}`} {...props} />
+  ),
+}));
 
 vi.mock('@/config/brand', async (importOriginal) => {
   const { brand: original } = await importOriginal<typeof BrandModule>();
@@ -49,5 +56,24 @@ describe('SiteFooter', () => {
       'https://instagram.com/store',
     );
     expect(screen.queryByRole('link', { name: 'TikTok' })).not.toBeInTheDocument();
+  });
+
+  it('links to every legal page', () => {
+    renderFooter();
+
+    const legal = screen.getByRole('navigation', { name: 'Legal information' });
+    expect(legal).toContainElement(screen.getByRole('link', { name: 'Terms and Conditions' }));
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute(
+      'href',
+      '/en/privacy',
+    );
+    expect(screen.getByRole('link', { name: 'Refund Policy' })).toHaveAttribute(
+      'href',
+      '/en/refund-policy',
+    );
+    expect(screen.getByRole('link', { name: 'Shipping Policy' })).toHaveAttribute(
+      'href',
+      '/en/shipping-policy',
+    );
   });
 });

@@ -1,6 +1,8 @@
 import { useLocale, useTranslations } from 'next-intl';
 
 import { brand } from '@/config/brand';
+import { LEGAL_PAGES } from '@/config/legal';
+import { Link } from '@/i18n/navigation';
 import { formatPhone } from '@/lib/format';
 import { whatsappUrl } from '@/lib/whatsapp';
 
@@ -8,9 +10,10 @@ import { BrandLogo } from './BrandLogo';
 
 const SOCIAL_NETWORKS = ['instagram', 'tiktok', 'facebook', 'youtube'] as const;
 
-/** Store footer: tagline, contact details and the social profiles set in brand.ts. */
+/** Store footer: tagline, contact details, legal pages and the social profiles set in brand.ts. */
 export function SiteFooter() {
   const t = useTranslations('store.footer');
+  const tLegal = useTranslations('legal');
   const locale = useLocale();
   const socials = SOCIAL_NETWORKS.flatMap((network) => {
     const url = brand.social[network];
@@ -19,7 +22,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-border bg-muted text-sm text-muted-foreground">
-      <div className="mx-auto grid max-w-page gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-page gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-3">
           <BrandLogo className="h-8 self-start" />
           <p>{brand.tagline[locale]}</p>
@@ -41,6 +44,18 @@ export function SiteFooter() {
           </a>
           <address className="not-italic">{brand.contact.address}</address>
         </section>
+        <nav aria-label={tLegal('linksLabel')} className="flex flex-col gap-2">
+          <h2 className="font-heading text-base text-foreground">{t('legal')}</h2>
+          <ul className="flex flex-col gap-2">
+            {LEGAL_PAGES.map((page) => (
+              <li key={page.key}>
+                <Link href={page.href} className="hover:text-foreground">
+                  {tLegal(`${page.key}.title`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         {socials.length > 0 && (
           <section aria-labelledby="footer-social" className="flex flex-col gap-2">
             <h2 id="footer-social" className="font-heading text-base text-foreground">
