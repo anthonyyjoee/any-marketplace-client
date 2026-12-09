@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api/api-error';
+import { showLanguage } from '@/test/localized';
 import { renderWithProviders } from '@/test/render';
 
 import * as api from '../products.api';
@@ -35,12 +36,15 @@ describe('OptionsEditor', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Add option' }));
     const option = screen.getByRole('group', { name: 'Option 1' });
     await userEvent.type(textbox(option, 'Option name (Bahasa Indonesia)'), 'Ukuran');
+    await showLanguage('Option name', 'English', option);
     await userEvent.type(textbox(option, 'Option name (English)'), 'Size');
     const ukuran = screen.getByRole('group', { name: 'Ukuran' });
     await userEvent.type(textbox(ukuran, 'Value 1 (Bahasa Indonesia)'), '250 g');
+    await showLanguage('Value 1', 'English', ukuran);
     await userEvent.type(textbox(ukuran, 'Value 1 (English)'), '250 g');
     await userEvent.click(within(ukuran).getByRole('button', { name: 'Add a value to Ukuran' }));
     await userEvent.type(textbox(ukuran, 'Value 2 (Bahasa Indonesia)'), '1 kg');
+    await showLanguage('Value 2', 'English', ukuran);
     await userEvent.type(textbox(ukuran, 'Value 2 (English)'), '1 kg');
     expect(screen.getByText('Makes 2 variants.')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Save options' }));
@@ -112,6 +116,7 @@ describe('OptionsEditor', () => {
     renderWithProviders(<OptionsEditor product={buildProduct({ options: [size] })} />);
     const ukuran = screen.getByRole('group', { name: 'Ukuran' });
 
+    await showLanguage('Value 2', 'English', ukuran);
     await userEvent.clear(textbox(ukuran, 'Value 2 (English)'));
     await userEvent.click(screen.getByRole('button', { name: 'Save options' }));
     expect(textbox(ukuran, 'Value 2 (English)')).toHaveAccessibleDescription(

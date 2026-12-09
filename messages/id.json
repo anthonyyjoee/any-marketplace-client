@@ -145,7 +145,9 @@
         "skuFormat": "Gunakan huruf, angka, titik, tanda hubung, atau garis bawah, mis. KOPI-250.",
         "positive": "Harus lebih dari 0.",
         "duplicate": "Nilai ini sudah ada di opsi yang sama."
-      }
+      },
+      "languages": "Bahasa untuk {field}",
+      "languageHasError": "(ada kesalahan)"
     },
     "categories": {
       "metaTitle": "Kategori",

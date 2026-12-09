@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api/api-error';
+import { showLanguage } from '@/test/localized';
 import { renderWithProviders } from '@/test/render';
 
 import * as api from '../categories.api';
@@ -38,8 +39,10 @@ describe('CategoryFormDialog', () => {
     const refresh = vi.spyOn(queryClient, 'invalidateQueries');
 
     await userEvent.type(field('Name (Bahasa Indonesia)'), 'Kopi Arabika');
+    await showLanguage('Name', 'English');
     await userEvent.type(field('Name (English)'), 'Arabica Coffee');
     expect(field('Slug (Bahasa Indonesia)')).toHaveValue('kopi-arabika');
+    await showLanguage('Slug', 'English');
     await userEvent.clear(field('Slug (English)'));
     await userEvent.type(field('Slug (English)'), 'arabica');
     await userEvent.type(field('Name (English)'), ' Beans');
@@ -58,6 +61,7 @@ describe('CategoryFormDialog', () => {
   it('points at each field to fix before sending anything', async () => {
     renderDialog();
 
+    await showLanguage('Slug', 'English');
     await userEvent.type(field('Slug (English)'), 'Not a slug!');
     await userEvent.click(screen.getByRole('button', { name: 'Create category' }));
 
@@ -111,6 +115,7 @@ describe('CategoryFormDialog', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
 
+    // The slug turns to English, the language with the error.
     await waitFor(() =>
       expect(field('Slug (English)')).toHaveAccessibleDescription(
         'This slug is already in use. Choose another one.',
@@ -125,6 +130,7 @@ describe('CategoryFormDialog', () => {
 
     for (const name of ['Name', 'Slug']) {
       await userEvent.type(field(`${name} (Bahasa Indonesia)`), 'kopi');
+      await showLanguage(name, 'English');
       await userEvent.type(field(`${name} (English)`), 'coffee');
     }
     await userEvent.click(screen.getByRole('button', { name: 'Create category' }));

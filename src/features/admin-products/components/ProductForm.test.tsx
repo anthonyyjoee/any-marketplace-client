@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api/api-error';
+import { showLanguage, typeLocalized } from '@/test/localized';
 import { renderWithProviders } from '@/test/render';
 
 import * as api from '../products.api';
@@ -32,6 +33,7 @@ const field = (name: string) => screen.getByRole('textbox', { name });
 
 async function fillNewProduct() {
   await userEvent.type(field('Name (Bahasa Indonesia)'), 'Kopi Gayo');
+  await showLanguage('Name', 'English');
   await userEvent.type(field('Name (English)'), 'Gayo Coffee');
   await userEvent.type(screen.getByLabelText('SKU'), 'kopi-250');
   await userEvent.type(screen.getByLabelText('Price (Rp)'), '150.000');
@@ -45,6 +47,7 @@ describe('ProductForm', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'New product' })).toBeInTheDocument();
     await fillNewProduct();
+    await showLanguage('Slug', 'English');
     expect(field('Slug (English)')).toHaveValue('gayo-coffee');
     await userEvent.type(screen.getByLabelText('Stock'), '10');
     await userEvent.type(screen.getByLabelText('Weight (grams)'), '250');
@@ -110,33 +113,11 @@ describe('ProductForm', () => {
 
   async function addSizes() {
     await userEvent.click(screen.getByRole('button', { name: 'Add option' }));
-    const option = screen.getByRole('group', { name: 'Option 1' });
-    await userEvent.type(
-      within(option).getByRole('textbox', { name: 'Option name (Bahasa Indonesia)' }),
-      'Ukuran',
-    );
-    await userEvent.type(
-      within(option).getByRole('textbox', { name: 'Option name (English)' }),
-      'Size',
-    );
+    await typeLocalized('Option name', { id: 'Ukuran', en: 'Size' });
     const ukuran = screen.getByRole('group', { name: 'Ukuran' });
-    await userEvent.type(
-      within(ukuran).getByRole('textbox', { name: 'Value 1 (Bahasa Indonesia)' }),
-      '250 g',
-    );
-    await userEvent.type(
-      within(ukuran).getByRole('textbox', { name: 'Value 1 (English)' }),
-      '250 g',
-    );
+    await typeLocalized('Value 1', { id: '250 g', en: '250 g' }, ukuran);
     await userEvent.click(within(ukuran).getByRole('button', { name: 'Add a value to Ukuran' }));
-    await userEvent.type(
-      within(ukuran).getByRole('textbox', { name: 'Value 2 (Bahasa Indonesia)' }),
-      '1 kg',
-    );
-    await userEvent.type(
-      within(ukuran).getByRole('textbox', { name: 'Value 2 (English)' }),
-      '1 kg',
-    );
+    await typeLocalized('Value 2', { id: '1 kg', en: '1 kg' }, ukuran);
   }
 
   it('creates a product with options and a variant for each combination', async () => {
@@ -144,6 +125,7 @@ describe('ProductForm', () => {
     renderWithProviders(<ProductForm />);
 
     await userEvent.type(field('Name (Bahasa Indonesia)'), 'Kopi Gayo');
+    await showLanguage('Name', 'English');
     await userEvent.type(field('Name (English)'), 'Gayo Coffee');
     await userEvent.type(screen.getByLabelText('Price (Rp)'), '85000');
     await userEvent.type(screen.getByLabelText('Weight (grams)'), '250');
@@ -203,6 +185,7 @@ describe('ProductForm', () => {
     renderWithProviders(<ProductForm />);
 
     await userEvent.type(field('Name (Bahasa Indonesia)'), 'Kopi Gayo');
+    await showLanguage('Name', 'English');
     await userEvent.type(field('Name (English)'), 'Gayo Coffee');
     await addSizes();
     await userEvent.type(field('SKU, 250 g'), 'kopi-250');

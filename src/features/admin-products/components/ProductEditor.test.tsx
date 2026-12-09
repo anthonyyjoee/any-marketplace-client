@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api/api-error';
+import { showLanguage } from '@/test/localized';
 import { renderWithProviders } from '@/test/render';
 
 import * as api from '../products.api';
@@ -27,6 +28,7 @@ describe('ProductEditor', () => {
       'href',
       '/admin/products',
     );
+    await showLanguage('Name', 'English');
     expect(screen.getByRole('textbox', { name: 'Name (English)' })).toHaveValue('Gayo Coffee');
     for (const section of ['Options', 'Variants, prices and stock']) {
       expect(screen.getByRole('region', { name: section })).toBeInTheDocument();
