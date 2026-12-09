@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api/api-error';
+import { showLanguage } from '@/test/localized';
 import { renderWithProviders } from '@/test/render';
 
 import { MAX_IMAGE_BYTES } from '../admin-products.constants';
@@ -82,6 +83,7 @@ describe('ImagesEditor', () => {
     renderWithProviders(<ImagesEditor product={product} />);
     const form = screen.getByRole('form', { name: 'Alt text of image 2' });
 
+    await showLanguage('Alt text', 'English', form);
     await userEvent.type(within(form).getByRole('textbox', { name: 'Alt text (English)' }), 'Bag');
     await userEvent.click(within(form).getByRole('button', { name: 'Save text' }));
 
