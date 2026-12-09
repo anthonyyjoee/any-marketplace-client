@@ -333,10 +333,12 @@
         "hint": "Leave the compare-at price empty when there's no discount. Variants that aren't on sale stay listed but can't be bought.",
         "applyAll": {
           "title": "Fill in at once",
-          "hint": "Fill in the columns to set on every variant; leave the others empty.",
-          "label": "{column} for every variant",
+          "hint": "Fill in the columns to set; leave the others empty. Choose option values to fill only some variants, such as every Pro.",
+          "label": "{column} to apply",
           "apply": "Apply to all variants",
-          "applied": "Applied to {count, plural, one {# variant} other {# variants}}. Check the table, then save."
+          "applied": "Applied to {count, plural, one {# variant} other {# variants}}. Check the table, then save.",
+          "anyValue": "All",
+          "applySome": "Apply to {count, plural, one {# variant} other {# variants}}"
         },
         "save": "Save variants",
         "saving": "Saving…",

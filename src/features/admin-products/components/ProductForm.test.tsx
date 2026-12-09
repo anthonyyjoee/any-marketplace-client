@@ -138,7 +138,7 @@ describe('ProductForm', () => {
     await userEvent.type(field('SKU, 1 kg'), 'kopi-1kg');
     await userEvent.clear(field('Price (Rp), 1 kg'));
     await userEvent.type(field('Price (Rp), 1 kg'), '300000');
-    await userEvent.type(field('Stock for every variant'), '10');
+    await userEvent.type(field('Stock to apply'), '10');
     await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
 
@@ -190,8 +190,8 @@ describe('ProductForm', () => {
     await addSizes();
     await userEvent.type(field('SKU, 250 g'), 'kopi-250');
     await userEvent.type(field('SKU, 1 kg'), 'kopi-1kg');
-    await userEvent.type(field('Price (Rp) for every variant'), '85000');
-    await userEvent.type(field('Stock for every variant'), '10');
+    await userEvent.type(field('Price (Rp) to apply'), '85000');
+    await userEvent.type(field('Stock to apply'), '10');
     await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
     await userEvent.type(field('Weight (g)'), '250');
     await userEvent.click(screen.getByRole('button', { name: 'Create product' }));

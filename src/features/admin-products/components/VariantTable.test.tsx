@@ -91,7 +91,7 @@ describe('VariantTable', () => {
     vi.mocked(api.saveVariants).mockResolvedValue(coffee);
     renderTable();
 
-    await userEvent.type(screen.getByRole('textbox', { name: 'Stock for every variant' }), '50');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Stock to apply' }), '50');
     await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
 
     expect(screen.getByText('Applied to 2 variants. Check the table, then save.')).toBeVisible();
@@ -106,6 +106,44 @@ describe('VariantTable', () => {
         { id: large.id, stock: 50, expectedStock: 3 },
       ]),
     );
+  });
+
+  it('fills only the rows of the chosen option values', async () => {
+    const value = (key: string, label: string) => ({ key, label: { id: label, en: label } });
+    const phone = buildProduct({
+      options: [
+        {
+          key: 'tipe',
+          name: { id: 'Tipe', en: 'Type' },
+          values: [value('base', 'Base'), value('pro', 'Pro')],
+        },
+        {
+          key: 'storage',
+          name: { id: 'Storage', en: 'Storage' },
+          values: [value('128gb', '128GB'), value('256gb', '256GB')],
+        },
+      ],
+      variants: ['base', 'pro'].flatMap((tipe) =>
+        ['128gb', '256gb'].map((storage) => buildVariant({ optionValues: { tipe, storage } })),
+      ),
+    });
+    renderTable(phone);
+
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Tipe' }), 'Pro');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Price (Rp) to apply' }), '14500000');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply to 2 variants' }));
+
+    expect(screen.getByText('Applied to 2 variants. Check the table, then save.')).toBeVisible();
+    expect(cell('Price (Rp)', 'Pro / 128GB')).toHaveValue('14500000');
+    expect(cell('Price (Rp)', 'Pro / 256GB')).toHaveValue('14500000');
+    expect(cell('Price (Rp)', 'Base / 128GB')).toHaveValue('150000');
+
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Storage' }), '256GB');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Stock to apply' }), '3');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply to 1 variant' }));
+
+    expect(cell('Stock', 'Pro / 256GB')).toHaveValue('3');
+    expect(cell('Stock', 'Pro / 128GB')).toHaveValue('12');
   });
 
   it('saves stock only if an order hasn’t changed it, then retries from the new stock', async () => {
