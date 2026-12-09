@@ -32,7 +32,7 @@ export function Hero({ hero, locale }: HeroProps) {
               src={hero.image.url}
               alt={hero.image.alt}
               fill
-              priority
+              preload
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />

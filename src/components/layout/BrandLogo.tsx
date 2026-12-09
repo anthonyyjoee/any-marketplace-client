@@ -15,7 +15,7 @@ export function BrandLogo({ className }: { className?: string }) {
         src={brand.assets.logo}
         alt={brand.name}
         {...size}
-        priority
+        preload
         className={cn('w-auto dark:hidden', className)}
       />
       <Image
