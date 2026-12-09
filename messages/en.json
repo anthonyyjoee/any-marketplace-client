@@ -670,8 +670,6 @@
     },
     "add": {
       "quantity": "Quantity",
-      "decrease": "Decrease quantity",
-      "increase": "Increase quantity",
       "submit": "Add to cart",
       "adding": "Adding…",
       "soldOut": "Sold out",
@@ -679,6 +677,34 @@
       "viewCart": "View cart",
       "notEnoughStock": "Only {available} left.",
       "notEnoughStockInCart": "Only {available} left, and your cart already has {inCart}."
+    },
+    "quantity": {
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity"
+    },
+    "page": {
+      "title": "Cart",
+      "description": "The products you’re about to buy.",
+      "loading": "Loading your cart…",
+      "retry": "Try again",
+      "empty": "Your cart is empty.",
+      "browse": "Browse products",
+      "itemsLabel": "Cart items",
+      "summary": "Summary",
+      "subtotal": "Subtotal ({count, plural, one {# item} other {# items}})",
+      "shippingNote": "Shipping is calculated at checkout.",
+      "checkout": "Continue to checkout",
+      "fixIssues": "Fix the marked items before checking out."
+    },
+    "line": {
+      "unitPrice": "{price} each",
+      "quantity": "Quantity of {name}",
+      "remove": "Remove",
+      "removeLabel": "Remove {name} from the cart",
+      "unavailable": "This product is no longer for sale. Remove it from your cart.",
+      "soldOut": "Sold out. Remove it from your cart.",
+      "exceedsStock": "Only {max} left. Lower the quantity.",
+      "useMax": "Change to {max}"
     }
   }
 }

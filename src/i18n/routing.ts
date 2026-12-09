@@ -12,6 +12,7 @@ export const routing = defineRouting({
     '/products/[slug]': { id: '/produk/[slug]', en: '/products/[slug]' },
     '/categories/[slug]': { id: '/kategori/[slug]', en: '/categories/[slug]' },
     '/cart': { id: '/keranjang', en: '/cart' },
+    '/checkout': { id: '/checkout', en: '/checkout' },
     '/terms': { id: '/syarat-ketentuan', en: '/terms' },
     '/privacy': { id: '/kebijakan-privasi', en: '/privacy' },
     '/refund-policy': { id: '/kebijakan-pengembalian', en: '/refund-policy' },
