@@ -1,10 +1,25 @@
 import type { Metadata } from 'next';
 
+import { brand } from '@/config/brand';
+import { env } from '@/env';
 import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import type { Locale } from '@/i18n/routing';
 
-type Href = Parameters<typeof getPathname>[0]['href'];
+export type Href = Parameters<typeof getPathname>[0]['href'];
+
+/** Open Graph locale codes for each site locale. */
+const OG_LOCALES: Record<Locale, string> = { id: 'id_ID', en: 'en_US' };
+
+/** An absolute URL on this site, for structured data (search engines need full URLs there). */
+export function absoluteUrl(path: string): string {
+  return new URL(path, env.NEXT_PUBLIC_SITE_URL).toString();
+}
+
+/** The localized path of a route, e.g. ('/products', 'id') → /id/produk. */
+export function localizedPath(href: Href, locale: Locale): string {
+  return getPathname({ href, locale });
+}
 
 /**
  * Canonical URL and hreflang alternates (id, en, x-default) for a page; relative URLs resolve
@@ -12,31 +27,59 @@ type Href = Parameters<typeof getPathname>[0]['href'];
  */
 export function localizedAlternates(href: Href, locale: Locale): Metadata['alternates'] {
   const languages: Record<string, string> = {};
-  for (const other of routing.locales) languages[other] = getPathname({ href, locale: other });
-  languages['x-default'] = getPathname({ href, locale: routing.defaultLocale });
-  return { canonical: getPathname({ href, locale }), languages };
+  for (const other of routing.locales) languages[other] = localizedPath(href, other);
+  languages['x-default'] = localizedPath(href, routing.defaultLocale);
+  return { canonical: localizedPath(href, locale), languages };
 }
 
 type PageMetadataInput = {
   href: Href;
   locale: Locale;
-  title: string;
+  /** Shown as "<title> | <store>"; pass { absolute } for a title used as it is (home page). */
+  title: string | { absolute: string };
   description: string;
+  /** Share image; defaults to the brand's Open Graph image. */
+  image?: { url: string; alt?: string; width?: number; height?: number };
+  /** Open Graph type; "website" unless the page is an article. */
+  type?: 'website' | 'article';
   /** Private pages (account, sign-in, admin) are kept out of search results. */
   noindex?: boolean;
 };
 
+/**
+ * Metadata for a store page: title, description, canonical and hreflang alternates, and the
+ * Open Graph and Twitter cards. A page's openGraph replaces the root layout's, so the site name
+ * and default image are set again here.
+ */
 export function pageMetadata({
   href,
   locale,
   title,
   description,
+  image,
+  type = 'website',
   noindex,
 }: PageMetadataInput): Metadata {
+  const fullTitle =
+    typeof title === 'string' ? brand.seo.titleTemplate.replace('%s', title) : title.absolute;
+  const images = [image ?? { url: brand.assets.ogImage, alt: brand.name }];
   return {
     title,
     description,
     alternates: localizedAlternates(href, locale),
+    openGraph: {
+      type,
+      siteName: brand.name,
+      title: fullTitle,
+      description,
+      url: localizedPath(href, locale),
+      locale: OG_LOCALES[locale],
+      alternateLocale: routing.locales
+        .filter((other) => other !== locale)
+        .map((other) => OG_LOCALES[other]),
+      images,
+    },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, images },
     ...(noindex && { robots: { index: false, follow: true } }),
   };
 }

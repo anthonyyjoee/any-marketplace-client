@@ -449,6 +449,10 @@
     "whatsapp": {
       "label": "Chat via WhatsApp",
       "message": "Halo {name}, saya ingin bertanya."
+    },
+    "breadcrumbs": {
+      "label": "Breadcrumb",
+      "home": "Beranda"
     }
   }
 }

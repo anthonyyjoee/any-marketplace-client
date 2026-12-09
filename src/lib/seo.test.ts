@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { pageMetadata } from './seo';
+import { brand } from '@/config/brand';
+import { env } from '@/env';
+
+import { absoluteUrl, pageMetadata } from './seo';
 
 describe('pageMetadata', () => {
   it('sets canonical and hreflang alternates with localized paths', () => {
@@ -26,5 +29,46 @@ describe('pageMetadata', () => {
       noindex: true,
     });
     expect(metadata.robots).toEqual({ index: false, follow: true });
+  });
+});
+
+describe('pageMetadata cards', () => {
+  it('fills the Open Graph and Twitter cards with the full title and the brand image', () => {
+    const metadata = pageMetadata({
+      href: '/products',
+      locale: 'id',
+      title: 'Produk',
+      description: 'Semua produk',
+    });
+    expect(metadata.openGraph).toMatchObject({
+      type: 'website',
+      siteName: brand.name,
+      title: brand.seo.titleTemplate.replace('%s', 'Produk'),
+      description: 'Semua produk',
+      url: '/id/produk',
+      locale: 'id_ID',
+      alternateLocale: ['en_US'],
+      images: [{ url: brand.assets.ogImage, alt: brand.name }],
+    });
+    expect(metadata.twitter).toMatchObject({ card: 'summary_large_image' });
+  });
+
+  it('uses an absolute title and a page image as they are', () => {
+    const image = { url: 'https://images.example.com/uploads/abc-1280.webp', alt: 'Kopi' };
+    const metadata = pageMetadata({
+      href: '/',
+      locale: 'en',
+      title: { absolute: 'Store home' },
+      description: 'd',
+      image,
+    });
+    expect(metadata.title).toEqual({ absolute: 'Store home' });
+    expect(metadata.openGraph).toMatchObject({ title: 'Store home', images: [image] });
+  });
+});
+
+describe('absoluteUrl', () => {
+  it('resolves a path against the site URL', () => {
+    expect(absoluteUrl('/id/produk')).toBe(`${env.NEXT_PUBLIC_SITE_URL}/id/produk`);
   });
 });
