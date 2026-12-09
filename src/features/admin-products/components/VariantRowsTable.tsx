@@ -1,7 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useFormContext } from 'react-hook-form';
+import { useEffect } from 'react';
+import { useFormContext, useWatch } from 'react-hook-form';
 
 import { Input } from '@/components/ui/input';
 import { useFieldError } from '@/features/admin-shell';
@@ -25,13 +26,44 @@ type VariantRowsTableProps = {
   /** One label per row, e.g. "500 g / Bubuk". */
   labels: readonly string[];
   columns: readonly RowField[];
+  /** For each row, the row whose stock it shares (itself when it has its own). */
+  stockLeads?: readonly number[];
 };
+
+type SharedStockCellProps = { row: number; lead: number; label: string; leadLabel: string };
+
+/** The stock of a row that shares its pool with an earlier one: shown, and kept the same. */
+function SharedStockCell({ row, lead, label, leadLabel }: SharedStockCellProps) {
+  const t = useTranslations('admin.products.variants');
+  const { control, getValues, setValue } = useFormContext<{ variants: VariantRowValues[] }>();
+  const stock = useWatch({ control, name: `variants.${lead}.stock` });
+  const hintId = `variant-${row}-stock-shared`;
+
+  useEffect(() => {
+    if (getValues(`variants.${row}.stock`) !== stock) setValue(`variants.${row}.stock`, stock);
+  }, [row, stock, getValues, setValue]);
+
+  return (
+    <div className="flex flex-col gap-1">
+      <Input
+        aria-label={label}
+        aria-describedby={hintId}
+        readOnly
+        value={stock}
+        className="min-w-24 bg-muted"
+      />
+      <p id={hintId} className="text-xs text-muted-foreground">
+        {t('sharedStock', { variant: leadLabel })}
+      </p>
+    </div>
+  );
+}
 
 /**
  * Every variant as a row of inputs, inside a form whose values have `variants` (one row each).
  * Each input is named after its column and row for screen readers, and shows its own error.
  */
-export function VariantRowsTable({ labels, columns }: VariantRowsTableProps) {
+export function VariantRowsTable({ labels, columns, stockLeads }: VariantRowsTableProps) {
   const t = useTranslations('admin.products.variants');
   const fieldError = useFieldError();
   const {
@@ -50,6 +82,12 @@ export function VariantRowsTable({ labels, columns }: VariantRowsTableProps) {
           className="size-4 accent-primary"
           {...register(`variants.${row}.isActive`)}
         />
+      );
+    }
+    const lead = stockLeads?.[row] ?? row;
+    if (column === 'stock' && lead !== row) {
+      return (
+        <SharedStockCell row={row} lead={lead} label={cellLabel} leadLabel={labels[lead] ?? ''} />
       );
     }
     const textColumn: TextRowField = column;

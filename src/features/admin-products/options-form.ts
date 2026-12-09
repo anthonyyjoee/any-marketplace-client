@@ -43,7 +43,12 @@ type OptionsFormOutput = z.output<typeof optionsFormSchema>;
 export type OptionsBody = AdminProduct['options'];
 
 export const emptyValue = () => ({ key: '', label: { id: '', en: '' } });
-export const emptyOption = () => ({ key: '', name: { id: '', en: '' }, values: [emptyValue()] });
+export const emptyOption = () => ({
+  key: '',
+  name: { id: '', en: '' },
+  values: [emptyValue()],
+  splitsStock: true,
+});
 
 export function toOptionsFormValues(product: AdminProduct): OptionsFormValues {
   return {

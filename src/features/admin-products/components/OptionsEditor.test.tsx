@@ -85,6 +85,34 @@ describe('OptionsEditor', () => {
     await waitFor(() => expect(api.setProductOptions).toHaveBeenCalledWith(product.id, []));
   });
 
+  it('lets the values of an option share one stock', async () => {
+    const product = buildProduct({ options: [size] });
+    vi.mocked(api.setProductOptions).mockResolvedValue(product);
+    renderWithProviders(<OptionsEditor product={product} />);
+    const own = screen.getByRole('checkbox', { name: 'Each value has its own stock' });
+
+    expect(own).toBeChecked();
+    expect(own).toHaveAccessibleDescription(/Saving adds their stock together/);
+    await userEvent.click(own);
+    await userEvent.click(screen.getByRole('button', { name: 'Save options' }));
+
+    await waitFor(() =>
+      expect(api.setProductOptions).toHaveBeenCalledWith(product.id, [
+        expect.objectContaining({ key: 'size', splitsStock: false }),
+      ]),
+    );
+  });
+
+  it('has no stock choice for a digital product', () => {
+    renderWithProviders(
+      <OptionsEditor
+        product={buildProduct({ type: 'digital', digitalDelivery: 'file', options: [size] })}
+      />,
+    );
+
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  });
+
   it('stops at three options and warns about too many variants', () => {
     const many = (key: string) => ({
       key,

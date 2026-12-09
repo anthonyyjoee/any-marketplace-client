@@ -11,12 +11,13 @@ import { MAX_OPTIONS, MAX_VARIANTS } from '../admin-products.constants';
 import { combinationCount, emptyOption } from '../options-form';
 import type { OptionsFormValues } from '../options-form';
 import { OptionFields } from './OptionFields';
+import type { StockChoice } from './OptionFields';
 
 /**
  * The options of a form whose values have `options`, with how many variants they make. Used to
  * change a product's options and to give a new product its options.
  */
-export function OptionList() {
+export function OptionList({ stockChoice }: { stockChoice?: StockChoice }) {
   const t = useTranslations('admin.products.options');
   const { control } = useFormContext<OptionsFormValues>();
   const options = useFieldArray({ control, name: 'options' });
@@ -29,7 +30,12 @@ export function OptionList() {
         <p className="text-sm text-muted-foreground">{t('none')}</p>
       ) : null}
       {options.fields.map((field, index) => (
-        <OptionFields key={field.id} index={index} onRemove={() => options.remove(index)} />
+        <OptionFields
+          key={field.id}
+          index={index}
+          stockChoice={stockChoice}
+          onRemove={() => options.remove(index)}
+        />
       ))}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Button
