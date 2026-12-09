@@ -335,7 +335,19 @@
         "hint": "Kosongkan harga coret jika tidak ada diskon. Varian yang tidak dijual tetap tampil, tetapi tidak bisa dibeli.",
         "applyAll": {
           "title": "Isi sekaligus",
-          "hint": "Isi kolom yang ingin disamakan; kosongkan yang lain. Pilih nilai opsi untuk mengisi sebagian varian saja, misalnya semua tipe Pro.",
+          "hint": "Isi kolom yang ingin diubah; kosongkan yang lain. Samakan nilainya, atau tambah dan kurangi dari nilai tiap varian. Pilih nilai opsi untuk mengubah sebagian varian saja, misalnya semua tipe Pro.",
+          "mode": "Ubah",
+          "modes": {
+            "set": "Jadikan",
+            "increase": "Tambah",
+            "decrease": "Kurangi"
+          },
+          "unit": "Dengan",
+          "units": {
+            "amount": "Nominal",
+            "percent": "Persen (%)"
+          },
+          "percentRounding": "Harga yang diubah dengan persen dibulatkan ke Rp 100 terdekat.",
           "label": "{column} yang diterapkan",
           "apply": "Terapkan ke semua varian",
           "applied": "Diterapkan ke {count} varian. Periksa tabel, lalu simpan.",

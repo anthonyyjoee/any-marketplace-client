@@ -335,7 +335,19 @@
         "hint": "Leave the compare-at price empty when there's no discount. Variants that aren't on sale stay listed but can't be bought.",
         "applyAll": {
           "title": "Fill in at once",
-          "hint": "Fill in the columns to set; leave the others empty. Choose option values to fill only some variants, such as every Pro.",
+          "hint": "Fill in the columns to change; leave the others empty. Set them, or add to or take from what each variant has. Choose option values to change only some variants, such as every Pro.",
+          "mode": "Change",
+          "modes": {
+            "set": "Set to",
+            "increase": "Increase by",
+            "decrease": "Decrease by"
+          },
+          "unit": "By",
+          "units": {
+            "amount": "Amount",
+            "percent": "Percent (%)"
+          },
+          "percentRounding": "Prices changed by a percent round to the nearest Rp 100.",
           "label": "{column} to apply",
           "apply": "Apply to all variants",
           "applied": "Applied to {count, plural, one {# variant} other {# variants}}. Check the table, then save.",
