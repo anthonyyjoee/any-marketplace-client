@@ -2,10 +2,10 @@
 
 import { Archive, Coins, Copy } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
-import { ADMIN_LOCALE, ADMIN_PRODUCTS } from '@/config/admin';
+import { ADMIN_PRODUCTS } from '@/config/admin';
 import { DataTable } from '@/features/admin-shell';
 import type { DataTableColumn } from '@/features/admin-shell';
 import { formatDate, formatRupiah } from '@/lib/format';
@@ -38,6 +38,7 @@ export function ProductTable({
   duplicatingId,
 }: ProductTableProps) {
   const t = useTranslations('admin.products');
+  const locale = useLocale();
 
   const columns: DataTableColumn<AdminProductListItem>[] = [
     {
@@ -94,7 +95,7 @@ export function ProductTable({
       header: t('table.updated'),
       sorts: ['updatedAt:desc'],
       cell: (product) => (
-        <span className="whitespace-nowrap">{formatDate(product.updatedAt, ADMIN_LOCALE)}</span>
+        <span className="whitespace-nowrap">{formatDate(product.updatedAt, locale)}</span>
       ),
     },
     {

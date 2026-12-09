@@ -27,7 +27,7 @@ describe('DigitalFilesEditor', () => {
 
     const item = screen.getByRole('listitem');
     expect(item).toHaveTextContent('Resep.pdf');
-    expect(item).toHaveTextContent('12,4 MB · uploaded 1 Des 2026');
+    expect(item).toHaveTextContent('12.4 MB · uploaded 1 Dec 2026');
   });
 
   it('uploads a file and attaches it under its name', async () => {

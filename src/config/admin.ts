@@ -4,5 +4,8 @@ export const ADMIN_LOGIN = '/admin/login';
 export const ADMIN_PRODUCTS = '/admin/products';
 export const ADMIN_CATEGORIES = '/admin/categories';
 
-/** Admin pages are outside the localized store and use its default language. */
-export const ADMIN_LOCALE = 'id';
+/**
+ * Admin pages are outside the localized store, so their URLs carry no language: it comes from this
+ * cookie, which the admin's language switcher sets, and is Indonesian until then.
+ */
+export const ADMIN_LOCALE_COOKIE = 'admin_locale';

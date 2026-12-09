@@ -1,9 +1,8 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { FormAlert } from '@/components/ui/form-alert';
-import { ADMIN_LOCALE } from '@/config/admin';
 import { FormSection, PageHeader } from '@/features/admin-shell';
 import { errorMessageKey } from '@/lib/api/error-messages';
 import { formatDate } from '@/lib/format';
@@ -23,6 +22,7 @@ type ProductEditorProps = { id: string };
 /** A product's page: its details, and the sections for its variants, images and files. */
 export function ProductEditor({ id }: ProductEditorProps) {
   const t = useTranslations('admin.products.editor');
+  const locale = useLocale();
   const variants = useTranslations('admin.products.variants');
   const messages = useTranslations();
   const { data: product, error } = useProduct(id);
@@ -45,7 +45,7 @@ export function ProductEditor({ id }: ProductEditorProps) {
       <BackToProducts />
       <PageHeader
         title={product.name.id}
-        description={t('updated', { date: formatDate(product.updatedAt, ADMIN_LOCALE) })}
+        description={t('updated', { date: formatDate(product.updatedAt, locale) })}
         actions={<ProductStatusBadge status={product.status} />}
       />
       <ProductForm key={product.id} product={product} />
