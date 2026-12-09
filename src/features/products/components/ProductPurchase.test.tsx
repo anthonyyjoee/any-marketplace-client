@@ -6,6 +6,7 @@ import { renderWithProviders } from '@/test/render';
 
 import { product } from '../products.fixtures';
 import type { Product } from '../products.types';
+import { ProductDetail } from './ProductDetail';
 import { ProductPurchase } from './ProductPurchase';
 
 function renderPurchase(overrides: Partial<Product> = {}) {
@@ -80,5 +81,35 @@ describe('ProductPurchase add to cart', () => {
 
     await userEvent.click(screen.getByRole('radio', { name: 'Ground (Sold out)' }));
     expect(screen.getByRole('button', { name: 'Sold out' })).toBeDisabled();
+  });
+
+  it('shows the image linked to a value when it is picked', async () => {
+    const page = product({
+      images: [
+        { url: 'https://images.example.com/uploads/a', alt: 'Front', option: null },
+        {
+          url: 'https://images.example.com/uploads/b',
+          alt: 'One kilo bag',
+          option: { key: 'size', value: '1kg' },
+        },
+      ],
+    });
+    renderWithProviders(
+      <ProductDetail product={page}>
+        <ProductPurchase product={page} />
+      </ProductDetail>,
+    );
+
+    expect(screen.getByRole('img', { name: 'Front' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /^1 kg/ }));
+
+    expect(screen.getByRole('img', { name: 'One kilo bag' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show photo 2 of 2' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    // Values without an image leave the gallery where it is.
+    await userEvent.click(screen.getByRole('radio', { name: /^250 g/ }));
+    expect(screen.getByRole('img', { name: 'One kilo bag' })).toBeInTheDocument();
   });
 });
