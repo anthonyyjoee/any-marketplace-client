@@ -5,7 +5,7 @@ import { QueryProvider } from '@/components/layout/QueryProvider';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
-import { CartLink } from '@/features/cart';
+import { CartLink, CartSessionSync } from '@/features/cart';
 import type { Locale } from '@/i18n/routing';
 
 const MAIN_ID = 'main';
@@ -20,6 +20,7 @@ export default async function StoreLayout({ children, params }: StoreLayoutProps
 
   return (
     <QueryProvider>
+      <CartSessionSync />
       <a
         href={`#${MAIN_ID}`}
         className="sr-only rounded-md bg-background px-3 py-2 focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"

@@ -38,3 +38,14 @@ export async function removeCartItem(locale: Locale, id: string): Promise<Cart> 
   );
   return data;
 }
+
+/**
+ * Moves the guest cart (the `cart_token` cookie) into the signed-in customer's cart and ends the
+ * guest cart. Without a guest cart it just returns the customer's cart.
+ */
+export async function mergeGuestCart(locale: Locale): Promise<Cart> {
+  const { data } = await unwrap(
+    browserApi.POST('/api/v1/cart/merge', { params: { query: { locale } } }),
+  );
+  return data;
+}
