@@ -650,6 +650,12 @@
       "soldOut": "Stok habis",
       "digital": "Produk digital: tautan unduhan dikirim lewat email setelah pembayaran.",
       "description": "Deskripsi"
+    },
+    "picker": {
+      "available": "Tersedia",
+      "soldOut": "Stok habis",
+      "unavailable": "Kombinasi ini tidak tersedia. Pilih opsi lain.",
+      "otherCombination": "Tidak tersedia dengan pilihan lain"
     }
   }
 }

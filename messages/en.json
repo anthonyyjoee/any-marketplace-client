@@ -650,6 +650,12 @@
       "soldOut": "Sold out",
       "digital": "Digital product: the download link is emailed after payment.",
       "description": "Description"
+    },
+    "picker": {
+      "available": "In stock",
+      "soldOut": "Sold out",
+      "unavailable": "This combination isn’t available. Choose another option.",
+      "otherCombination": "Not available with the other choices"
     }
   }
 }

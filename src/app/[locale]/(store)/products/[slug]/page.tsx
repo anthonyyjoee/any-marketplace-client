@@ -5,7 +5,12 @@ import { cache } from 'react';
 
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { largestImageUrl, ProductDetail, productStructuredData } from '@/features/products';
+import {
+  largestImageUrl,
+  ProductDetail,
+  ProductPurchase,
+  productStructuredData,
+} from '@/features/products';
 import type { Product } from '@/features/products';
 import { getProduct } from '@/features/products/server';
 import type { Locale } from '@/i18n/routing';
@@ -72,7 +77,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           { name: product.name, href },
         ]}
       />
-      <ProductDetail product={product} />
+      <ProductDetail product={product}>
+        <ProductPurchase product={product} />
+      </ProductDetail>
       <JsonLd data={productStructuredData(product, absoluteUrl(localizedPath(href, locale)))} />
     </div>
   );
