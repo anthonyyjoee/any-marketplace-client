@@ -12,11 +12,11 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex h-header max-w-page items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-header max-w-page items-center justify-between gap-3 px-4">
         <Link href="/" aria-label={t('home')} className="flex shrink-0 items-center">
-          <BrandLogo className="h-8" />
+          <BrandLogo className="h-7 sm:h-8" />
         </Link>
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-4">
           <nav aria-label={t('navLabel')}>
             <ul className="flex items-center gap-4 text-sm font-medium">
               <li>
