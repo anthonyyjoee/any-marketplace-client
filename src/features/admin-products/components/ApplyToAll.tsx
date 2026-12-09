@@ -31,18 +31,22 @@ type ApplyToAllProps = {
 };
 
 const EMPTY: Partial<Record<TextRowField, string>> = {};
+const SALE_CHOICES = ['keep', 'on', 'off'] as const;
+type SaleChoice = (typeof SALE_CHOICES)[number];
 
 /**
  * Fills a column of many rows at once, like Shopee's "apply to all": the admin types a price or a
  * stock once and checks the table before saving. It sets the column, or adds to or takes from
- * each row's number (prices also by a percentage). Empty fields leave their column as it is; the
- * option filters narrow it to the rows of the values chosen.
+ * each row's number (prices also by a percentage), and can put rows on or off sale. Empty fields
+ * leave their column as it is; the option filters narrow it to the rows of the values chosen.
+ * Taking a combination off sale is how a product leaves out one it doesn't sell.
  */
 export function ApplyToAll({ rowCount, fields, filters = [], positions = [] }: ApplyToAllProps) {
   const t = useTranslations('admin.products.variants');
   const { getValues, setValue } = useFormContext<{ variants: VariantRowValues[] }>();
   const [values, setValues] = useState(EMPTY);
   const [change, setChange] = useState<Change>({ mode: 'set', unit: 'amount' });
+  const [sale, setSale] = useState<SaleChoice>('keep');
   const [chosen, setChosen] = useState<(number | null)[]>([]);
   const [applied, setApplied] = useState<number | null>(null);
   const shown = changeableFields(fields, change);
@@ -68,7 +72,13 @@ export function ApplyToAll({ rowCount, fields, filters = [], positions = [] }: A
         }
       }
     }
+    if (sale !== 'keep') {
+      for (const row of rows) {
+        setValue(`variants.${row}.isActive`, sale === 'on', { shouldDirty: true });
+      }
+    }
     setValues(EMPTY);
+    setSale('keep');
     setApplied(rows.length);
   }
 
@@ -158,10 +168,28 @@ export function ApplyToAll({ rowCount, fields, filters = [], positions = [] }: A
             />
           </label>
         ))}
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="text-xs text-muted-foreground">{t('columns.isActive')}</span>
+          <NativeSelect
+            className="w-40"
+            aria-label={t('applyAll.label', { column: t('columns.isActive') })}
+            value={sale}
+            onChange={(event) => {
+              setApplied(null);
+              setSale(event.target.value as SaleChoice);
+            }}
+          >
+            {SALE_CHOICES.map((choice) => (
+              <option key={choice} value={choice}>
+                {t(`applyAll.sale.${choice}`)}
+              </option>
+            ))}
+          </NativeSelect>
+        </label>
         <Button
           type="button"
           variant="outline"
-          disabled={filled.length === 0 || rows.length === 0}
+          disabled={(filled.length === 0 && sale === 'keep') || rows.length === 0}
           onClick={apply}
         >
           {isFiltered ? t('applyAll.applySome', { count: rows.length }) : t('applyAll.apply')}

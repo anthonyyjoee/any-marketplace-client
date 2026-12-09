@@ -120,7 +120,7 @@ describe('ProductForm', () => {
     await typeLocalized('Value 2', { id: '1 kg', en: '1 kg' }, ukuran);
   }
 
-  it('creates a product with options and a variant for each combination', async () => {
+  it('creates a product with options and a variant for each combination, some off sale', async () => {
     vi.mocked(api.createProduct).mockResolvedValue(buildProduct());
     renderWithProviders(<ProductForm />);
 
@@ -140,6 +140,8 @@ describe('ProductForm', () => {
     await userEvent.type(field('Price (Rp), 1 kg'), '300000');
     await userEvent.type(field('Stock to apply'), '10');
     await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
+    expect(screen.getByRole('checkbox', { name: 'On sale, 1 kg' })).toBeChecked();
+    await userEvent.click(screen.getByRole('checkbox', { name: 'On sale, 1 kg' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
 
     await waitFor(() => expect(api.createProduct).toHaveBeenCalled());
@@ -159,6 +161,7 @@ describe('ProductForm', () => {
           price: 85_000,
           stock: 10,
           weightG: 250,
+          isActive: true,
           optionValues: { ukuran: '250-g' },
         },
         {
@@ -166,6 +169,7 @@ describe('ProductForm', () => {
           price: 300_000,
           stock: 10,
           weightG: 250,
+          isActive: false,
           optionValues: { ukuran: '1-kg' },
         },
       ],

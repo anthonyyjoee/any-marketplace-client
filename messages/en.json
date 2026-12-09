@@ -295,7 +295,7 @@
         "saving": "Saving…",
         "saved": "Changes saved.",
         "variantsHint": "Add options such as size or colour when the product comes in several variants; each combination of values is one variant. Without options, the product has a single variant.",
-        "variantsTableHint": "One row for each combination. Leave the compare-at price empty when there's no discount."
+        "variantsTableHint": "One row for each combination. Untick On sale for combinations you don't sell: buyers won't be able to choose them. Leave the compare-at price empty when there's no discount."
       },
       "options": {
         "title": "Options",
@@ -348,6 +348,11 @@
             "percent": "Percent (%)"
           },
           "percentRounding": "Prices changed by a percent round to the nearest Rp 100.",
+          "sale": {
+            "keep": "Leave as is",
+            "on": "On sale",
+            "off": "Off sale"
+          },
           "label": "{column} to apply",
           "apply": "Apply to all variants",
           "applied": "Applied to {count, plural, one {# variant} other {# variants}}. Check the table, then save.",

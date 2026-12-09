@@ -215,6 +215,7 @@ function tableVariants(values: ProductFormOutput, options: CreateProductBody['op
       lengthCm: shipping.lengthCm,
       widthCm: shipping.widthCm,
       heightCm: shipping.heightCm,
+      isActive: row.isActive,
       optionValues: Object.fromEntries(
         (options ?? []).map((option, position) => [
           option.key,

@@ -67,7 +67,7 @@ export function NewVariants() {
     ...(isPhysical ? ['stock' as const] : []),
   ];
   const shipping: TextRowField[] = isPhysical && !sameShipping ? [...SHIPPING_FIELDS] : [];
-  const columns: RowField[] = ['sku', ...prices, ...shipping];
+  const columns: RowField[] = ['sku', ...prices, ...shipping, 'isActive'];
   const positions = optionCombinations(options);
   // An unnamed value is called by its place among its option's values, e.g. "Nilai 2".
   const labels = combinations.map((labels, row) =>
