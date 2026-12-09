@@ -73,6 +73,7 @@ export function ImagesEditor({ product }: ImagesEditorProps) {
               <ImageCard
                 productId={product.id}
                 productName={product.name.id}
+                options={product.options}
                 image={image}
                 position={index + 1}
                 total={images.length}

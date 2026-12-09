@@ -16,6 +16,8 @@ import { LocalizedField, optionalText, useFormErrors } from '@/features/admin-sh
 import { ALT_TEXT_MAX_LENGTH } from '../admin-products.constants';
 import { useUpdateImageAlt } from '../hooks/useImageMutations';
 import type { AdminProductImage } from '../media.api';
+import type { AdminProduct } from '../products.api';
+import { ImageOptionSelect } from './ImageOptionSelect';
 
 const altSchema = z.object({
   alt: z.object({ id: optionalText(ALT_TEXT_MAX_LENGTH), en: optionalText(ALT_TEXT_MAX_LENGTH) }),
@@ -25,6 +27,8 @@ type AltValues = z.input<typeof altSchema>;
 type ImageCardProps = {
   productId: string;
   productName: string;
+  /** The product's options, to show the image for one of their values. */
+  options: AdminProduct['options'];
   image: AdminProductImage;
   position: number;
   total: number;
@@ -33,10 +37,14 @@ type ImageCardProps = {
   onDelete: () => void;
 };
 
-/** One product image: where it is in the order, its alt text, and moving or removing it. */
+/**
+ * One product image: where it is in the order, its alt text, the option value it shows, and
+ * moving or removing it.
+ */
 export function ImageCard({
   productId,
   productName,
+  options,
   image,
   position,
   total,
@@ -116,6 +124,14 @@ export function ImageCard({
           </Button>
         </div>
       </div>
+      {options.length > 0 ? (
+        <ImageOptionSelect
+          productId={productId}
+          image={image}
+          position={position}
+          options={options}
+        />
+      ) : null}
       <form
         aria-label={t('altFormLabel', { position })}
         noValidate
