@@ -95,7 +95,7 @@ Rules marked **(lint)** are enforced by ESLint or the TypeScript compiler; the r
 
 ### Modules and values
 
-- Imports: packages, then `@/` (maps to `src/`), then relative **(lint)**. Features import each other only through `@/features/<name>` public files, never deep paths.
+- Imports: packages, then `@/` (maps to `src/`), then relative **(lint)**. Features import each other only through their public entries, never deep paths: `@/features/<name>` (components, hooks, types; safe in client components) and `@/features/<name>/server` (server-only data functions for pages, marked `import 'server-only'`).
 - No magic numbers or strings: name them in `<feature>.constants.ts`.
 - Booleans read as questions (`isOpen`, `hasStock`). Event handler props start with `on` (`onAddToCart`), and the handlers with `handle` (`handleSubmit`).
 - `async`/`await` only, and no floating promises **(lint)**.

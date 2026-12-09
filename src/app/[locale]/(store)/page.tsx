@@ -3,7 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { JsonLd } from '@/components/seo/JsonLd';
 import { brand } from '@/config/brand';
-import { getFeaturedProducts, getLandingContent, LandingPage } from '@/features/landing';
+import { LandingPage } from '@/features/landing';
+import { getFeaturedProducts, getLandingContent } from '@/features/landing/server';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 import { organization, website } from '@/lib/structured-data';
