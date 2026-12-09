@@ -20,3 +20,14 @@ describe('sitemapEntries', () => {
     expect(sitemapEntries(['/'], date)[0]).toMatchObject({ lastModified: date });
   });
 });
+
+describe('sitemapEntries with a route per language', () => {
+  it('uses each language’s slug', () => {
+    const route = (slug: string) => ({ pathname: '/products/[slug]' as const, params: { slug } });
+    const languages = { id: `${site}/id/produk/kopi-gayo`, en: `${site}/en/products/gayo-coffee` };
+    expect(sitemapEntries([{ id: route('kopi-gayo'), en: route('gayo-coffee') }])).toEqual([
+      { url: languages.id, alternates: { languages } },
+      { url: languages.en, alternates: { languages } },
+    ]);
+  });
+});

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Category } from './categories.types';
-import { flattenTree } from './category-tree';
+import { categoryPath, childCategories, flattenTree } from './category-tree';
 
 const category = (id: string, parentId: string | null, sort: number): Category => ({
   id,
@@ -31,5 +31,31 @@ describe('flattenTree', () => {
     expect(flattenTree([category('orphan', 'gone', 0)])).toEqual([
       { category: category('orphan', 'gone', 0), depth: 0 },
     ]);
+  });
+});
+
+describe('categoryPath', () => {
+  const categories = [
+    category('coffee', null, 0),
+    category('arabica', 'coffee', 0),
+    category('gayo', 'arabica', 0),
+    category('robusta', 'coffee', 1),
+  ];
+
+  it('lists the parents from the top down to the category', () => {
+    expect(categoryPath(categories, 'gayo').map((c) => c.id)).toEqual([
+      'coffee',
+      'arabica',
+      'gayo',
+    ]);
+  });
+
+  it('is empty for no category or an unknown one', () => {
+    expect(categoryPath(categories, null)).toEqual([]);
+    expect(categoryPath(categories, 'tea')).toEqual([]);
+  });
+
+  it('lists the direct children by sort', () => {
+    expect(childCategories(categories, 'coffee').map((c) => c.id)).toEqual(['arabica', 'robusta']);
   });
 });

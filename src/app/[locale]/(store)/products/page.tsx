@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
-import { flattenTree } from '@/features/categories';
+import { categoryHref, flattenTree } from '@/features/categories';
 import { getCategories } from '@/features/categories/server';
-import { parseListingQuery, ProductListing } from '@/features/products';
+import { listingSearch, parseListingQuery, ProductListing, withQuery } from '@/features/products';
 import type { ListingSearchParams } from '@/features/products';
 import { listProducts } from '@/features/products/server';
 import type { Locale } from '@/i18n/routing';
-import { pageMetadata } from '@/lib/seo';
+import { localizedPath, pageMetadata } from '@/lib/seo';
 
 type ProductsPageProps = {
   params: Promise<{ locale: string }>;
@@ -38,16 +39,13 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
   const t = await getTranslations('products.listing');
   const query = parseListingQuery(await searchParams);
   const categories = await getCategories(locale);
-  const categoryId = query.category
-    ? categories.find((category) => category.slug === query.category)?.id
-    : undefined;
-  const result = await listProducts({
-    locale,
-    q: query.q,
-    categoryId,
-    sort: query.sort,
-    page: query.page,
-  });
+  // Choosing a category in the filter form lands here; its own page lists the same products.
+  const category = categories.find((item) => item.slug === query.category);
+  if (category) {
+    const search = listingSearch({ q: query.q, sort: query.sort });
+    redirect(localizedPath(withQuery(categoryHref(category.slug), search), locale));
+  }
+  const result = await listProducts({ locale, q: query.q, sort: query.sort, page: query.page });
 
   return (
     <div className="mx-auto flex max-w-page flex-col gap-6 px-4 py-12">
@@ -55,7 +53,7 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
       <h1 className="text-3xl">{t('title')}</h1>
       <ProductListing
         base="/products"
-        query={query}
+        query={{ ...query, category: undefined }}
         result={result}
         categories={flattenTree(categories)}
       />
