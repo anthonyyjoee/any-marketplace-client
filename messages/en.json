@@ -612,6 +612,35 @@
     "card": {
       "soldOut": "Sold out",
       "sale": "Sale"
+    },
+    "listing": {
+      "title": "Products",
+      "description": "All our products: search by name, filter by category and sort by price.",
+      "count": "{count, plural, one {# product} other {# products}}",
+      "empty": "No products yet.",
+      "noMatches": "No products match.",
+      "clearFilters": "Clear filters",
+      "error": "Products couldn’t be loaded. Please try again later."
+    },
+    "filters": {
+      "label": "Search and filter products",
+      "search": "Search",
+      "searchPlaceholder": "Product name",
+      "category": "Category",
+      "allCategories": "All categories",
+      "sort": "Sort by",
+      "sorts": {
+        "newest": "Newest",
+        "priceAsc": "Lowest price",
+        "priceDesc": "Highest price"
+      },
+      "apply": "Apply"
+    },
+    "pagination": {
+      "label": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "position": "Page {page} of {total}"
     }
   }
 }

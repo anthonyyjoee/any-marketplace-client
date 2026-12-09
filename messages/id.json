@@ -612,6 +612,35 @@
     "card": {
       "soldOut": "Stok habis",
       "sale": "Diskon"
+    },
+    "listing": {
+      "title": "Produk",
+      "description": "Semua produk kami: cari berdasarkan nama, saring per kategori dan urutkan menurut harga.",
+      "count": "{count, plural, other {# produk}}",
+      "empty": "Belum ada produk.",
+      "noMatches": "Tidak ada produk yang cocok.",
+      "clearFilters": "Hapus filter",
+      "error": "Produk tidak dapat dimuat. Coba lagi nanti."
+    },
+    "filters": {
+      "label": "Cari dan saring produk",
+      "search": "Cari",
+      "searchPlaceholder": "Nama produk",
+      "category": "Kategori",
+      "allCategories": "Semua kategori",
+      "sort": "Urutkan",
+      "sorts": {
+        "newest": "Terbaru",
+        "priceAsc": "Harga terendah",
+        "priceDesc": "Harga tertinggi"
+      },
+      "apply": "Terapkan"
+    },
+    "pagination": {
+      "label": "Halaman",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "position": "Halaman {page} dari {total}"
     }
   }
 }

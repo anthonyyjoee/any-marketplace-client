@@ -11,12 +11,15 @@ type ProductCardProps = {
   product: ProductListItem;
   /** The card's width at each breakpoint, so the right image size is picked. */
   sizes?: string;
+  /** Load the image at once: for the first row, which holds the page's largest image. */
+  eager?: boolean;
 };
 
 /** A product in a grid: image, name and price, linking to its page. Sold-out products stay listed. */
 export function ProductCard({
   product,
   sizes = '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw',
+  eager = false,
 }: ProductCardProps) {
   const t = useTranslations('products.card');
 
@@ -29,6 +32,7 @@ export function ProductCard({
             alt={product.image.alt}
             fill
             sizes={sizes}
+            {...(eager && { loading: 'eager' as const })}
             className="object-cover transition-transform duration-normal group-hover:scale-105"
           />
         )}

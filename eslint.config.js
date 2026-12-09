@@ -69,8 +69,10 @@ export default defineConfig(
         {
           patterns: [
             {
-              group: ['@/features/*/*'],
-              message: 'Import another feature through its public entry: @/features/<name>.',
+              // `server` is the second public entry: server-only data functions.
+              group: ['@/features/*/*', '!@/features/*/server'],
+              message:
+                'Import another feature through its public entries: @/features/<name> or @/features/<name>/server.',
             },
           ],
         },
