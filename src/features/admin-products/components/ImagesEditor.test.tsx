@@ -92,6 +92,45 @@ describe('ImagesEditor', () => {
     expect(media.updateImageAlt).toHaveBeenCalledWith(product.id, second.id, { id: '', en: 'Bag' });
   });
 
+  it('shows an image for an option value, and for any choice again', async () => {
+    const roast = {
+      key: 'roast',
+      name: { id: 'Sangrai', en: 'Roast' },
+      splitsStock: true,
+      values: [
+        { key: 'dark', label: { id: 'Gelap', en: 'Dark' } },
+        { key: 'light', label: { id: 'Terang', en: 'Light' } },
+      ],
+    };
+    const withOptions = { ...product, options: [roast] };
+    const linked = { ...second, option: { key: 'roast', value: 'dark' } };
+    vi.mocked(media.updateImageOption).mockResolvedValue({
+      ...withOptions,
+      images: [first, linked, third],
+    });
+    renderWithProviders(<ImagesEditor product={withOptions} />);
+    const select = screen.getByRole('combobox', { name: 'Show image 2 for' });
+
+    expect(select).toHaveValue('');
+    expect(select).toHaveAccessibleDescription(
+      'When a buyer picks this value, the store shows this image.',
+    );
+    await userEvent.selectOptions(select, 'Gelap');
+
+    expect(media.updateImageOption).toHaveBeenCalledWith(withOptions.id, second.id, {
+      key: 'roast',
+      value: 'dark',
+    });
+    await userEvent.selectOptions(select, 'Any choice');
+    expect(media.updateImageOption).toHaveBeenLastCalledWith(withOptions.id, second.id, null);
+  });
+
+  it('has no option choice for a product without options', () => {
+    renderWithProviders(<ImagesEditor product={product} />);
+
+    expect(screen.queryByRole('combobox', { name: 'Show image 1 for' })).not.toBeInTheDocument();
+  });
+
   it('deletes an image once confirmed, and shows a failure', async () => {
     vi.mocked(media.deleteProductImage)
       .mockRejectedValueOnce(new ApiError(404, { error: { code: 'NOT_FOUND', message: 'Gone' } }))

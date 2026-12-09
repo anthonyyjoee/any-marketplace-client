@@ -7,8 +7,10 @@ import {
   deleteProductImage,
   reorderProductImages,
   updateImageAlt,
+  updateImageOption,
   uploadImage,
 } from '../media.api';
+import type { AdminProductImage } from '../media.api';
 import { refreshProduct, storeProduct } from '../product-cache';
 
 /** Uploads one image and adds it at the end of the product's images. */
@@ -36,6 +38,15 @@ export function useUpdateImageAlt(productId: string) {
   return useMutation({
     mutationFn: ({ imageId, alt }: { imageId: string; alt: { id: string; en: string } }) =>
       updateImageAlt(productId, imageId, alt),
+    onSuccess: (product) => storeProduct(queryClient, product),
+  });
+}
+
+export function useUpdateImageOption(productId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ imageId, option }: { imageId: string; option: AdminProductImage['option'] }) =>
+      updateImageOption(productId, imageId, option),
     onSuccess: (product) => storeProduct(queryClient, product),
   });
 }

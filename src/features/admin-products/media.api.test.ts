@@ -11,6 +11,7 @@ import {
   importLicenseKeys,
   reorderProductImages,
   updateImageAlt,
+  updateImageOption,
   uploadDigitalFile,
   uploadImage,
 } from './media.api';
@@ -75,6 +76,10 @@ describe('media.api', () => {
     await updateImageAlt(product.id, imageId, { id: 'Kopi', en: 'Coffee' });
     expect(lastRequest().method).toBe('PATCH');
     expect(await lastRequest().json()).toEqual({ alt: { id: 'Kopi', en: 'Coffee' } });
+
+    await updateImageOption(product.id, imageId, { key: 'roast', value: 'dark' });
+    expect(lastRequest().method).toBe('PATCH');
+    expect(await lastRequest().json()).toEqual({ option: { key: 'roast', value: 'dark' } });
 
     fetch.mockResolvedValue(new Response(null, { status: 204 }));
     await expect(deleteProductImage(product.id, imageId)).resolves.toBeUndefined();

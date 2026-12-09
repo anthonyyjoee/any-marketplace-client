@@ -67,6 +67,21 @@ export async function updateImageAlt(
   return data;
 }
 
+/** Shows the image in the store's gallery when the buyer picks that value; null for any choice. */
+export async function updateImageOption(
+  productId: string,
+  imageId: string,
+  option: AdminProductImage['option'],
+): Promise<AdminProduct> {
+  const { data } = await unwrap(
+    browserApi.PATCH(IMAGE_PATH, {
+      params: { path: { id: productId, imageId } },
+      body: { option },
+    }),
+  );
+  return data;
+}
+
 export async function deleteProductImage(productId: string, imageId: string): Promise<void> {
   await unwrap(browserApi.DELETE(IMAGE_PATH, { params: { path: { id: productId, imageId } } }));
 }
