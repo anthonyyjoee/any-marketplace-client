@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getProduct, listProducts } from './products.api';
+import { getProduct, listProducts, listProductSlugs } from './products.api';
 import { product } from './products.fixtures';
 
 vi.mock('server-only', () => ({}));
@@ -71,5 +71,34 @@ describe('listProducts', () => {
     await expect(
       listProducts({ locale: 'id', sort: 'createdAt:desc', page: 1 }),
     ).resolves.toBeNull();
+  });
+});
+
+describe('listProductSlugs', () => {
+  it('reads every page', async () => {
+    GET.mockResolvedValueOnce({
+      data: {
+        data: [{ id: 'p1', slug: 'a' }],
+        meta: { page: 1, pageSize: 100, total: 2, totalPages: 2 },
+      },
+    }).mockResolvedValueOnce({
+      data: {
+        data: [{ id: 'p2', slug: 'b' }],
+        meta: { page: 2, pageSize: 100, total: 2, totalPages: 2 },
+      },
+    });
+
+    await expect(listProductSlugs('en')).resolves.toEqual([
+      { id: 'p1', slug: 'a' },
+      { id: 'p2', slug: 'b' },
+    ]);
+    expect(GET).toHaveBeenLastCalledWith('/api/v1/products', {
+      params: { query: { page: 2, pageSize: 100, locale: 'en' } },
+    });
+  });
+
+  it('is empty when the API is down', async () => {
+    GET.mockRejectedValue(new TypeError('fetch failed'));
+    await expect(listProductSlugs('id')).resolves.toEqual([]);
   });
 });

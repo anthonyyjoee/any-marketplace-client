@@ -49,3 +49,27 @@ export async function getProduct(slug: string, locale: Locale): Promise<Product 
   if (response.status === 404 || response.status === 400) return null;
   throw new Error(`Product request failed: ${error?.error.code ?? response.status}`);
 }
+
+/** The API's largest page, for reading every product in few requests. */
+const SITEMAP_PAGE_SIZE = 100;
+
+/**
+ * Every product on sale as id and slug in one language, for the sitemap; empty when the API
+ * can't be reached.
+ */
+export async function listProductSlugs(locale: Locale): Promise<{ id: string; slug: string }[]> {
+  const slugs: { id: string; slug: string }[] = [];
+  try {
+    for (let page = 1, totalPages = 1; page <= totalPages; page++) {
+      const { data } = await serverApi({ tags: [PRODUCTS_TAG] }).GET('/api/v1/products', {
+        params: { query: { page, pageSize: SITEMAP_PAGE_SIZE, locale } },
+      });
+      if (!data) return [];
+      slugs.push(...data.data.map(({ id, slug }) => ({ id, slug })));
+      totalPages = data.meta.totalPages;
+    }
+    return slugs;
+  } catch {
+    return [];
+  }
+}

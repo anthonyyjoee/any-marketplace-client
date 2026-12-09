@@ -5,6 +5,8 @@ import { cache } from 'react';
 
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { categoryHref, categoryPath } from '@/features/categories';
+import { getCategories } from '@/features/categories/server';
 import {
   largestImageUrl,
   ProductDetail,
@@ -68,12 +70,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
   const t = await getTranslations('products.listing');
   const href = productHref(product.slug);
+  const categories = categoryPath(await getCategories(locale), product.categoryId);
 
   return (
     <div className="mx-auto flex max-w-page flex-col gap-6 px-4 py-12">
       <Breadcrumbs
         items={[
           { name: t('title'), href: '/products' },
+          ...categories.map((item) => ({ name: item.name, href: categoryHref(item.slug) })),
           { name: product.name, href },
         ]}
       />

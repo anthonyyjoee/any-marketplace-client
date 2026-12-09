@@ -24,16 +24,21 @@ type ProductListingProps = {
   /** null when the products couldn't be loaded. */
   result: ProductPage | null;
   categories: CategoryWithDepth[];
+  /** The category page's own category, chosen in the filter. */
+  category?: string;
 };
 
 /** Filters, the product grid and pagination, shared by the product list and category pages. */
-export function ProductListing({ base, query, result, categories }: ProductListingProps) {
+export function ProductListing({ base, query, result, categories, category }: ProductListingProps) {
   const t = useTranslations('products.listing');
   const filtered = Boolean(query.q || query.category);
 
   return (
     <div className="flex flex-col gap-8">
-      <ProductFilters query={query} categories={categories} />
+      <ProductFilters
+        query={{ ...query, category: category ?? query.category }}
+        categories={categories}
+      />
       {result === null ? (
         <FormAlert>{t('error')}</FormAlert>
       ) : result.items.length === 0 ? (

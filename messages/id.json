@@ -656,6 +656,10 @@
       "soldOut": "Stok habis",
       "unavailable": "Kombinasi ini tidak tersedia. Pilih opsi lain.",
       "otherCombination": "Tidak tersedia dengan pilihan lain"
+    },
+    "category": {
+      "description": "Belanja {category} di {store}: lihat harga, pilih varian dan pesan secara online.",
+      "subcategories": "Subkategori"
     }
   }
 }
