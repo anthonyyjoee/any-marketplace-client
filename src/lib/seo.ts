@@ -16,6 +16,21 @@ export function absoluteUrl(path: string): string {
   return new URL(path, env.NEXT_PUBLIC_SITE_URL).toString();
 }
 
+/**
+ * A page's route, or one per language when its params differ by language (a product's slug is
+ * `kopi-gayo` in Indonesian and `gayo-coffee` in English).
+ */
+export type PageHref = Href | Record<Locale, Href>;
+
+function isPerLocale(href: PageHref): href is Record<Locale, Href> {
+  return typeof href === 'object' && routing.locales.every((locale) => locale in href);
+}
+
+/** The route of a page in one language. */
+export function hrefFor(href: PageHref, locale: Locale): Href {
+  return isPerLocale(href) ? href[locale] : href;
+}
+
 /** The localized path of a route, e.g. ('/products', 'id') → /id/produk. */
 export function localizedPath(href: Href, locale: Locale): string {
   return getPathname({ href, locale });
@@ -25,15 +40,16 @@ export function localizedPath(href: Href, locale: Locale): string {
  * Canonical URL and hreflang alternates (id, en, x-default) for a page; relative URLs resolve
  * against the site URL set in the root layout's metadataBase.
  */
-export function localizedAlternates(href: Href, locale: Locale): Metadata['alternates'] {
+export function localizedAlternates(href: PageHref, locale: Locale): Metadata['alternates'] {
+  const path = (target: Locale) => localizedPath(hrefFor(href, target), target);
   const languages: Record<string, string> = {};
-  for (const other of routing.locales) languages[other] = localizedPath(href, other);
-  languages['x-default'] = localizedPath(href, routing.defaultLocale);
-  return { canonical: localizedPath(href, locale), languages };
+  for (const other of routing.locales) languages[other] = path(other);
+  languages['x-default'] = path(routing.defaultLocale);
+  return { canonical: path(locale), languages };
 }
 
 type PageMetadataInput = {
-  href: Href;
+  href: PageHref;
   locale: Locale;
   /** Shown as "<title> | <store>"; pass { absolute } for a title used as it is (home page). */
   title: string | { absolute: string };
@@ -72,7 +88,7 @@ export function pageMetadata({
       siteName: brand.name,
       title: fullTitle,
       description,
-      url: localizedPath(href, locale),
+      url: localizedPath(hrefFor(href, locale), locale),
       locale: OG_LOCALES[locale],
       alternateLocale: routing.locales
         .filter((other) => other !== locale)
