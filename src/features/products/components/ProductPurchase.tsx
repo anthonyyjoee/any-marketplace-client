@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
+import { AddToCart } from '@/features/cart';
 
 import type { Product } from '../products.types';
 import { findVariant, initialSelection, selectValue } from '../variant-selection';
@@ -11,8 +12,8 @@ import { Price } from './Price';
 import { VariantPicker } from './VariantPicker';
 
 /**
- * Choosing what to buy: one value per option, then the chosen variant's price and whether it can
- * be bought. Sold out variants stay visible with "Stok habis".
+ * Choosing what to buy: one value per option, then the chosen variant's price, whether it can be
+ * bought, and the quantity to add to the cart. Sold out variants stay visible with "Stok habis".
  */
 export function ProductPurchase({ product }: { product: Product }) {
   const t = useTranslations('products.picker');
@@ -53,6 +54,7 @@ export function ProductPurchase({ product }: { product: Product }) {
           }
         />
       )}
+      <AddToCart variant={variant} />
     </div>
   );
 }

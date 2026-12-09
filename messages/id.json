@@ -433,8 +433,7 @@
     "header": {
       "home": "Beranda",
       "navLabel": "Navigasi utama",
-      "products": "Produk",
-      "cart": "Keranjang"
+      "products": "Produk"
     },
     "footer": {
       "contact": "Kontak",
@@ -662,6 +661,24 @@
     "category": {
       "description": "Belanja {category} di {store}: lihat harga, pilih varian dan pesan secara online.",
       "subcategories": "Subkategori"
+    }
+  },
+  "cart": {
+    "link": {
+      "label": "Keranjang",
+      "labelWithCount": "Keranjang, {count} barang"
+    },
+    "add": {
+      "quantity": "Jumlah",
+      "decrease": "Kurangi jumlah",
+      "increase": "Tambah jumlah",
+      "submit": "Tambah ke keranjang",
+      "adding": "Menambahkan…",
+      "soldOut": "Stok habis",
+      "added": "Ditambahkan ke keranjang.",
+      "viewCart": "Lihat keranjang",
+      "notEnoughStock": "Stok tersisa {available}.",
+      "notEnoughStockInCart": "Stok tersisa {available}, dan {inCart} sudah ada di keranjang Anda."
     }
   }
 }

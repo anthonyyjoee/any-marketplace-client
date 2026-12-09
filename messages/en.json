@@ -433,8 +433,7 @@
     "header": {
       "home": "Home",
       "navLabel": "Main navigation",
-      "products": "Products",
-      "cart": "Cart"
+      "products": "Products"
     },
     "footer": {
       "contact": "Contact",
@@ -662,6 +661,24 @@
     "category": {
       "description": "Shop {category} at {store}: see prices, choose a variant and order online.",
       "subcategories": "Subcategories"
+    }
+  },
+  "cart": {
+    "link": {
+      "label": "Cart",
+      "labelWithCount": "Cart, {count, plural, one {# item} other {# items}}"
+    },
+    "add": {
+      "quantity": "Quantity",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "submit": "Add to cart",
+      "adding": "Adding…",
+      "soldOut": "Sold out",
+      "added": "Added to your cart.",
+      "viewCart": "View cart",
+      "notEnoughStock": "Only {available} left.",
+      "notEnoughStockInCart": "Only {available} left, and your cart already has {inCart}."
     }
   }
 }
