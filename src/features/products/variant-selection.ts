@@ -65,3 +65,20 @@ export function selectValue(
   );
   return best ? { ...best.optionValues } : next;
 }
+
+/**
+ * How much more (or less, below 0) picking `value` costs than the chosen variant, comparing with
+ * the variant that picking it leads to. Null when nothing is chosen yet or it leads nowhere.
+ */
+export function priceDifference(
+  options: StoreOption[],
+  variants: StoreVariant[],
+  selection: Selection,
+  optionKey: string,
+  value: string,
+): number | null {
+  const current = findVariant(options, variants, selection);
+  if (!current) return null;
+  const next = findVariant(options, variants, selectValue(variants, selection, optionKey, value));
+  return next ? next.price - current.price : null;
+}

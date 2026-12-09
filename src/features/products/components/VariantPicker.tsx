@@ -2,10 +2,11 @@
 
 import { useTranslations } from 'next-intl';
 
+import { formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 import type { StoreOption, StoreVariant } from '../products.types';
-import { valueState } from '../variant-selection';
+import { priceDifference, valueState } from '../variant-selection';
 import type { Selection } from '../variant-selection';
 
 type VariantPickerProps = {
@@ -18,7 +19,8 @@ type VariantPickerProps = {
 /**
  * One group of choices per option (Size, Grind). A value whose matching variants are all sold out
  * is struck through; a value that doesn't exist with the other choices is dimmed. Both stay
- * selectable: picking the latter moves the other choices to a combination that exists.
+ * selectable: picking the latter moves the other choices to a combination that exists. A value
+ * that changes the price shows by how much, e.g. "+Rp 10.000".
  */
 export function VariantPicker({ options, variants, selection, onSelect }: VariantPickerProps) {
   const t = useTranslations('products.picker');
@@ -31,6 +33,11 @@ export function VariantPicker({ options, variants, selection, onSelect }: Varian
           <div className="flex flex-wrap gap-2">
             {option.values.map((value) => {
               const state = valueState(variants, selection, option.key, value.key);
+              // Only for values that keep the other choices: others change more than the price.
+              const difference =
+                state === 'unavailable'
+                  ? null
+                  : priceDifference(options, variants, selection, option.key, value.key);
               const id = `option-${option.key}-${value.key}`;
               return (
                 <div key={value.key}>
@@ -54,6 +61,25 @@ export function VariantPicker({ options, variants, selection, onSelect }: Varian
                     )}
                   >
                     {value.label}
+                    {difference ? (
+                      <span aria-hidden className="ms-2 text-xs opacity-80">
+                        {difference > 0
+                          ? t('priceUp', { price: formatRupiah(difference) })
+                          : t('priceDown', { price: formatRupiah(-difference) })}
+                      </span>
+                    ) : null}
+                    {difference ? (
+                      <>
+                        {' '}
+                        <span className="sr-only">
+                          (
+                          {difference > 0
+                            ? t('priceMore', { price: formatRupiah(difference) })
+                            : t('priceLess', { price: formatRupiah(-difference) })}
+                          )
+                        </span>
+                      </>
+                    ) : null}
                     {state !== 'available' && (
                       <>
                         {' '}

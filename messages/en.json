@@ -677,7 +677,11 @@
       "available": "In stock",
       "soldOut": "Sold out",
       "unavailable": "This combination isn’t available. Choose another option.",
-      "otherCombination": "Not available with the other choices"
+      "otherCombination": "Not available with the other choices",
+      "priceUp": "+{price}",
+      "priceDown": "−{price}",
+      "priceMore": "{price} more",
+      "priceLess": "{price} less"
     },
     "category": {
       "description": "Shop {category} at {store}: see prices, choose a variant and order online.",

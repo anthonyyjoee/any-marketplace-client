@@ -677,7 +677,11 @@
       "available": "Tersedia",
       "soldOut": "Stok habis",
       "unavailable": "Kombinasi ini tidak tersedia. Pilih opsi lain.",
-      "otherCombination": "Tidak tersedia dengan pilihan lain"
+      "otherCombination": "Tidak tersedia dengan pilihan lain",
+      "priceUp": "+{price}",
+      "priceDown": "−{price}",
+      "priceMore": "{price} lebih mahal",
+      "priceLess": "{price} lebih murah"
     },
     "category": {
       "description": "Belanja {category} di {store}: lihat harga, pilih varian dan pesan secara online.",
