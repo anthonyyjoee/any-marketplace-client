@@ -348,8 +348,8 @@ export interface paths {
                                 en: string | null;
                             };
                         };
-                        /** @description The first variant; options and more variants come later */
-                        variant: {
+                        /** @description The only variant of a product without options; options can be added later */
+                        variant?: {
                             sku: string;
                             /** @description Whole rupiah */
                             price: number;
@@ -371,6 +371,52 @@ export interface paths {
                             /** @default null */
                             heightCm?: number | null;
                         };
+                        /**
+                         * @description Sizes, grinds…: every combination of their values is a variant
+                         * @default []
+                         */
+                        options?: {
+                            /** @description Stays the same across languages, e.g. size */
+                            key: string;
+                            name: {
+                                id: string;
+                                en: string;
+                            };
+                            values: {
+                                key: string;
+                                label: {
+                                    id: string;
+                                    en: string;
+                                };
+                            }[];
+                        }[];
+                        /** @description With `options`, instead of `variant`: one per combination of values */
+                        variants?: {
+                            sku: string;
+                            /** @description Whole rupiah */
+                            price: number;
+                            /**
+                             * @description Shown struck through; above price
+                             * @default null
+                             */
+                            compareAtPrice?: number | null;
+                            stock: number;
+                            /**
+                             * @description Grams; required for physical products
+                             * @default null
+                             */
+                            weightG?: number | null;
+                            /** @default null */
+                            lengthCm?: number | null;
+                            /** @default null */
+                            widthCm?: number | null;
+                            /** @default null */
+                            heightCm?: number | null;
+                            /** @description One value key per option key, e.g. `{ "size": "500g" }` */
+                            optionValues: {
+                                [key: string]: string;
+                            };
+                        }[];
                     };
                 };
             };
@@ -621,6 +667,121 @@ export interface paths {
                 };
             };
         };
+        trace?: never;
+    };
+    "/api/v1/admin/products/{id}/variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save many variants at once
+         * @description Changes the SKU, weight, size, switch, price and stock of several variants in one transaction: all of it is saved, or none. Price and stock changes are audited like their own endpoints. Refused with `STOCK_CHANGED` (409, `details.variants` = `[{ id, stock }]` for each variant whose stock is no longer `expectedStock`). Digital products have no stock, weight or size; their weight and size are ignored.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** @description Only the fields that change; variants left out stay as they are */
+                        variants: {
+                            /**
+                             * Format: uuid
+                             * @description A variant of this product
+                             */
+                            id: string;
+                            sku?: string;
+                            weightG?: number;
+                            lengthCm?: number | null;
+                            widthCm?: number | null;
+                            heightCm?: number | null;
+                            isActive?: boolean;
+                            /** @description With `compareAtPrice` */
+                            price?: number;
+                            /** @description With `price`; above it, or null */
+                            compareAtPrice?: number | null;
+                            /** @description Physical products only; with `expectedStock` */
+                            stock?: number;
+                            /** @description The stock the admin saw; if a checkout changed it since, nothing is saved */
+                            expectedStock?: number;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description The product */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminProduct"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Conflicts with the current state */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/admin/products/{id}/files": {
