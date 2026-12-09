@@ -30,8 +30,8 @@ export function product(overrides: Partial<Product> = {}): Product {
     description: 'Arabika dari dataran tinggi Gayo.\nCatatan cokelat dan rempah.',
     seo: { title: null, description: null },
     images: [
-      { url: 'https://images.example.com/uploads/a', alt: 'Kopi Gayo depan' },
-      { url: 'https://images.example.com/uploads/b', alt: 'Kopi Gayo belakang' },
+      { url: 'https://images.example.com/uploads/a', alt: 'Kopi Gayo depan', option: null },
+      { url: 'https://images.example.com/uploads/b', alt: 'Kopi Gayo belakang', option: null },
     ],
     options: [
       {

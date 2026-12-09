@@ -9,11 +9,13 @@ describe('variantLabel', () => {
       {
         key: 'size',
         name: { id: 'Ukuran', en: 'Size' },
+        splitsStock: true,
         values: [{ key: '500g', label: { id: '500 g', en: '500 g' } }],
       },
       {
         key: 'grind',
         name: { id: 'Gilingan', en: 'Grind' },
+        splitsStock: true,
         values: [{ key: 'whole', label: { id: 'Biji utuh', en: 'Whole bean' } }],
       },
     ],

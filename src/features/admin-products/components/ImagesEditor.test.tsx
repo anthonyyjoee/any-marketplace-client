@@ -21,6 +21,7 @@ function buildImage(sort: number): AdminProductImage {
     id,
     url: `https://images.example.com/uploads/${id}`,
     alt: { id: '', en: '' },
+    option: null,
     sort,
   };
 }

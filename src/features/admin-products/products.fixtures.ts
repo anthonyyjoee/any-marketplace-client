@@ -10,14 +10,17 @@ export function uuid(): string {
 
 const TIMESTAMP = '2026-12-01T03:00:00.000Z';
 
+/** A variant with its own stock pool unless `stockPoolId` says otherwise. */
 export function buildVariant(overrides: Partial<AdminVariant> = {}): AdminVariant {
+  const id = overrides.id ?? uuid();
   return {
-    id: uuid(),
+    id,
     sku: `SKU-${nextId}`,
     optionValues: {},
     price: 150_000,
     compareAtPrice: null,
     stock: 12,
+    stockPoolId: id,
     weightG: 250,
     lengthCm: null,
     widthCm: null,

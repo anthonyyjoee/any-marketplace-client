@@ -18,6 +18,7 @@ const coffee = buildProduct({
     {
       key: 'size',
       name: { id: 'Ukuran', en: 'Size' },
+      splitsStock: true,
       values: [
         { key: '250g', label: { id: '250 g', en: '250 g' } },
         { key: '1kg', label: { id: '1 kg', en: '1 kg' } },

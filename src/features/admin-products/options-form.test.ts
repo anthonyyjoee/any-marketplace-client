@@ -11,6 +11,7 @@ import { buildProduct } from './products.fixtures';
 const size = {
   key: 'size',
   name: { id: 'Ukuran', en: 'Size' },
+  splitsStock: true,
   values: [
     { key: '250g', label: { id: '250 g', en: '250 g' } },
     { key: '1kg', label: { id: '1 kg', en: '1 kg' } },
@@ -35,6 +36,7 @@ describe('toOptionsBody', () => {
           {
             key: '',
             name: { id: 'Gilingan', en: 'Grind' },
+            splitsStock: true,
             values: [
               { key: '', label: { id: 'Biji Utuh', en: 'Whole bean' } },
               { key: '', label: { id: 'Halus', en: 'Fine' } },
@@ -47,6 +49,7 @@ describe('toOptionsBody', () => {
     expect(body[1]).toEqual({
       key: 'gilingan',
       name: { id: 'Gilingan', en: 'Grind' },
+      splitsStock: true,
       values: [
         { key: 'biji-utuh', label: { id: 'Biji Utuh', en: 'Whole bean' } },
         { key: 'halus', label: { id: 'Halus', en: 'Fine' } },

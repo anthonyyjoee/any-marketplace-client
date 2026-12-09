@@ -389,8 +389,13 @@ export interface paths {
                                     en: string;
                                 };
                             }[];
+                            /**
+                             * @description Whether each value has its own stock (a size), or every value draws from the same stock (a grind, gift wrap). Only physical products count stock.
+                             * @default true
+                             */
+                            splitsStock?: boolean;
                         }[];
-                        /** @description With `options`, instead of `variant`: one per combination of values */
+                        /** @description With `options`, instead of `variant`: every combination, on sale or not */
                         variants?: {
                             sku: string;
                             /** @description Whole rupiah */
@@ -416,6 +421,11 @@ export interface paths {
                             optionValues: {
                                 [key: string]: string;
                             };
+                            /**
+                             * @description False: a combination not for sale
+                             * @default true
+                             */
+                            isActive?: boolean;
                         }[];
                     };
                 };
@@ -1290,7 +1300,10 @@ export interface paths {
         };
         options?: never;
         head?: never;
-        /** Change an image's alt text */
+        /**
+         * Change an image's alt text or the option value it shows
+         * @description The option value must be one of the product’s. Removing that value from the options unlinks the image.
+         */
         patch: {
             parameters: {
                 query?: never;
@@ -1305,10 +1318,17 @@ export interface paths {
                 content: {
                     "application/json": {
                         /** @description What the image shows, for screen readers; empty falls back to the product name */
-                        alt: {
+                        alt?: {
                             id: string;
                             en: string;
                         };
+                        /** @description Show this image when the buyer picks this value, e.g. roast `dark`; null for none */
+                        option?: {
+                            /** @description An option key */
+                            key: string;
+                            /** @description Its value key */
+                            value: string;
+                        } | null;
                     };
                 };
             };
@@ -1403,6 +1423,11 @@ export interface paths {
                                     en: string;
                                 };
                             }[];
+                            /**
+                             * @description Whether each value has its own stock (a size), or every value draws from the same stock (a grind, gift wrap). Only physical products count stock.
+                             * @default true
+                             */
+                            splitsStock?: boolean;
                         }[];
                     };
                 };
@@ -2852,7 +2877,7 @@ export interface paths {
         put?: never;
         /**
          * Add to the cart
-         * @description Adds a variant on sale, or more of one already in the cart, up to what is in stock (CART-2): 409 `OUT_OF_STOCK` with `details: { available, inCart }` beyond that, 409 `CART_FULL` past 50 lines. A guest without a cart gets one and the `cart_token` cookie. Changing a guest cart needs an `Origin` header from the store (403 otherwise).
+         * @description Adds a variant on sale, or more of one already in the cart, up to what is in stock (CART-2), counting other lines that draw from the same stock pool: 409 `OUT_OF_STOCK` with `details: { available, inCart }` beyond that, 409 `CART_FULL` past 50 lines. A guest without a cart gets one and the `cart_token` cookie. Changing a guest cart needs an `Origin` header from the store (403 otherwise).
          */
         post: {
             parameters: {
@@ -3240,7 +3265,13 @@ export interface components {
             };
             price: number;
             compareAtPrice: number | null;
+            /** @description Its stock pool's */
             stock: number;
+            /**
+             * Format: uuid
+             * @description Variants with the same pool share one stock
+             */
+            stockPoolId: string;
             weightG: number | null;
             lengthCm: number | null;
             widthCm: number | null;
@@ -3257,6 +3288,11 @@ export interface components {
              */
             url: string;
             alt: components["schemas"]["Localized"];
+            /** @description The option value the gallery shows this image for, e.g. roast `dark` */
+            option: {
+                key: string;
+                value: string;
+            } | null;
             sort: number;
         };
         AdminDigitalFile: {
@@ -3282,6 +3318,8 @@ export interface components {
                 key: string;
                 label: components["schemas"]["Localized"];
             }[];
+            /** @description False: the values share one stock */
+            splitsStock: boolean;
         };
         AdminProduct: {
             /** Format: uuid */
@@ -3361,6 +3399,20 @@ export interface components {
             /** @description Falls back to the product's name */
             alt: string;
         };
+        StoreGalleryImage: {
+            /**
+             * Format: uri
+             * @description Base URL (API contract)
+             */
+            url: string;
+            /** @description Falls back to the product's name */
+            alt: string;
+            /** @description The option value the gallery shows this image for, e.g. roast `dark` */
+            option: {
+                key: string;
+                value: string;
+            } | null;
+        };
         ProductListItem: {
             /** Format: uuid */
             id: string;
@@ -3425,8 +3477,8 @@ export interface components {
                 title: string | null;
                 description: string | null;
             };
-            /** @description In gallery order */
-            images: components["schemas"]["StoreImage"][];
+            /** @description In gallery order; show the first with `option` when the buyer picks that value */
+            images: components["schemas"]["StoreGalleryImage"][];
             options: components["schemas"]["StoreOption"][];
             /** @description The variants on sale */
             variants: components["schemas"]["StoreVariant"][];
@@ -3552,7 +3604,7 @@ export interface components {
             /** @description Grams per unit; null for digital items */
             weightG: number | null;
             quantity: number;
-            /** @description The most this line can hold now: stock, unused keys or the line limit */
+            /** @description The most this line can hold now: stock (less what other lines take from the same stock pool), unused keys or the line limit */
             maxQuantity: number;
             /** @description price × quantity */
             lineTotal: number;

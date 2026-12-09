@@ -15,6 +15,7 @@ vi.mock('../products.api');
 const size = {
   key: 'size',
   name: { id: 'Ukuran', en: 'Size' },
+  splitsStock: true,
   values: [
     { key: '250g', label: { id: '250 g', en: '250 g' } },
     { key: '1kg', label: { id: '1 kg', en: '1 kg' } },
@@ -56,6 +57,7 @@ describe('OptionsEditor', () => {
       {
         key: 'ukuran',
         name: { id: 'Ukuran', en: 'Size' },
+        splitsStock: true,
         values: [
           { key: '250-g', label: { id: '250 g', en: '250 g' } },
           { key: '1-kg', label: { id: '1 kg', en: '1 kg' } },
@@ -87,6 +89,7 @@ describe('OptionsEditor', () => {
     const many = (key: string) => ({
       key,
       name: { id: key, en: key },
+      splitsStock: true,
       values: Array.from({ length: 5 }, (_, index) => ({
         key: `${key}-${index}`,
         label: { id: `${key} ${index}`, en: `${key} ${index}` },
