@@ -95,6 +95,7 @@
   "overrides": {
     "openapi-typescript": {
       "typescript": "$typescript"
-    }
+    },
+    "terser": "5.51.4"
   }
 }
