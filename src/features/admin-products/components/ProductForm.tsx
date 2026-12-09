@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import type { Resolver } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
@@ -12,7 +12,9 @@ import { FormAlert } from '@/components/ui/form-alert';
 import { ADMIN_PRODUCTS } from '@/config/admin';
 import { FormSection, useFormErrors } from '@/features/admin-shell';
 
+import { MAX_VARIANTS } from '../admin-products.constants';
 import { useCreateProduct, useUpdateProduct } from '../hooks/useProductMutations';
+import { combinationCount } from '../options-form';
 import {
   PRODUCT_FORM_FIELDS,
   productFormSchema,
@@ -22,7 +24,8 @@ import {
 } from '../product-form';
 import type { ProductFormOutput, ProductFormValues } from '../product-form';
 import type { AdminProduct } from '../products.api';
-import { FirstVariantFields } from './FirstVariantFields';
+import { variantTableFields } from '../variant-rows';
+import { NewVariants } from './NewVariants';
 import { ProductSettingsFields } from './ProductSettingsFields';
 import { ProductTextFields } from './ProductTextFields';
 
@@ -31,7 +34,7 @@ type ProductFormProps = {
   product?: AdminProduct;
 };
 
-/** A product's texts in both languages, its settings and, when creating it, its first variant. */
+/** A product's texts in both languages, its settings and, when creating it, its variants. */
 export function ProductForm({ product }: ProductFormProps) {
   const t = useTranslations('admin.products.form');
   const router = useRouter();
@@ -39,14 +42,22 @@ export function ProductForm({ product }: ProductFormProps) {
   const create = useCreateProduct();
   const update = useUpdateProduct(product?.id ?? '');
   const [isSaved, setIsSaved] = useState(false);
-  // The type decides which variant fields count, so the schema follows the type chosen.
+  // The type and the options decide which variant fields count, so the schema follows them.
   const resolver: Resolver<ProductFormValues, unknown, ProductFormOutput> = (values, ...rest) =>
-    zodResolver(productFormSchema(values.type, isCreating))(values, ...rest);
+    zodResolver(
+      productFormSchema(values.type, isCreating, {
+        hasOptions: values.options.length > 0,
+        sameShipping: values.sameShipping,
+      }),
+    )(values, ...rest);
   const form = useForm({ resolver, defaultValues: toProductFormValues(product) });
-  const { formError, clearFormError, showApiError } = useFormErrors(
-    form.setError,
-    PRODUCT_FORM_FIELDS,
-  );
+  const options = useWatch({ control: form.control, name: 'options' });
+  const rowCount = useWatch({ control: form.control, name: 'variants' }).length;
+  const isTooMany = options.length > 0 && combinationCount(options) > MAX_VARIANTS;
+  const { formError, clearFormError, showApiError } = useFormErrors(form.setError, [
+    ...PRODUCT_FORM_FIELDS,
+    ...variantTableFields(rowCount),
+  ]);
   const { isSubmitting } = form.formState;
 
   const submit = form.handleSubmit(async (values) => {
@@ -83,15 +94,15 @@ export function ProductForm({ product }: ProductFormProps) {
           />
         </FormSection>
         {isCreating ? (
-          <FormSection title={t('sections.firstVariant')} description={t('firstVariantHint')}>
-            <FirstVariantFields />
+          <FormSection title={t('sections.variants')} description={t('variantsHint')}>
+            <NewVariants />
           </FormSection>
         ) : null}
         <div className="flex items-center justify-end gap-3">
           <p role="status" className="text-sm text-muted-foreground">
             {isSaved ? t('saved') : null}
           </p>
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting || isTooMany}>
             {submitLabel}
           </Button>
         </div>

@@ -242,7 +242,7 @@
       "create": {
         "metaTitle": "Produk baru",
         "title": "Produk baru",
-        "description": "Isi detail dasar dulu. Opsi, varian lain, gambar, dan file ditambahkan setelah produk dibuat."
+        "description": "Isi detail, opsi, dan varian. Gambar dan file ditambahkan setelah produk dibuat."
       },
       "editor": {
         "metaTitle": "Ubah produk",
@@ -254,9 +254,8 @@
         "sections": {
           "details": "Detail",
           "settings": "Pengaturan",
-          "firstVariant": "Harga dan stok"
+          "variants": "Varian, harga, dan stok"
         },
-        "firstVariantHint": "Untuk varian pertama. Ukuran, warna, dan opsi lain bisa ditambahkan nanti.",
         "name": "Nama",
         "slug": "Slug",
         "slugHint": "Bagian dari alamat halaman produk, mis. kopi-gayo.",
@@ -290,7 +289,9 @@
         "creating": "Membuat…",
         "save": "Simpan perubahan",
         "saving": "Menyimpan…",
-        "saved": "Perubahan tersimpan."
+        "saved": "Perubahan tersimpan.",
+        "variantsHint": "Tambahkan opsi seperti ukuran atau warna jika produk punya beberapa varian; setiap kombinasi nilai menjadi satu varian. Tanpa opsi, produk punya satu varian.",
+        "variantsTableHint": "Satu baris untuk setiap kombinasi. Kosongkan harga coret jika tidak ada diskon."
       },
       "options": {
         "title": "Opsi",
