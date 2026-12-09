@@ -2,17 +2,20 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
 
 import { cn } from '@/lib/utils';
 
 import type { Product } from '../products.types';
+import { useGallery } from './GalleryContext';
 
-/** The product's images: a large one and thumbnails to switch it. */
+/**
+ * The product's images: a large one and thumbnails to switch it. Choosing an option value that an
+ * image is linked to also switches to it (see `GalleryProvider`).
+ */
 export function ProductGallery({ images }: { images: Product['images'] }) {
   const t = useTranslations('products.gallery');
-  const [current, setCurrent] = useState(0);
-  const image = images[current];
+  const { current, show } = useGallery();
+  const image = images[current] ?? images[0];
 
   return (
     <div className="flex flex-col gap-3">
@@ -34,7 +37,7 @@ export function ProductGallery({ images }: { images: Product['images'] }) {
             <li key={thumbnail.url}>
               <button
                 type="button"
-                onClick={() => setCurrent(index)}
+                onClick={() => show(index)}
                 aria-pressed={index === current}
                 aria-label={t('show', { number: index + 1, total: images.length })}
                 className={cn(
