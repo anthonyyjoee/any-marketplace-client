@@ -595,5 +595,23 @@
         }
       }
     }
+  },
+  "landing": {
+    "valuesTitle": "Why shop with us",
+    "featuredTitle": "Featured products",
+    "viewAll": "View all products",
+    "testimonialsTitle": "What customers say",
+    "faqTitle": "Frequently asked questions",
+    "fallbackCta": "Browse products"
+  },
+  "products": {
+    "price": {
+      "from": "From {price}",
+      "before": "Price before discount:"
+    },
+    "card": {
+      "soldOut": "Sold out",
+      "sale": "Sale"
+    }
   }
 }

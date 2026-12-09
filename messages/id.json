@@ -595,5 +595,23 @@
         }
       }
     }
+  },
+  "landing": {
+    "valuesTitle": "Kenapa belanja di sini",
+    "featuredTitle": "Produk pilihan",
+    "viewAll": "Lihat semua produk",
+    "testimonialsTitle": "Kata pelanggan",
+    "faqTitle": "Pertanyaan yang sering diajukan",
+    "fallbackCta": "Lihat produk"
+  },
+  "products": {
+    "price": {
+      "from": "Mulai {price}",
+      "before": "Harga sebelum diskon:"
+    },
+    "card": {
+      "soldOut": "Stok habis",
+      "sale": "Diskon"
+    }
   }
 }
