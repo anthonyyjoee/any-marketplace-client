@@ -1,12 +1,11 @@
 'use client';
 
 import { FileText, Trash2, Upload } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
-import { ADMIN_LOCALE } from '@/config/admin';
 import { ConfirmDialog, FormSection } from '@/features/admin-shell';
 import { errorMessageKey } from '@/lib/api/error-messages';
 import { formatDate, formatFileSize } from '@/lib/format';
@@ -26,6 +25,7 @@ type DigitalFilesEditorProps = { product: AdminProduct };
 /** The files buyers of a downloadable product get; stored privately, sent via signed links. */
 export function DigitalFilesEditor({ product }: DigitalFilesEditorProps) {
   const t = useTranslations('admin.products.files');
+  const locale = useLocale();
   const messages = useTranslations();
   const add = useAddDigitalFile(product.id);
   const remove = useDeleteDigitalFile(product.id);
@@ -91,8 +91,8 @@ export function DigitalFilesEditor({ product }: DigitalFilesEditorProps) {
                 <span className="truncate font-medium">{file.filename}</span>
                 <span className="text-xs text-muted-foreground">
                   {t('details', {
-                    size: formatFileSize(file.sizeBytes, ADMIN_LOCALE),
-                    date: formatDate(file.createdAt, ADMIN_LOCALE, { time: false }),
+                    size: formatFileSize(file.sizeBytes, locale),
+                    date: formatDate(file.createdAt, locale, { time: false }),
                   })}
                 </span>
               </div>

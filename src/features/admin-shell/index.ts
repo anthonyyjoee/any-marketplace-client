@@ -1,4 +1,5 @@
 /** Public entry of the admin frame: the layout around every admin page and its building blocks. */
+export { AdminLanguageSwitcher } from './components/AdminLanguageSwitcher';
 export { AdminShell } from './components/AdminShell';
 export { ConfirmDialog } from './components/ConfirmDialog';
 export { DataTable } from './components/DataTable';

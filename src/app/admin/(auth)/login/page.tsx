@@ -6,6 +6,7 @@ import { FormAlert } from '@/components/ui/form-alert';
 import { ADMIN_HOME } from '@/config/admin';
 import { brand } from '@/config/brand';
 import { getAdminAccess } from '@/features/admin-auth';
+import { AdminLanguageSwitcher } from '@/features/admin-shell';
 import { AuthCard, LoginForm } from '@/features/auth';
 
 type AdminLoginPageProps = { searchParams: Promise<{ error?: string }> };
@@ -26,7 +27,10 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-6 px-4 py-section">
-      <p className="font-heading text-lg font-semibold">{brand.name}</p>
+      <div className="flex items-center justify-between gap-4">
+        <p className="font-heading text-lg font-semibold">{brand.name}</p>
+        <AdminLanguageSwitcher />
+      </div>
       <AuthCard title={t('title')} description={t('description')}>
         {notAdmin ? <FormAlert>{t('notAdmin')}</FormAlert> : null}
         <LoginForm next={ADMIN_HOME} />

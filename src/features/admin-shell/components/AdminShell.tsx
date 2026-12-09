@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { ADMIN_HOME } from '@/config/admin';
 import { brand } from '@/config/brand';
 
+import { AdminLanguageSwitcher } from './AdminLanguageSwitcher';
 import { AdminNav } from './AdminNav';
 import { AdminQueryProvider } from './AdminQueryProvider';
 import { SignOutButton } from './SignOutButton';
@@ -17,7 +18,7 @@ type AdminShellProps = {
   children: ReactNode;
 };
 
-/** The frame of every admin page: header with sign-out, the sections, and the page itself. */
+/** The frame of every admin page: header with language and sign-out, the sections, the page. */
 export function AdminShell({ userLabel, children }: AdminShellProps) {
   const t = useTranslations('admin.shell');
 
@@ -35,6 +36,7 @@ export function AdminShell({ userLabel, children }: AdminShellProps) {
             {brand.name}
           </Link>
           <div className="flex items-center gap-3">
+            <AdminLanguageSwitcher />
             <span className="hidden text-sm text-muted-foreground sm:inline">{userLabel}</span>
             <SignOutButton />
           </div>
