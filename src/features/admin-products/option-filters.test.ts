@@ -10,6 +10,7 @@ describe('option filters', () => {
         {
           key: 'tipe',
           name: { id: 'Tipe', en: 'Type' },
+          splitsStock: true,
           values: [
             { key: 'base', label: { id: 'Base', en: 'Base' } },
             { key: 'pro', label: { id: 'Pro', en: 'Pro' } },
@@ -18,6 +19,7 @@ describe('option filters', () => {
         {
           key: 'storage',
           name: { id: 'Storage', en: 'Storage' },
+          splitsStock: true,
           values: [
             { key: '128gb', label: { id: '128GB', en: '128GB' } },
             { key: '256gb', label: { id: '256GB', en: '256GB' } },

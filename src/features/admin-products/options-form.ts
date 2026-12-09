@@ -32,6 +32,8 @@ export const optionsFormSchema = z.object({
             seen.add(name);
           });
         }),
+      // Kept as it is here; false makes the values share one stock.
+      splitsStock: z.boolean().default(true),
     }),
   ),
 });
@@ -49,6 +51,7 @@ export function toOptionsFormValues(product: AdminProduct): OptionsFormValues {
       key: option.key,
       name: { ...option.name },
       values: option.values.map((value) => ({ key: value.key, label: { ...value.label } })),
+      splitsStock: option.splitsStock,
     })),
   };
 }
@@ -70,6 +73,6 @@ export function toOptionsBody({ options }: OptionsFormOutput): OptionsBody {
       valueKeys.add(valueKey);
       return { key: valueKey, label: value.label };
     });
-    return { key, name: option.name, values };
+    return { key, name: option.name, values, splitsStock: option.splitsStock };
   });
 }

@@ -25,6 +25,7 @@ const coffee = buildProduct({
     {
       key: 'size',
       name: { id: 'Ukuran', en: 'Size' },
+      splitsStock: true,
       values: [
         { key: '250g', label: { id: '250 g', en: '250 g' } },
         { key: '1kg', label: { id: '1 kg', en: '1 kg' } },
@@ -115,11 +116,13 @@ describe('VariantTable', () => {
         {
           key: 'tipe',
           name: { id: 'Tipe', en: 'Type' },
+          splitsStock: true,
           values: [value('base', 'Base'), value('pro', 'Pro')],
         },
         {
           key: 'storage',
           name: { id: 'Storage', en: 'Storage' },
+          splitsStock: true,
           values: [value('128gb', '128GB'), value('256gb', '256GB')],
         },
       ],
