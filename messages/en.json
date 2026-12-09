@@ -444,7 +444,8 @@
         "facebook": "Facebook",
         "youtube": "YouTube"
       },
-      "copyright": "© {year} {name}. All rights reserved."
+      "copyright": "© {year} {name}. All rights reserved.",
+      "legal": "Legal"
     },
     "whatsapp": {
       "label": "Chat on WhatsApp",
@@ -453,6 +454,146 @@
     "breadcrumbs": {
       "label": "Breadcrumb",
       "home": "Home"
+    }
+  },
+  "legal": {
+    "lastUpdated": "Last updated {date}",
+    "linksLabel": "Legal information",
+    "terms": {
+      "title": "Terms and Conditions",
+      "description": "The terms that apply when you use the {store} website and shop on it.",
+      "sections": {
+        "about": {
+          "heading": "About these terms",
+          "body": "{store} (“we”) sells physical and digital products through this website. By using the website or placing an order, you agree to these terms and conditions."
+        },
+        "account": {
+          "heading": "Accounts",
+          "body": "You can shop as a guest or with an account. If you create an account, keep your details accurate and your password secret. You are responsible for activity on your account."
+        },
+        "orders": {
+          "heading": "Orders and prices",
+          "body": "All prices are in Indonesian Rupiah and are final. Shipping is calculated at checkout and shown before you pay.\nAn order is processed only after we receive payment. Stock is held for you for 30 minutes; an order that isn’t paid within that time is cancelled automatically."
+        },
+        "payment": {
+          "heading": "Payment",
+          "body": "Payments are processed by Xendit through QRIS, bank virtual accounts, e-wallets or cards. Your card and e-wallet details are entered on Xendit’s payment page and never reach our servers."
+        },
+        "digital": {
+          "heading": "Digital products",
+          "body": "Digital products are delivered as soon as payment succeeds, as a download link by email and in your account library. Each purchase can be downloaded up to 5 times. License keys are for the buyer and may not be resold or shared."
+        },
+        "liability": {
+          "heading": "Liability",
+          "body": "We try to describe products accurately, but colours and appearance may differ slightly from the photos. Our liability for an order is limited to the value of that order."
+        },
+        "changes": {
+          "heading": "Changes",
+          "body": "We may update these terms at any time. The latest version is always on this page, and an order follows the terms in force when it was placed."
+        },
+        "contact": {
+          "heading": "Contact us",
+          "body": "Send questions about these terms to {email} or WhatsApp {whatsapp}."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "What data {store} collects, what it is used for, and your rights over it.",
+      "sections": {
+        "intro": {
+          "heading": "Summary",
+          "body": "This policy explains how {store} collects and uses your personal data, in line with Indonesia’s Personal Data Protection Law (Law No. 27 of 2022)."
+        },
+        "collect": {
+          "heading": "Data we collect",
+          "body": "When you shop or create an account, we keep your name, email, phone number, shipping address and order history. If you sign in with Google, we receive the name and email of your Google account.\nWe don’t store card or e-wallet details; you enter them directly on Xendit’s payment page."
+        },
+        "use": {
+          "heading": "How we use it",
+          "body": "We use your data to process and ship orders, send order and download emails, manage your account and answer your questions. We don’t sell your data and don’t send promotional emails without your consent."
+        },
+        "share": {
+          "heading": "Who receives it",
+          "body": "We share only what is needed with the service providers that help run the store: the payment provider (Xendit), shipping couriers, the email provider, and hosting and database providers. They may use the data only for the services they provide to us."
+        },
+        "cookies": {
+          "heading": "Cookies",
+          "body": "We use only the cookies the website needs to work: your sign-in session, your cart and your language choice. Visits are measured with Cloudflare Web Analytics, which uses no cookies and doesn’t track you across websites."
+        },
+        "retention": {
+          "heading": "How long we keep it",
+          "body": "Account data is kept while your account is active. Order data is kept as long as needed for bookkeeping and legal purposes, then deleted."
+        },
+        "rights": {
+          "heading": "Your rights",
+          "body": "You have the right to access, correct, get a copy of and ask us to delete your personal data, and to withdraw consent you have given. Send requests to {email}; we will respond within 3 x 24 hours as the law requires."
+        },
+        "security": {
+          "heading": "Security",
+          "body": "Passwords are stored hashed, connections to the website are encrypted (HTTPS), and access to data is limited to those who need it."
+        },
+        "contact": {
+          "heading": "Contact us",
+          "body": "Send privacy questions to {email} or WhatsApp {whatsapp}. Our address: {address}."
+        }
+      }
+    },
+    "refund": {
+      "title": "Refund Policy",
+      "description": "When and how {store} accepts cancellations, returns and refunds.",
+      "sections": {
+        "cancel": {
+          "heading": "Cancellations",
+          "body": "Unpaid orders are cancelled automatically after 30 minutes. A paid order that hasn’t shipped yet can be cancelled by contacting us, and we refund it in full."
+        },
+        "physical": {
+          "heading": "Physical products",
+          "body": "If an item arrives damaged, wrong or missing, contact us within 48 hours of receiving it. Include your order number and a video of opening the package.\nAfter checking, we will send a replacement or refund you. We pay the return shipping when the mistake is ours. We don’t accept returns for a change of mind."
+        },
+        "digital": {
+          "heading": "Digital products",
+          "body": "Digital products can’t be returned once delivered. If a file won’t open or a license key doesn’t work, contact us and we will send a replacement or refund you."
+        },
+        "method": {
+          "heading": "How refunds are paid",
+          "body": "Refunds go back to the original payment method through Xendit. For methods that can’t be refunded automatically, such as bank virtual accounts, we transfer the money to your bank account. This usually takes 3 to 14 business days."
+        },
+        "contact": {
+          "heading": "Ask for a refund",
+          "body": "Send your request with your order number to {email} or WhatsApp {whatsapp}."
+        }
+      }
+    },
+    "shipping": {
+      "title": "Shipping Policy",
+      "description": "How {store} ships orders: couriers, shipping costs, processing time and tracking numbers.",
+      "sections": {
+        "area": {
+          "heading": "Where and how we ship",
+          "body": "We ship across Indonesia from {address}. The couriers and services available are shown at checkout, and you choose one."
+        },
+        "cost": {
+          "heading": "Shipping cost",
+          "body": "Shipping is calculated from the order’s total weight and the destination city, and shown before you pay."
+        },
+        "processing": {
+          "heading": "Processing time",
+          "body": "Orders are packed and handed to the courier within 1 to 2 business days after payment. Delivery time follows the estimate of the courier you choose."
+        },
+        "tracking": {
+          "heading": "Tracking number",
+          "body": "Once your order ships, we email you the tracking number and a link to the courier’s tracking page. The tracking number is also on your order page. An order is considered complete 7 days after it ships."
+        },
+        "address": {
+          "heading": "Shipping address",
+          "body": "Make sure your address and phone number are complete and correct. Reshipping because of a wrong address costs a new shipping fee."
+        },
+        "digital": {
+          "heading": "Digital products",
+          "body": "Digital products aren’t shipped by courier and have no shipping cost; their download links are emailed as soon as payment succeeds."
+        }
+      }
     }
   }
 }

@@ -444,7 +444,8 @@
         "facebook": "Facebook",
         "youtube": "YouTube"
       },
-      "copyright": "© {year} {name}. Hak cipta dilindungi."
+      "copyright": "© {year} {name}. Hak cipta dilindungi.",
+      "legal": "Legal"
     },
     "whatsapp": {
       "label": "Chat via WhatsApp",
@@ -453,6 +454,146 @@
     "breadcrumbs": {
       "label": "Breadcrumb",
       "home": "Beranda"
+    }
+  },
+  "legal": {
+    "lastUpdated": "Terakhir diperbarui {date}",
+    "linksLabel": "Informasi legal",
+    "terms": {
+      "title": "Syarat dan Ketentuan",
+      "description": "Syarat yang berlaku saat Anda menggunakan situs {store} dan berbelanja di dalamnya.",
+      "sections": {
+        "about": {
+          "heading": "Tentang syarat ini",
+          "body": "{store} (“kami”) menjual produk fisik dan digital melalui situs ini. Dengan menggunakan situs atau membuat pesanan, Anda menyetujui syarat dan ketentuan ini."
+        },
+        "account": {
+          "heading": "Akun",
+          "body": "Anda dapat berbelanja sebagai tamu atau dengan akun. Jika membuat akun, pastikan data Anda benar dan jaga kerahasiaan kata sandi Anda. Anda bertanggung jawab atas aktivitas yang terjadi melalui akun Anda."
+        },
+        "orders": {
+          "heading": "Pesanan dan harga",
+          "body": "Semua harga tercantum dalam Rupiah dan merupakan harga akhir. Ongkos kirim dihitung saat checkout dan ditampilkan sebelum Anda membayar.\nPesanan baru diproses setelah pembayaran kami terima. Stok disimpan untuk Anda selama 30 menit; pesanan yang belum dibayar dalam waktu itu dibatalkan secara otomatis."
+        },
+        "payment": {
+          "heading": "Pembayaran",
+          "body": "Pembayaran diproses oleh Xendit melalui QRIS, virtual account bank, e-wallet atau kartu. Data kartu dan e-wallet Anda dimasukkan di halaman pembayaran Xendit dan tidak pernah sampai ke server kami."
+        },
+        "digital": {
+          "heading": "Produk digital",
+          "body": "Produk digital dikirim segera setelah pembayaran berhasil, berupa tautan unduhan lewat email dan di perpustakaan akun Anda. Setiap pembelian dapat diunduh hingga 5 kali. Kunci lisensi berlaku untuk pembeli dan tidak boleh dijual atau dibagikan kembali."
+        },
+        "liability": {
+          "heading": "Tanggung jawab",
+          "body": "Kami berupaya menampilkan informasi produk dengan akurat, tetapi warna dan tampilan dapat sedikit berbeda dari foto. Tanggung jawab kami atas sebuah pesanan terbatas pada nilai pesanan tersebut."
+        },
+        "changes": {
+          "heading": "Perubahan",
+          "body": "Kami dapat memperbarui syarat ini sewaktu-waktu. Versi terbaru selalu ada di halaman ini, dan pesanan mengikuti syarat yang berlaku saat pesanan dibuat."
+        },
+        "contact": {
+          "heading": "Hubungi kami",
+          "body": "Pertanyaan tentang syarat ini dapat dikirim ke {email} atau WhatsApp {whatsapp}."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi",
+      "description": "Data apa yang dikumpulkan {store}, untuk apa, dan hak Anda atas data tersebut.",
+      "sections": {
+        "intro": {
+          "heading": "Ringkasan",
+          "body": "Kebijakan ini menjelaskan bagaimana {store} mengumpulkan dan menggunakan data pribadi Anda, sesuai Undang-Undang Pelindungan Data Pribadi (UU No. 27 Tahun 2022)."
+        },
+        "collect": {
+          "heading": "Data yang kami kumpulkan",
+          "body": "Saat Anda berbelanja atau membuat akun, kami menyimpan nama, email, nomor telepon, alamat pengiriman dan riwayat pesanan Anda. Jika Anda masuk dengan Google, kami menerima nama dan email dari akun Google Anda.\nKami tidak menyimpan data kartu atau e-wallet; data itu dimasukkan langsung di halaman pembayaran Xendit."
+        },
+        "use": {
+          "heading": "Cara kami menggunakannya",
+          "body": "Data Anda dipakai untuk memproses dan mengirim pesanan, mengirim email pesanan dan unduhan, mengelola akun Anda, serta menjawab pertanyaan Anda. Kami tidak menjual data Anda dan tidak mengirim email promosi tanpa persetujuan Anda."
+        },
+        "share": {
+          "heading": "Pihak yang menerima data",
+          "body": "Kami hanya membagikan data yang diperlukan kepada penyedia layanan yang membantu menjalankan toko: penyedia pembayaran (Xendit), kurir pengiriman, penyedia email, serta penyedia hosting dan basis data. Mereka hanya boleh memakai data itu untuk layanan yang mereka berikan kepada kami."
+        },
+        "cookies": {
+          "heading": "Cookie",
+          "body": "Kami hanya memakai cookie yang diperlukan agar situs berfungsi: sesi masuk, keranjang belanja dan pilihan bahasa. Statistik kunjungan diukur dengan Cloudflare Web Analytics, yang tidak memakai cookie dan tidak melacak Anda antarsitus."
+        },
+        "retention": {
+          "heading": "Lama penyimpanan",
+          "body": "Data akun disimpan selama akun Anda aktif. Data pesanan disimpan selama diperlukan untuk keperluan pembukuan dan hukum, lalu dihapus."
+        },
+        "rights": {
+          "heading": "Hak Anda",
+          "body": "Anda berhak mengakses, memperbaiki, meminta salinan, dan meminta penghapusan data pribadi Anda, serta menarik persetujuan yang pernah Anda berikan. Kirim permintaan ke {email}; kami akan menanggapinya dalam waktu paling lama 3 x 24 jam sesuai UU PDP."
+        },
+        "security": {
+          "heading": "Keamanan",
+          "body": "Kata sandi disimpan dalam bentuk hash, koneksi ke situs dienkripsi (HTTPS), dan akses ke data dibatasi hanya untuk yang memerlukannya."
+        },
+        "contact": {
+          "heading": "Hubungi kami",
+          "body": "Pertanyaan tentang privasi dapat dikirim ke {email} atau WhatsApp {whatsapp}. Alamat kami: {address}."
+        }
+      }
+    },
+    "refund": {
+      "title": "Kebijakan Pengembalian Dana",
+      "description": "Kapan dan bagaimana {store} menerima pembatalan, pengembalian barang dan pengembalian dana.",
+      "sections": {
+        "cancel": {
+          "heading": "Pembatalan",
+          "body": "Pesanan yang belum dibayar dibatalkan secara otomatis setelah 30 menit. Pesanan yang sudah dibayar tetapi belum dikirim dapat dibatalkan dengan menghubungi kami, dan dananya kami kembalikan penuh."
+        },
+        "physical": {
+          "heading": "Produk fisik",
+          "body": "Jika barang yang Anda terima rusak, salah atau kurang, hubungi kami dalam 2 x 24 jam sejak barang diterima. Sertakan nomor pesanan dan video saat membuka paket.\nSetelah kami periksa, kami akan mengirim pengganti atau mengembalikan dana Anda. Ongkos kirim untuk pengembalian karena kesalahan kami, kami tanggung. Kami tidak menerima pengembalian karena berubah pikiran."
+        },
+        "digital": {
+          "heading": "Produk digital",
+          "body": "Produk digital tidak dapat dikembalikan setelah dikirim. Jika file tidak dapat dibuka atau kunci lisensi tidak berlaku, hubungi kami dan kami akan mengirim pengganti atau mengembalikan dana Anda."
+        },
+        "method": {
+          "heading": "Cara pengembalian dana",
+          "body": "Dana dikembalikan ke metode pembayaran semula melalui Xendit. Untuk metode yang tidak mendukung pengembalian otomatis, seperti virtual account bank, dana kami transfer ke rekening bank Anda. Prosesnya biasanya memakan waktu 3 sampai 14 hari kerja."
+        },
+        "contact": {
+          "heading": "Ajukan pengembalian",
+          "body": "Kirim permintaan ke {email} atau WhatsApp {whatsapp} dengan nomor pesanan Anda."
+        }
+      }
+    },
+    "shipping": {
+      "title": "Kebijakan Pengiriman",
+      "description": "Cara {store} mengirim pesanan: kurir, ongkos kirim, waktu proses dan nomor resi.",
+      "sections": {
+        "area": {
+          "heading": "Wilayah dan kurir",
+          "body": "Kami mengirim ke seluruh Indonesia dari {address}. Kurir dan layanan yang tersedia ditampilkan saat checkout, dan Anda memilih salah satunya."
+        },
+        "cost": {
+          "heading": "Ongkos kirim",
+          "body": "Ongkos kirim dihitung dari berat total pesanan dan kota tujuan, dan ditampilkan sebelum Anda membayar."
+        },
+        "processing": {
+          "heading": "Waktu proses",
+          "body": "Pesanan dikemas dan diserahkan ke kurir dalam 1 sampai 2 hari kerja setelah pembayaran diterima. Lama pengiriman mengikuti estimasi kurir yang Anda pilih."
+        },
+        "tracking": {
+          "heading": "Nomor resi",
+          "body": "Setelah pesanan dikirim, kami mengirim email berisi nomor resi dan tautan pelacakan kurir. Nomor resi juga tampil di halaman pesanan Anda. Pesanan dianggap selesai 7 hari setelah dikirim."
+        },
+        "address": {
+          "heading": "Alamat pengiriman",
+          "body": "Pastikan alamat dan nomor telepon Anda lengkap dan benar. Pengiriman ulang karena alamat yang salah dikenakan ongkos kirim baru."
+        },
+        "digital": {
+          "heading": "Produk digital",
+          "body": "Produk digital tidak dikirim lewat kurir dan tidak dikenakan ongkos kirim; tautan unduhannya dikirim lewat email segera setelah pembayaran berhasil."
+        }
+      }
     }
   }
 }
