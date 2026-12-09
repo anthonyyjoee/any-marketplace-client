@@ -9,6 +9,7 @@ import { FormAlert } from '@/components/ui/form-alert';
 import { useFormErrors } from '@/features/admin-shell';
 
 import { useSaveVariants } from '../hooks/useVariantMutations';
+import { variantPositions } from '../option-filters';
 import { variantLabel } from '../product-display';
 import type { AdminProduct } from '../products.api';
 import {
@@ -118,7 +119,15 @@ export function VariantTable({ product, mode = 'all' }: VariantTableProps) {
           <SharedShipping rowCount={product.variants.length} />
         ) : null}
         {hasManyVariants ? (
-          <ApplyToAll rowCount={product.variants.length} fields={fillable} />
+          <ApplyToAll
+            rowCount={product.variants.length}
+            fields={fillable}
+            filters={product.options.map((option) => ({
+              name: option.name.id,
+              values: option.values.map(({ label }) => label.id),
+            }))}
+            positions={variantPositions(product)}
+          />
         ) : null}
         <VariantRowsTable labels={labels} columns={columns} />
         {mode === 'all' ? <p className="text-sm text-muted-foreground">{t('hint')}</p> : null}

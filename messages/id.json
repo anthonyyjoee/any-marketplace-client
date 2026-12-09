@@ -333,10 +333,12 @@
         "hint": "Kosongkan harga coret jika tidak ada diskon. Varian yang tidak dijual tetap tampil, tetapi tidak bisa dibeli.",
         "applyAll": {
           "title": "Isi sekaligus",
-          "hint": "Isi kolom yang ingin disamakan untuk semua varian; kosongkan yang lain.",
-          "label": "{column} untuk semua varian",
+          "hint": "Isi kolom yang ingin disamakan; kosongkan yang lain. Pilih nilai opsi untuk mengisi sebagian varian saja, misalnya semua tipe Pro.",
+          "label": "{column} yang diterapkan",
           "apply": "Terapkan ke semua varian",
-          "applied": "Diterapkan ke {count} varian. Periksa tabel, lalu simpan."
+          "applied": "Diterapkan ke {count} varian. Periksa tabel, lalu simpan.",
+          "anyValue": "Semua",
+          "applySome": "Terapkan ke {count} varian"
         },
         "save": "Simpan varian",
         "saving": "Menyimpan…",

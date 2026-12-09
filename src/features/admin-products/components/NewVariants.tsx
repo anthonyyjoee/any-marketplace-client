@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 import { MAX_VARIANTS } from '../admin-products.constants';
-import { combinationLabels, matchRows } from '../new-variants';
+import { combinationLabels, matchRows, optionCombinations } from '../new-variants';
 import type { ProductFormValues } from '../product-form';
 import { SHIPPING_FIELDS } from '../variant-rows';
 import type { RowField, TextRowField } from '../variant-rows';
@@ -68,9 +68,14 @@ export function NewVariants() {
   ];
   const shipping: TextRowField[] = isPhysical && !sameShipping ? [...SHIPPING_FIELDS] : [];
   const columns: RowField[] = ['sku', ...prices, ...shipping];
-  const labels = combinations.map((labels) =>
+  const positions = optionCombinations(options);
+  // An unnamed value is called by its place among its option's values, e.g. "Nilai 2".
+  const labels = combinations.map((labels, row) =>
     labels
-      .map((label, index) => label || t('options.valueNumber', { number: index + 1 }))
+      .map(
+        (label, option) =>
+          label || t('options.valueNumber', { number: (positions[row]?.[option] ?? 0) + 1 }),
+      )
       .join(' / '),
   );
 
@@ -81,7 +86,18 @@ export function NewVariants() {
         <>
           {isPhysical ? <SharedShipping rowCount={labels.length} /> : null}
           {labels.length > 1 ? (
-            <ApplyToAll rowCount={labels.length} fields={[...prices, ...shipping]} />
+            <ApplyToAll
+              rowCount={labels.length}
+              fields={[...prices, ...shipping]}
+              filters={options.map((option, index) => ({
+                name: option.name.id.trim() || t('options.optionNumber', { number: index + 1 }),
+                values: option.values.map(
+                  ({ label }, position) =>
+                    label.id.trim() || t('options.valueNumber', { number: position + 1 }),
+                ),
+              }))}
+              positions={positions}
+            />
           ) : null}
           <VariantRowsTable labels={labels} columns={columns} />
           <p className="text-sm text-muted-foreground">{t('form.variantsTableHint')}</p>
