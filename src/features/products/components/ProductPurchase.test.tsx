@@ -1,19 +1,15 @@
-import { render, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { NextIntlClientProvider } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 
-import en from '../../../../messages/en.json';
+import { renderWithProviders } from '@/test/render';
+
 import { product } from '../products.fixtures';
 import type { Product } from '../products.types';
 import { ProductPurchase } from './ProductPurchase';
 
 function renderPurchase(overrides: Partial<Product> = {}) {
-  render(
-    <NextIntlClientProvider locale="en" messages={en}>
-      <ProductPurchase product={product(overrides)} />
-    </NextIntlClientProvider>,
-  );
+  renderWithProviders(<ProductPurchase product={product(overrides)} />);
 }
 
 describe('ProductPurchase', () => {
@@ -34,7 +30,7 @@ describe('ProductPurchase', () => {
     await userEvent.click(ground);
 
     expect(ground).toBeChecked();
-    expect(screen.getByText('Sold out')).toBeInTheDocument();
+    expect(screen.getByText('Sold out', { selector: 'span' })).toBeInTheDocument();
   });
 
   it('updates the price and keeps a valid combination when another value is picked', async () => {
@@ -63,5 +59,14 @@ describe('ProductPurchase', () => {
     expect(screen.queryByRole('group')).not.toBeInTheDocument();
     expect(screen.getByText('Rp 49.000')).toBeInTheDocument();
     expect(screen.getByText('In stock')).toBeInTheDocument();
+  });
+});
+
+describe('ProductPurchase add to cart', () => {
+  it('can’t add a sold out variant', async () => {
+    renderPurchase();
+
+    await userEvent.click(screen.getByRole('radio', { name: 'Ground (Sold out)' }));
+    expect(screen.getByRole('button', { name: 'Sold out' })).toBeDisabled();
   });
 });

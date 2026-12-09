@@ -1,13 +1,13 @@
-import { ShoppingCart } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { Link } from '@/i18n/navigation';
 
 import { BrandLogo } from './BrandLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
-/** Store header: logo home link, main navigation, cart and language links. */
-export function SiteHeader() {
+/** Store header: logo home link, main navigation, the cart link and language links. */
+export function SiteHeader({ cart }: { cart: ReactNode }) {
   const t = useTranslations('store.header');
 
   return (
@@ -29,13 +29,7 @@ export function SiteHeader() {
               </li>
             </ul>
           </nav>
-          <Link
-            href="/cart"
-            aria-label={t('cart')}
-            className="inline-flex size-control items-center justify-center rounded-md text-foreground transition-colors duration-fast hover:bg-secondary"
-          >
-            <ShoppingCart aria-hidden className="size-5" />
-          </Link>
+          {cart}
           <LanguageSwitcher />
         </div>
       </div>

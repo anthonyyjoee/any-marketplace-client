@@ -21,10 +21,10 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 
 describe('SiteHeader', () => {
-  it('links home, to the products, to the cart and to each language', () => {
+  it('links home, to the products and to each language, with the cart slot', () => {
     render(
       <NextIntlClientProvider locale="en" messages={en}>
-        <SiteHeader />
+        <SiteHeader cart={<a href="/en/cart">Cart</a>} />
       </NextIntlClientProvider>,
     );
 

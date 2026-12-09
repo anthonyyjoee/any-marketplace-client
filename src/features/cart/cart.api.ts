@@ -1,0 +1,23 @@
+import type { Locale } from '@/i18n/routing';
+import { unwrap } from '@/lib/api/api-error';
+import { browserApi } from '@/lib/api/browser';
+
+import type { Cart } from './cart.types';
+
+// The guest cart travels in the API's `cart_token` cookie (browserApi sends cookies); a signed-in
+// customer's cart is found from the access token. Every call answers with the whole cart.
+
+export async function fetchCart(locale: Locale): Promise<Cart> {
+  const { data } = await unwrap(browserApi.GET('/api/v1/cart', { params: { query: { locale } } }));
+  return data;
+}
+
+export async function addCartItem(
+  locale: Locale,
+  item: { variantId: string; quantity: number },
+): Promise<Cart> {
+  const { data } = await unwrap(
+    browserApi.POST('/api/v1/cart/items', { params: { query: { locale } }, body: item }),
+  );
+  return data;
+}
