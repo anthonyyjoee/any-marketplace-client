@@ -859,7 +859,8 @@
     "nav": {
       "label": "Account",
       "orders": "Orders",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "addresses": "Addresses"
     },
     "status": {
       "pending_payment": "Awaiting payment",
@@ -909,6 +910,26 @@
       "track": "Track the package",
       "invoice": "Download invoice (PDF)",
       "invoiceDownloading": "Downloading…"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "description": "The addresses you ship to.",
+      "empty": "You haven’t saved an address yet.",
+      "listLabel": "Saved addresses",
+      "default": "Default",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": "Delete this address?",
+      "cancel": "Cancel",
+      "setDefault": "Make default",
+      "add": "Add an address",
+      "full": "You can save up to {max} addresses. Delete one to add another.",
+      "addTitle": "Add an address",
+      "editTitle": "Change the address",
+      "makeDefault": "Use as my default address",
+      "save": "Save",
+      "saving": "Saving…",
+      "close": "Close"
     }
   }
 }
