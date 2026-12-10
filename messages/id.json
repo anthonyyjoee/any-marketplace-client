@@ -132,7 +132,8 @@
       "orders": "Pesanan",
       "customers": "Pelanggan",
       "store": "Toko",
-      "content": "Halaman utama"
+      "content": "Halaman utama",
+      "audit": "Log audit"
     },
     "shell": {
       "skipToContent": "Langsung ke konten",
@@ -866,6 +867,59 @@
         "results": "Hasil pencarian",
         "add": "Jadikan {name} unggulan",
         "addShort": "Tambah"
+      }
+    },
+    "audit": {
+      "metaTitle": "Log audit",
+      "title": "Log audit",
+      "description": "Setiap perubahan harga, stok atau status pesanan, dan setiap refund, terbaru di atas.",
+      "none": "tidak ada",
+      "fromTo": "{before} → {after}",
+      "deleted": "(dihapus)",
+      "system": "Sistem",
+      "unnamedAdmin": "Admin",
+      "entities": {
+        "order": "Pesanan",
+        "product_variant": "Varian produk"
+      },
+      "actions": {
+        "statusUpdate": "Status diubah",
+        "refundCreate": "Refund",
+        "priceUpdate": "Harga diubah",
+        "stockUpdate": "Stok diubah"
+      },
+      "fields": {
+        "status": "Status",
+        "price": "Harga",
+        "compareAtPrice": "Harga coret",
+        "stock": "Stok",
+        "refundable": "Bisa direfund",
+        "amount": "Jumlah",
+        "method": "Metode",
+        "courier": "Kurir",
+        "trackingNo": "Nomor resi",
+        "orderNumber": "Pesanan",
+        "reason": "Alasan"
+      },
+      "methods": {
+        "provider": "Melalui penyedia pembayaran",
+        "manual_bank_transfer": "Lewat transfer bank"
+      },
+      "filters": {
+        "entity": "Data",
+        "allEntities": "Semua data",
+        "action": "Perubahan",
+        "allActions": "Semua perubahan",
+        "from": "Dari",
+        "to": "Sampai"
+      },
+      "table": {
+        "caption": "Perubahan tercatat",
+        "at": "Waktu",
+        "record": "Data",
+        "change": "Perubahan",
+        "actor": "Oleh",
+        "empty": "Tidak ada perubahan yang cocok dengan filter ini."
       }
     }
   },
