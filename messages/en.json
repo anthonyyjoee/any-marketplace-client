@@ -41,6 +41,7 @@
     "CHECKOUT_IN_PROGRESS": "Your order is already being placed. Wait a moment.",
     "DOWNLOAD_LIMIT_REACHED": "You've used all the downloads for this purchase. Contact us if you need more.",
     "ADDRESS_BOOK_FULL": "Your address book is full. Delete an address first.",
+    "ACCOUNT_HAS_OPEN_ORDERS": "You still have an order in progress. Your account can be deleted once every order is completed or cancelled.",
     "RATE_LIMITED": "Too many attempts. Please wait a moment and try again.",
     "SHIPPING_PROVIDER_ERROR": "We can't get shipping prices right now. Please try again shortly.",
     "PAYMENT_PROVIDER_ERROR": "We can't start the payment right now. Nothing was charged; please try again.",
