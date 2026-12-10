@@ -28,6 +28,10 @@ const envSchema = z.object({
     .transform((value) => value === 'true'),
   /** Cloudflare Web Analytics site token; the beacon loads only when it is set (production). */
   NEXT_PUBLIC_CF_ANALYTICS_TOKEN: z.string().min(1).optional(),
+  /** Sentry project DSN for browser errors; unset loads no Sentry code at all. */
+  NEXT_PUBLIC_SENTRY_DSN: z.url({ protocol: /^https$/ }).optional(),
+  /** Which deployment browser errors come from, e.g. `staging`. */
+  NEXT_PUBLIC_SENTRY_ENVIRONMENT: z.string().min(1).max(64).optional(),
 });
 
 export type Env = {
@@ -38,6 +42,8 @@ export type Env = {
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: string;
   NEXT_PUBLIC_AUTH_GOOGLE: boolean;
   NEXT_PUBLIC_CF_ANALYTICS_TOKEN?: string;
+  NEXT_PUBLIC_SENTRY_DSN?: string;
+  NEXT_PUBLIC_SENTRY_ENVIRONMENT?: string;
 };
 
 /** Validates the environment; throws one error listing every missing or invalid variable. */
@@ -73,4 +79,6 @@ export const env = parseEnv({
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
   NEXT_PUBLIC_AUTH_GOOGLE: process.env.NEXT_PUBLIC_AUTH_GOOGLE,
   NEXT_PUBLIC_CF_ANALYTICS_TOKEN: process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN,
+  NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  NEXT_PUBLIC_SENTRY_ENVIRONMENT: process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT,
 });

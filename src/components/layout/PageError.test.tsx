@@ -7,17 +7,20 @@ import { describe, expect, it, vi } from 'vitest';
 import en from '../../../messages/en.json';
 import { PageError } from './PageError';
 
+const reportError = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/monitoring', () => ({ reportError }));
+
 vi.mock('@/i18n/navigation', () => ({
   Link: ({ href, children }: { href: string; children: ReactNode }) => (
     <a href={`/en${href === '/' ? '' : href}`}>{children}</a>
   ),
 }));
 
-function renderError(area?: 'store' | 'admin') {
+function renderError(area?: 'store' | 'admin', error: unknown = new Error('boom')) {
   const retry = vi.fn();
   render(
     <NextIntlClientProvider locale="en" messages={en}>
-      <PageError retry={retry} area={area} />
+      <PageError error={error} retry={retry} area={area} />
     </NextIntlClientProvider>,
   );
   return retry;
@@ -34,6 +37,13 @@ describe('PageError', () => {
       'href',
       '/en',
     );
+  });
+
+  it('reports the error it caught', () => {
+    const error = new Error('API unreachable');
+    renderError('store', error);
+
+    expect(reportError).toHaveBeenCalledWith(error);
   });
 
   it('links to the dashboard in the admin', () => {

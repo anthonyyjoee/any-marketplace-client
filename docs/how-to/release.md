@@ -34,3 +34,5 @@ npx wrangler r2 bucket create any-marketplace-client-cache-production
 ## Configuration
 
 Public values go in `wrangler.jsonc` `vars` per environment, secrets in `wrangler secret put <NAME> --env <env>`, and local values in `.dev.vars` (git-ignored). `.dev.vars.example` lists every variable. Only `NEXT_PUBLIC_*` values reach the browser, and they are never secrets.
+
+Browser errors go to Sentry once `NEXT_PUBLIC_SENTRY_DSN` is set for an environment (a Sentry DSN is public by design); without it no Sentry code loads. Events carry no user, cookies, headers or URL query strings, and the security headers allow the DSN's host automatically.

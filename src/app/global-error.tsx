@@ -1,13 +1,19 @@
 'use client';
 
+import { useEffect } from 'react';
+
 import { RootDocument } from '@/components/layout/RootDocument';
 import { routing } from '@/i18n/routing';
+import { reportError } from '@/lib/monitoring';
 
 /**
  * The last resort, when a root layout itself fails: it replaces the whole document, outside any
  * locale, so it speaks both languages.
  */
-export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
+export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
+  useEffect(() => {
+    reportError(error);
+  }, [error]);
   return (
     <RootDocument lang={routing.defaultLocale}>
       <main className="mx-auto flex min-h-screen max-w-xl flex-col items-start justify-center gap-4 px-4">
