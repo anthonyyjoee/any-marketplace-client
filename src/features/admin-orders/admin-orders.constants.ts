@@ -39,6 +39,11 @@ export const CUSTOMER_PARAM = 'customerId';
 /** The API keeps up to this many characters of internal notes. */
 export const NOTES_MAX_LENGTH = 2000;
 
+/** The API's tracking numbers (resi): letters, digits and dashes, up to 50. */
+export const TRACKING_NO_MAX_LENGTH = 50;
+export const TRACKING_NO_PATTERN = /^[A-Za-z0-9-]+$/;
+export const COURIER_SERVICE_MAX_LENGTH = 50;
+
 /** What checkout records as the courier when the order paid the flat rate. */
 export const FLAT_RATE_COURIER = 'flat';
 

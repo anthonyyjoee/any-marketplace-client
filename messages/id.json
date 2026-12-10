@@ -164,7 +164,8 @@
         "positive": "Harus lebih dari 0.",
         "duplicate": "Nilai ini sudah ada di opsi yang sama.",
         "atLeastOne": "Pilih paling sedikit satu.",
-        "tooMany": "Pilih paling banyak {max}."
+        "tooMany": "Pilih paling banyak {max}.",
+        "trackingNoFormat": "Gunakan huruf, angka, dan tanda hubung, mis. JNE0123456789."
       },
       "languages": "Bahasa untuk {field}",
       "languageHasError": "(ada kesalahan)"
@@ -603,7 +604,8 @@
             "delivered": "Pesanan {number} akan tampil sudah diterima pelanggan.",
             "completed": "Pesanan {number} akan ditutup sebagai selesai. Ini tidak bisa dibatalkan."
           },
-          "saving": "Menyimpan…"
+          "saving": "Menyimpan…",
+          "ship": "Kirim"
         },
         "notes": {
           "title": "Catatan internal",
@@ -611,6 +613,18 @@
           "save": "Simpan catatan",
           "saving": "Menyimpan…",
           "saved": "Catatan disimpan."
+        },
+        "ship": {
+          "title": "Kirim pesanan {number}",
+          "description": "Pelanggan menerima email berisi nomor resi.",
+          "trackingNo": "Nomor resi",
+          "courier": "Kurir",
+          "asChosen": "Sesuai pilihan saat checkout: {courier}",
+          "flatRate": "tarif flat",
+          "service": "Layanan",
+          "serviceHint": "Sesuai nama dari kurir, mis. REG.",
+          "confirm": "Tandai dikirim",
+          "shipping": "Menyimpan…"
         }
       }
     }

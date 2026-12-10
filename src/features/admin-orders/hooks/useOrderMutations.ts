@@ -3,8 +3,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { storeOrder } from '../order-cache';
-import { changeOrderStatus, saveOrderNotes } from '../orders.api';
-import type { AdminSetStatus } from '../orders.api';
+import { changeOrderStatus, saveOrderNotes, shipOrder } from '../orders.api';
+import type { AdminSetStatus, ShipOrderBody } from '../orders.api';
 
 export function useChangeOrderStatus(number: string) {
   const queryClient = useQueryClient();
@@ -18,6 +18,14 @@ export function useSaveOrderNotes(number: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (notes: string) => saveOrderNotes(number, notes),
+    onSuccess: (order) => storeOrder(queryClient, order),
+  });
+}
+
+export function useShipOrder(number: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: ShipOrderBody) => shipOrder(number, body),
     onSuccess: (order) => storeOrder(queryClient, order),
   });
 }
