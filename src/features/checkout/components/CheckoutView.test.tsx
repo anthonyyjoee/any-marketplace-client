@@ -7,13 +7,17 @@ import type { Cart } from '@/features/cart';
 import { useCart } from '@/features/cart';
 import { renderWithProviders } from '@/test/render';
 
-import { fetchProfile } from '../checkout.api';
+import { fetchProfile, fetchShippingRates, searchDestinations } from '../checkout.api';
 import type { Profile } from '../checkout.api';
 import { checkoutCart, checkoutLine } from '../checkout.fixtures';
 import { CheckoutView } from './CheckoutView';
 
 vi.mock('@/features/cart', () => ({ useCart: vi.fn() }));
-vi.mock('../checkout.api', () => ({ fetchProfile: vi.fn() }));
+vi.mock('../checkout.api', () => ({
+  fetchProfile: vi.fn(),
+  searchDestinations: vi.fn(),
+  fetchShippingRates: vi.fn(),
+}));
 
 type LinkHref = string | { pathname: string; query?: Record<string, string> };
 vi.mock('@/i18n/navigation', () => ({
@@ -52,7 +56,48 @@ function cartLoaded(cart: Cart) {
 beforeEach(() => {
   cartLoaded(checkoutCart());
   vi.mocked(fetchProfile).mockReset().mockResolvedValue(null);
+  vi.mocked(searchDestinations).mockReset().mockResolvedValue([place]);
+  vi.mocked(fetchShippingRates)
+    .mockReset()
+    .mockResolvedValue({
+      source: 'live',
+      rates: [
+        {
+          courier: 'jne',
+          courierName: 'JNE',
+          service: 'REG',
+          description: 'Regular',
+          cost: 20000,
+          etd: '2-3 days',
+        },
+        {
+          courier: 'sicepat',
+          courierName: 'SiCepat',
+          service: 'BEST',
+          description: 'Besok sampai',
+          cost: 32000,
+          etd: null,
+        },
+      ],
+    });
 });
+
+const place = {
+  id: 17544,
+  label: 'SELONG, KEBAYORAN BARU, JAKARTA SELATAN, DKI JAKARTA, 12110',
+  province: 'DKI JAKARTA',
+  city: 'JAKARTA SELATAN',
+  district: 'KEBAYORAN BARU',
+  subdistrict: 'SELONG',
+  postalCode: '12110',
+};
+
+async function fillContact() {
+  await userEvent.type(await screen.findByLabelText('Email'), 'budi@example.com');
+  await userEvent.type(screen.getByLabelText('Full name'), 'Budi Santoso');
+  await userEvent.type(screen.getByLabelText('Phone number'), '081234567890');
+  await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+}
 
 describe('CheckoutView', () => {
   it('takes a guest’s contact details and shows them once done', async () => {
@@ -114,5 +159,46 @@ describe('CheckoutView', () => {
       await screen.findByText('Some items in your cart need your attention first.'),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back to cart' })).toHaveAttribute('href', '/en/cart');
+  });
+
+  it('ships to the area found and the service chosen, and adds its cost', async () => {
+    renderWithProviders(<CheckoutView />);
+    await fillContact();
+
+    expect(await screen.findByLabelText('Recipient name')).toHaveValue('Budi Santoso');
+    await userEvent.type(screen.getByLabelText('Area'), 'selong');
+    await userEvent.click(await screen.findByRole('button', { name: place.label }));
+    await userEvent.type(screen.getByLabelText('Street address'), 'Jl. Senopati 10');
+    await userEvent.click(await screen.findByRole('radio', { name: /SiCepat BEST/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+
+    expect(searchDestinations).toHaveBeenCalledWith('selong');
+    expect(fetchShippingRates).toHaveBeenCalledWith(place, 500);
+    expect(await screen.findByText('SiCepat BEST · Rp 32.000')).toBeInTheDocument();
+    expect(screen.getByText('Rp 202.000')).toBeInTheDocument();
+  });
+
+  it('asks for the area and a service before going on', async () => {
+    renderWithProviders(<CheckoutView />);
+    await fillContact();
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+
+    expect(await screen.findByText('Pick your area from the list.')).toBeInTheDocument();
+    expect(screen.getByText('Choose a shipping service.')).toBeInTheDocument();
+    expect(screen.getAllByText('This field is required.')).toHaveLength(1);
+  });
+
+  it('skips shipping for a cart with nothing to ship', async () => {
+    cartLoaded(checkoutCart([checkoutLine({ type: 'digital', weightG: null })]));
+    renderWithProviders(<CheckoutView />);
+    await fillContact();
+
+    expect(await screen.findByRole('region', { name: /Review and pay/ })).toHaveAttribute(
+      'aria-current',
+      'step',
+    );
+    expect(screen.queryByRole('region', { name: /Shipping/ })).not.toBeInTheDocument();
+    expect(screen.getByText('Not needed')).toBeInTheDocument();
   });
 });

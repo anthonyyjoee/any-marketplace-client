@@ -775,11 +775,33 @@
       "phoneHint": "Untuk kurir, misalnya 0812-3456-7890.",
       "continue": "Lanjut"
     },
+    "shipping": {
+      "recipient": "Nama penerima",
+      "phone": "Nomor HP penerima",
+      "destination": "Wilayah",
+      "destinationHint": "Ketik kelurahan, kecamatan, atau kode pos (minimal 3 huruf), lalu pilih dari daftar.",
+      "searching": "Mencari…",
+      "noDestinations": "Wilayah tidak ditemukan. Coba dengan kode pos.",
+      "destinationResults": "Wilayah yang cocok",
+      "changeDestination": "Ganti",
+      "line": "Alamat lengkap",
+      "lineHint": "Nama jalan, nomor rumah, RT/RW, dan patokan agar kurir mudah menemukan alamat.",
+      "rates": "Layanan pengiriman",
+      "ratesPickArea": "Pilih wilayah untuk melihat layanan pengiriman.",
+      "ratesLoading": "Menghitung ongkos kirim…",
+      "noRates": "Belum ada layanan pengiriman ke wilayah ini. Hubungi kami untuk mengatur pengiriman.",
+      "flatRate": "Tarif kurir sedang tidak tersedia, jadi berlaku tarif tetap.",
+      "etd": "Estimasi tiba {etd}",
+      "retry": "Coba lagi",
+      "continue": "Lanjut"
+    },
     "validation": {
       "required": "Kolom ini wajib diisi.",
       "tooLong": "Isian ini terlalu panjang.",
       "email": "Masukkan alamat email yang valid.",
-      "phone": "Masukkan nomor HP Indonesia, misalnya 0812-3456-7890."
+      "phone": "Masukkan nomor HP Indonesia, misalnya 0812-3456-7890.",
+      "destination": "Pilih wilayah dari daftar.",
+      "rate": "Pilih layanan pengiriman."
     },
     "summary": {
       "title": "Ringkasan pesanan",

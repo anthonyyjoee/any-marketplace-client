@@ -1,11 +1,13 @@
 import { z } from 'zod';
 
-import { EMAIL_MAX_LENGTH, NAME_MAX_LENGTH } from './checkout.constants';
+import type { ShippingDestination } from './checkout.api';
+import { EMAIL_MAX_LENGTH, LINE_MAX_LENGTH, NAME_MAX_LENGTH } from './checkout.constants';
 import { toIndonesianE164 } from './phone';
 
 /* Mirrors the API's checkout body. Messages are keys under `checkout.validation`. */
 
-export type CheckoutValidationKey = 'required' | 'tooLong' | 'email' | 'phone';
+export type CheckoutValidationKey =
+  'required' | 'tooLong' | 'email' | 'phone' | 'destination' | 'rate';
 
 export const requiredText = (max: number) =>
   z.string().trim().min(1, 'required').max(max, 'tooLong');
@@ -29,3 +31,21 @@ export const contactSchema = z.object({
 });
 
 export type ContactValues = z.input<typeof contactSchema>;
+
+export const shippingSchema = z.object({
+  recipient: requiredText(NAME_MAX_LENGTH),
+  phone: phoneField,
+  line: requiredText(LINE_MAX_LENGTH),
+  destination: z
+    .custom<ShippingDestination | null>()
+    .refine((value) => value != null, 'destination'),
+  /** The chosen rate as `courier:service`. */
+  rate: z.string().min(1, 'rate'),
+});
+
+export type ShippingValues = z.input<typeof shippingSchema>;
+
+/** A rate's key in the form: `courier:service`. */
+export function rateKey(rate: { courier: string; service: string }): string {
+  return `${rate.courier}:${rate.service}`;
+}

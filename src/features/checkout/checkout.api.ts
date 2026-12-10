@@ -12,3 +12,31 @@ export async function fetchProfile(): Promise<Profile | null> {
   const { data } = await unwrap(browserApi.GET('/api/v1/me'));
   return data;
 }
+
+export type ShippingDestination = components['schemas']['ShippingDestination'];
+export type ShippingRates = components['schemas']['ShippingRates'];
+export type ShippingRate = components['schemas']['ShippingRate'];
+
+/** Places matching part of a kelurahan, kecamatan or city name, or a postal code; at most 10. */
+export async function searchDestinations(q: string): Promise<ShippingDestination[]> {
+  const { data } = await unwrap(
+    browserApi.GET('/api/v1/shipping/destinations', { params: { query: { q } } }),
+  );
+  return data;
+}
+
+/** The services that ship this weight there, cheapest first. */
+export async function fetchShippingRates(
+  destination: Pick<ShippingDestination, 'id' | 'province' | 'city'>,
+  weightG: number,
+): Promise<ShippingRates> {
+  const { data } = await unwrap(
+    browserApi.POST('/api/v1/shipping/rates', {
+      body: {
+        destination: { id: destination.id, province: destination.province, city: destination.city },
+        weightG,
+      },
+    }),
+  );
+  return data;
+}
