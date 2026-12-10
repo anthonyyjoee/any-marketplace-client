@@ -131,7 +131,8 @@
       "shipping": "Shipping",
       "orders": "Orders",
       "customers": "Customers",
-      "store": "Store"
+      "store": "Store",
+      "content": "Landing page"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -166,7 +167,8 @@
         "trackingNoFormat": "Use letters, digits and dashes, e.g. JNE0123456789.",
         "email": "Enter an email address, e.g. halo@example.com.",
         "phone": "Enter an Indonesian number, e.g. 0812-3456-7890.",
-        "senderNameFormat": "Don't use quotes, < > or backslashes."
+        "senderNameFormat": "Don't use quotes, < > or backslashes.",
+        "linkFormat": "Use a path on this site, like /products, or a full https:// link."
       },
       "languages": "Language of {field}",
       "languageHasError": "(has an error)"
@@ -792,6 +794,79 @@
       "save": "Save",
       "saving": "Saving…",
       "saved": "Saved."
+    },
+    "content": {
+      "metaTitle": "Landing page",
+      "title": "Landing page",
+      "description": "What visitors see on the home page, in Indonesian and English.",
+      "save": "Save landing page",
+      "saving": "Saving…",
+      "saved": "Landing page saved. The home page shows it within a minute.",
+      "list": {
+        "moveUp": "Move {item} up",
+        "moveDown": "Move {item} down",
+        "remove": "Remove {item}",
+        "count": "{count} of {max}"
+      },
+      "hero": {
+        "title": "Hero",
+        "description": "The headline at the top of the page.",
+        "heading": "Headline",
+        "subtitle": "Subtitle",
+        "ctaLabel": "Button text",
+        "ctaHint": "Leave empty with no link for no button.",
+        "ctaHref": "Button link",
+        "ctaHrefHint": "A path like /products or an https:// link.",
+        "imageAlt": "Image description",
+        "imageAltHint": "Read out by screen readers. Leave empty if the image is only decoration.",
+        "image": {
+          "label": "Image",
+          "none": "No image",
+          "upload": "Upload image",
+          "replace": "Replace image",
+          "uploading": "Uploading…",
+          "remove": "Remove image",
+          "tooBig": "The image is over {max} MB. Choose a smaller one."
+        }
+      },
+      "values": {
+        "title": "Value points",
+        "description": "Short reasons to buy, shown under the hero.",
+        "item": "Point {number}",
+        "pointTitle": "Title",
+        "text": "Text",
+        "add": "Add point"
+      },
+      "testimonials": {
+        "title": "Testimonials",
+        "description": "What customers say about the store.",
+        "item": "Testimonial {number}",
+        "quote": "Quote",
+        "author": "Name",
+        "role": "Role or city",
+        "roleHint": "Optional, like \"Buyer from Bandung\".",
+        "add": "Add testimonial"
+      },
+      "faq": {
+        "title": "FAQ",
+        "description": "Questions and answers at the bottom of the page.",
+        "item": "Question {number}",
+        "question": "Question",
+        "answer": "Answer",
+        "add": "Add question"
+      },
+      "featured": {
+        "title": "Featured products",
+        "description": "Products on sale shown on the home page, in this order.",
+        "empty": "No featured products yet.",
+        "loadingName": "Loading…",
+        "unavailable": "Not on sale anymore",
+        "search": "Search products by name or SKU",
+        "noResults": "No products on sale match.",
+        "results": "Search results",
+        "add": "Feature {name}",
+        "addShort": "Add"
+      }
     }
   },
   "store": {

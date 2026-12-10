@@ -21,7 +21,8 @@ export type AdminValidationKey =
   | 'trackingNoFormat'
   | 'email'
   | 'phone'
-  | 'senderNameFormat';
+  | 'senderNameFormat'
+  | 'linkFormat';
 
 /** A field's error, or the one on an array or object field itself (whose `type` may be unset). */
 type FieldMessage = Pick<FieldError, 'message'> & { type?: FieldError['type'] };
