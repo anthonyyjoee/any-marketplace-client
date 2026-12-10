@@ -861,7 +861,8 @@
       "orders": "Orders",
       "signOut": "Sign out",
       "addresses": "Addresses",
-      "library": "Digital library"
+      "library": "Digital library",
+      "settings": "Settings"
     },
     "status": {
       "pending_payment": "Awaiting payment",
@@ -948,6 +949,35 @@
       "copy": "Copy",
       "copied": "Copied",
       "missingKeys": "Still to come: {count, plural, one {# key} other {# keys}}, because the store ran out. We’ll send them as soon as we can."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Your details and your data.",
+      "profile": "Your details",
+      "email": "Email",
+      "name": "Full name",
+      "phone": "Phone number",
+      "phoneHint": "Filled in at checkout, e.g. 0812-3456-7890.",
+      "locale": "Email language",
+      "localeHint": "Order emails and invoices are written in this language.",
+      "locales": {
+        "id": "Bahasa Indonesia",
+        "en": "English"
+      },
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Your details are saved.",
+      "data": {
+        "title": "Your data",
+        "intro": "Under Indonesia’s Personal Data Protection Law you can ask for a copy of the data we hold about you, or for your account and data to be deleted.",
+        "export": "Request a copy of my data",
+        "delete": "Request account deletion",
+        "exportSubject": "Data copy request",
+        "exportBody": "Hello, please send me a copy of the personal data you hold for the account {email}.",
+        "deleteSubject": "Account deletion request",
+        "deleteBody": "Hello, please delete the account {email} and its personal data.",
+        "note": "Each button opens an email to us; send it from your account’s address so we know it’s you. Orders we must keep by law stay, without your details where possible."
+      }
     }
   }
 }

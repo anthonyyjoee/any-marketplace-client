@@ -6,3 +6,6 @@ export { useValidationMessage } from './hooks/useValidationMessage';
 export { toIndonesianE164 } from './phone';
 export { phoneField, requiredText } from './schemas';
 export type { ShippingDestination } from './checkout.api';
+export { useProfile } from './hooks/useProfile';
+export { PROFILE_QUERY_KEY } from './checkout.constants';
+export type { Profile } from './checkout.api';

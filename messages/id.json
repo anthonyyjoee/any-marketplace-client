@@ -861,7 +861,8 @@
       "orders": "Pesanan",
       "signOut": "Keluar",
       "addresses": "Alamat",
-      "library": "Produk digital"
+      "library": "Produk digital",
+      "settings": "Pengaturan"
     },
     "status": {
       "pending_payment": "Menunggu pembayaran",
@@ -948,6 +949,35 @@
       "copy": "Salin",
       "copied": "Tersalin",
       "missingKeys": "Masih menunggu {count} key karena stok habis. Kami akan mengirimkannya secepatnya."
+    },
+    "settings": {
+      "title": "Pengaturan",
+      "description": "Data diri dan data Anda.",
+      "profile": "Data diri",
+      "email": "Email",
+      "name": "Nama lengkap",
+      "phone": "Nomor HP",
+      "phoneHint": "Dipakai saat checkout, misalnya 0812-3456-7890.",
+      "locale": "Bahasa email",
+      "localeHint": "Email pesanan dan invoice ditulis dalam bahasa ini.",
+      "locales": {
+        "id": "Bahasa Indonesia",
+        "en": "English"
+      },
+      "save": "Simpan",
+      "saving": "Menyimpan…",
+      "saved": "Data diri Anda tersimpan.",
+      "data": {
+        "title": "Data Anda",
+        "intro": "Sesuai UU Pelindungan Data Pribadi, Anda bisa meminta salinan data pribadi yang kami simpan, atau meminta akun dan data Anda dihapus.",
+        "export": "Minta salinan data saya",
+        "delete": "Minta hapus akun",
+        "exportSubject": "Permintaan salinan data",
+        "exportBody": "Halo, mohon kirimkan salinan data pribadi yang tersimpan untuk akun {email}.",
+        "deleteSubject": "Permintaan hapus akun",
+        "deleteBody": "Halo, mohon hapus akun {email} beserta data pribadinya.",
+        "note": "Setiap tombol membuka email ke kami; kirim dari alamat email akun Anda agar kami tahu itu benar Anda. Pesanan yang wajib kami simpan menurut hukum tetap disimpan, sebisa mungkin tanpa data diri Anda."
+      }
     }
   }
 }

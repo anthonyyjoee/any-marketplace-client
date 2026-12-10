@@ -24,6 +24,7 @@ export const ACCOUNT_SECTIONS = [
   { key: 'orders', href: '/account/orders' },
   { key: 'library', href: '/account/library' },
   { key: 'addresses', href: '/account/addresses' },
+  { key: 'settings', href: '/account/settings' },
 ] as const;
 
 /** How many addresses a customer can save (the API's limit too). */
