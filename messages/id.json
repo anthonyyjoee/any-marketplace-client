@@ -131,7 +131,8 @@
       "shipping": "Pengiriman",
       "orders": "Pesanan",
       "customers": "Pelanggan",
-      "store": "Toko"
+      "store": "Toko",
+      "content": "Halaman utama"
     },
     "shell": {
       "skipToContent": "Langsung ke konten",
@@ -166,7 +167,8 @@
         "trackingNoFormat": "Gunakan huruf, angka, dan tanda hubung, mis. JNE0123456789.",
         "email": "Masukkan alamat email, mis. halo@example.com.",
         "phone": "Masukkan nomor Indonesia, mis. 0812-3456-7890.",
-        "senderNameFormat": "Jangan gunakan tanda kutip, < > atau garis miring terbalik."
+        "senderNameFormat": "Jangan gunakan tanda kutip, < > atau garis miring terbalik.",
+        "linkFormat": "Gunakan path di situs ini, seperti /products, atau tautan https:// lengkap."
       },
       "languages": "Bahasa untuk {field}",
       "languageHasError": "(ada kesalahan)"
@@ -792,6 +794,79 @@
       "save": "Simpan",
       "saving": "Menyimpan…",
       "saved": "Tersimpan."
+    },
+    "content": {
+      "metaTitle": "Halaman utama",
+      "title": "Halaman utama",
+      "description": "Yang dilihat pengunjung di beranda, dalam bahasa Indonesia dan Inggris.",
+      "save": "Simpan halaman utama",
+      "saving": "Menyimpan…",
+      "saved": "Halaman utama tersimpan. Beranda menampilkannya dalam satu menit.",
+      "list": {
+        "moveUp": "Naikkan {item}",
+        "moveDown": "Turunkan {item}",
+        "remove": "Hapus {item}",
+        "count": "{count} dari {max}"
+      },
+      "hero": {
+        "title": "Hero",
+        "description": "Judul utama di bagian atas halaman.",
+        "heading": "Judul",
+        "subtitle": "Subjudul",
+        "ctaLabel": "Teks tombol",
+        "ctaHint": "Kosongkan bersama tautannya jika tidak perlu tombol.",
+        "ctaHref": "Tautan tombol",
+        "ctaHrefHint": "Path seperti /products atau tautan https://.",
+        "imageAlt": "Deskripsi gambar",
+        "imageAltHint": "Dibacakan oleh pembaca layar. Kosongkan jika gambar hanya hiasan.",
+        "image": {
+          "label": "Gambar",
+          "none": "Tidak ada gambar",
+          "upload": "Unggah gambar",
+          "replace": "Ganti gambar",
+          "uploading": "Mengunggah…",
+          "remove": "Hapus gambar",
+          "tooBig": "Gambar lebih dari {max} MB. Pilih yang lebih kecil."
+        }
+      },
+      "values": {
+        "title": "Keunggulan",
+        "description": "Alasan singkat untuk membeli, tampil di bawah hero.",
+        "item": "Poin {number}",
+        "pointTitle": "Judul",
+        "text": "Teks",
+        "add": "Tambah poin"
+      },
+      "testimonials": {
+        "title": "Testimoni",
+        "description": "Kata pelanggan tentang toko.",
+        "item": "Testimoni {number}",
+        "quote": "Kutipan",
+        "author": "Nama",
+        "role": "Peran atau kota",
+        "roleHint": "Opsional, seperti \"Pembeli dari Bandung\".",
+        "add": "Tambah testimoni"
+      },
+      "faq": {
+        "title": "FAQ",
+        "description": "Tanya jawab di bagian bawah halaman.",
+        "item": "Pertanyaan {number}",
+        "question": "Pertanyaan",
+        "answer": "Jawaban",
+        "add": "Tambah pertanyaan"
+      },
+      "featured": {
+        "title": "Produk unggulan",
+        "description": "Produk yang dijual dan tampil di beranda, sesuai urutan ini.",
+        "empty": "Belum ada produk unggulan.",
+        "loadingName": "Memuat…",
+        "unavailable": "Sudah tidak dijual",
+        "search": "Cari produk berdasarkan nama atau SKU",
+        "noResults": "Tidak ada produk yang cocok.",
+        "results": "Hasil pencarian",
+        "add": "Jadikan {name} unggulan",
+        "addShort": "Tambah"
+      }
     }
   },
   "store": {

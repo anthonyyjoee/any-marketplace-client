@@ -5,6 +5,7 @@ export const ADMIN_ORDERS = '/admin/orders';
 export const ADMIN_CUSTOMERS = '/admin/customers';
 export const ADMIN_PRODUCTS = '/admin/products';
 export const ADMIN_CATEGORIES = '/admin/categories';
+export const ADMIN_CONTENT = '/admin/content';
 export const ADMIN_STORE_SETTINGS = '/admin/settings/store';
 export const ADMIN_SHIPPING_SETTINGS = '/admin/settings/shipping';
 
