@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
 import { FormField } from '@/components/ui/form-field';
-import { SelectField } from '@/components/ui/select-field';
+import { FormSelectField } from '@/components/ui/select-field';
 import { PROFILE_QUERY_KEY, useProfile, useValidationMessage } from '@/features/checkout';
 import type { Profile } from '@/features/checkout';
 import { errorMessageKey } from '@/lib/api/error-messages';
@@ -50,6 +50,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
   });
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm({ resolver: zodResolver(profileSchema), defaultValues: toProfileValues(profile) });
@@ -86,15 +87,17 @@ function ProfileForm({ profile }: { profile: Profile }) {
         error={message(errors.phone)}
         {...register('phone')}
       />
-      <SelectField
+      <FormSelectField
         id="profile-locale"
         label={t('locale')}
         hint={t('localeHint')}
-        {...register('locale')}
-      >
-        <option value="id">{t('locales.id')}</option>
-        <option value="en">{t('locales.en')}</option>
-      </SelectField>
+        control={control}
+        name="locale"
+        options={[
+          { value: 'id', label: t('locales.id') },
+          { value: 'en', label: t('locales.en') },
+        ]}
+      />
       <Button type="submit" className="self-start" disabled={save.isPending}>
         {save.isPending ? t('saving') : t('save')}
       </Button>

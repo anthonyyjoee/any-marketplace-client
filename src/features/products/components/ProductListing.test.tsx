@@ -63,8 +63,7 @@ describe('ProductListing', () => {
     expect(form).toHaveAttribute('action', '/en/products');
     expect(form).toHaveAttribute('method', 'get');
     expect(within(form).getByRole('searchbox', { name: 'Search' })).toHaveValue('gayo');
-    expect(within(form).getByRole('combobox', { name: 'Category' })).toHaveValue('arabica');
-    expect(within(form).getByRole('combobox', { name: 'Sort by' })).toHaveValue('price:asc');
+    expect(form).toHaveFormValues({ category: 'arabica', sort: 'price:asc' });
   });
 
   it('links to the other pages with the same filters', () => {

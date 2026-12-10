@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import * as api from '../products.api';
 import type { AdminProduct } from '../products.api';
@@ -92,7 +93,7 @@ describe('ApplyToAll in the variant table', () => {
     });
     renderTable(phone);
 
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Tipe' }), 'Pro');
+    await chooseOption(userEvent, 'Tipe', 'Pro');
     await userEvent.type(screen.getByRole('textbox', { name: 'Price (Rp) to apply' }), '14500000');
     await userEvent.click(screen.getByRole('button', { name: 'Apply to 2 variants' }));
 
@@ -101,7 +102,7 @@ describe('ApplyToAll in the variant table', () => {
     expect(cell('Price (Rp)', 'Pro / 256GB')).toHaveValue('14500000');
     expect(cell('Price (Rp)', 'Base / 128GB')).toHaveValue('150000');
 
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Storage' }), '256GB');
+    await chooseOption(userEvent, 'Storage', '256GB');
     await userEvent.type(screen.getByRole('textbox', { name: 'Stock to apply' }), '3');
     await userEvent.click(screen.getByRole('button', { name: 'Apply to 1 variant' }));
 
@@ -113,16 +114,15 @@ describe('ApplyToAll in the variant table', () => {
     vi.mocked(api.saveVariants).mockResolvedValue(coffee);
     renderTable();
 
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Ukuran' }), '1 kg');
-    await userEvent.selectOptions(
-      screen.getByRole('combobox', { name: 'On sale to apply' }),
-      'Off sale',
-    );
+    await chooseOption(userEvent, 'Ukuran', '1 kg');
+    await chooseOption(userEvent, 'On sale to apply', 'Off sale');
     await userEvent.click(screen.getByRole('button', { name: 'Apply to 1 variant' }));
 
     expect(screen.getByRole('checkbox', { name: 'On sale, 1 kg' })).not.toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'On sale, 250 g' })).toBeChecked();
-    expect(screen.getByRole('combobox', { name: 'On sale to apply' })).toHaveValue('keep');
+    expect(screen.getByRole('combobox', { name: 'On sale to apply' })).toHaveTextContent(
+      'Leave as is',
+    );
 
     await save();
     await waitFor(() =>
@@ -161,7 +161,7 @@ describe('ApplyToAll in the variant table', () => {
     await retype(cell('Stock', 'whole'), '9');
     expect(cell('Stock', 'ground')).toHaveValue('9');
 
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Change' }), 'Increase by');
+    await chooseOption(userEvent, 'Change', 'Increase by');
     await userEvent.type(screen.getByRole('textbox', { name: 'Stock to apply' }), '1');
     await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
 
@@ -178,9 +178,8 @@ describe('ApplyToAll in the variant table', () => {
 
   it('adds to or takes from each row, by an amount or a percentage of prices', async () => {
     renderTable();
-    const mode = screen.getByRole('combobox', { name: 'Change' });
 
-    await userEvent.selectOptions(mode, 'Increase by');
+    await chooseOption(userEvent, 'Change', 'Increase by');
     expect(screen.queryByRole('textbox', { name: 'SKU to apply' })).not.toBeInTheDocument();
     await userEvent.type(screen.getByRole('textbox', { name: 'Stock to apply' }), '5');
     await userEvent.click(screen.getByRole('button', { name: 'Apply to all variants' }));
@@ -188,8 +187,8 @@ describe('ApplyToAll in the variant table', () => {
     expect(cell('Stock', '250 g')).toHaveValue('17');
     expect(cell('Stock', '1 kg')).toHaveValue('8');
 
-    await userEvent.selectOptions(mode, 'Decrease by');
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'By' }), 'Percent (%)');
+    await chooseOption(userEvent, 'Change', 'Decrease by');
+    await chooseOption(userEvent, 'By', 'Percent (%)');
     expect(screen.queryByRole('textbox', { name: 'Stock to apply' })).not.toBeInTheDocument();
     expect(
       screen.getByText('Prices changed by a percent round to the nearest Rp 100.'),

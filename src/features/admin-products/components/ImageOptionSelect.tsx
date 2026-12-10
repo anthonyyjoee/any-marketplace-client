@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 
 import { FormAlert } from '@/components/ui/form-alert';
-import { NativeSelect } from '@/components/ui/native-select';
+import { Select } from '@/components/ui/select';
 import { errorMessageKey } from '@/lib/api/error-messages';
 
 import { useUpdateImageOption } from '../hooks/useImageMutations';
@@ -42,24 +42,23 @@ export function ImageOptionSelect({ productId, image, position, options }: Image
       <label htmlFor={id} className="font-medium">
         {t('option', { position })}
       </label>
-      <NativeSelect
+      <Select
         id={id}
         aria-describedby={`${id}-hint`}
         value={image.option ? encode(image.option) : ''}
         disabled={save.isPending}
-        onChange={(event) => save.mutate({ imageId: image.id, option: decode(event.target.value) })}
-      >
-        <option value="">{t('anyOption')}</option>
-        {options.map((option) => (
-          <optgroup key={option.key} label={option.name.id}>
-            {option.values.map((value) => (
-              <option key={value.key} value={encode({ key: option.key, value: value.key })}>
-                {value.label.id}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </NativeSelect>
+        onValueChange={(value) => save.mutate({ imageId: image.id, option: decode(value) })}
+        options={[
+          { value: '', label: t('anyOption') },
+          ...options.map((option) => ({
+            label: option.name.id,
+            options: option.values.map((value) => ({
+              value: encode({ key: option.key, value: value.key }),
+              label: value.label.id,
+            })),
+          })),
+        ]}
+      />
       <p id={`${id}-hint`} className="text-xs text-muted-foreground">
         {t('optionHint')}
       </p>

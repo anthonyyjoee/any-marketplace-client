@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import { FormAlert } from '@/components/ui/form-alert';
 import { FormField } from '@/components/ui/form-field';
-import { SelectField } from '@/components/ui/select-field';
+import { FormSelectField } from '@/components/ui/select-field';
 import { useShippingSettings } from '@/features/admin-settings';
 import { useFormErrors } from '@/features/admin-shell';
 
@@ -90,19 +90,17 @@ export function ShipOrderDialog({ order, onClose }: ShipOrderDialogProps) {
             error={fieldError(errors.trackingNo, TRACKING_NO_MAX_LENGTH)}
             {...register('trackingNo')}
           />
-          <SelectField
+          <FormSelectField
             id="ship-courier"
             label={t('courier')}
             error={fieldError(errors.courier)}
-            {...register('courier')}
-          >
-            <option value="">{t('asChosen', { courier: chosenLabel || '—' })}</option>
-            {couriers.map((courier) => (
-              <option key={courier.code} value={courier.code}>
-                {courier.name}
-              </option>
-            ))}
-          </SelectField>
+            control={control}
+            name="courier"
+            options={[
+              { value: '', label: t('asChosen', { courier: chosenLabel || '—' }) },
+              ...couriers.map((courier) => ({ value: courier.code, label: courier.name })),
+            ]}
+          />
           {otherCourier ? (
             <FormField
               id="ship-service"

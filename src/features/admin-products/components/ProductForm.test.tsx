@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/lib/api/api-error';
 import { showLanguage, typeLocalized } from '@/test/localized';
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import * as api from '../products.api';
 import { buildProduct } from '../products.fixtures';
@@ -51,7 +52,7 @@ describe('ProductForm', () => {
     expect(field('Slug (English)')).toHaveValue('gayo-coffee');
     await userEvent.type(screen.getByLabelText('Stock'), '10');
     await userEvent.type(screen.getByLabelText('Weight (grams)'), '250');
-    await userEvent.selectOptions(screen.getByLabelText('Category'), 'Minuman');
+    await chooseOption(userEvent, 'Category', 'Minuman');
     await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
 
     await waitFor(() => expect(router.push).toHaveBeenCalledWith(`/admin/products/${created.id}`));
@@ -67,7 +68,7 @@ describe('ProductForm', () => {
     vi.mocked(api.createProduct).mockResolvedValue(buildProduct());
     renderWithProviders(<ProductForm />);
 
-    await userEvent.selectOptions(screen.getByLabelText('Product type'), 'Digital');
+    await chooseOption(userEvent, 'Product type', 'Digital');
     expect(screen.queryByLabelText('Weight (grams)')).not.toBeInTheDocument();
     await fillNewProduct();
     await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
@@ -75,7 +76,7 @@ describe('ProductForm', () => {
     expect(await screen.findByLabelText('Delivery')).toHaveAccessibleDescription(
       'This field is required.',
     );
-    await userEvent.selectOptions(screen.getByLabelText('Delivery'), 'License key');
+    await chooseOption(userEvent, 'Delivery', 'License key');
     await userEvent.click(screen.getByRole('button', { name: 'Create product' }));
 
     await waitFor(() => expect(api.createProduct).toHaveBeenCalled());
@@ -242,7 +243,7 @@ describe('ProductForm', () => {
     expect(screen.getByLabelText('Product type')).toBeDisabled();
     await userEvent.type(field('Name (Bahasa Indonesia)'), ' Premium');
     expect(field('Slug (Bahasa Indonesia)')).toHaveValue('kopi-gayo');
-    await userEvent.selectOptions(screen.getByLabelText('Status'), 'Active');
+    await chooseOption(userEvent, 'Status', 'Active');
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
 
     expect(await screen.findByRole('status')).toHaveTextContent('Changes saved.');
@@ -259,7 +260,7 @@ describe('ProductForm', () => {
   it('explains how to bring back an archived product', () => {
     renderWithProviders(<ProductForm product={buildProduct({ status: 'archived' })} />);
 
-    expect(screen.getByLabelText('Status')).toHaveValue('archived');
+    expect(screen.getByLabelText('Status')).toHaveTextContent('Archived');
     expect(screen.getByLabelText('Status')).toHaveAccessibleDescription(
       'This product is archived. Choose draft or active to bring it back.',
     );

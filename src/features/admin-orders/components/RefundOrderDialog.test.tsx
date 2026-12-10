@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api/api-error';
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import * as api from '../orders.api';
 import { buildOrder } from '../orders.fixtures';
@@ -83,7 +84,7 @@ describe('refunding an order', () => {
     vi.mocked(api.refundOrder).mockResolvedValue(refunded);
     const { user, dialog } = await openRefund();
 
-    await user.selectOptions(within(dialog).getByLabelText('How'), 'manual_bank_transfer');
+    await chooseOption(user, 'How', 'I paid it back by bank transfer');
     await user.clear(within(dialog).getByLabelText('Amount (Rp)'));
     await user.type(within(dialog).getByLabelText('Amount (Rp)'), '50.000');
     await user.type(within(dialog).getByLabelText('Reason'), 'Rusak');

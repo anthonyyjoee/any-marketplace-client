@@ -6,7 +6,7 @@ import { useFormContext } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { NativeSelect } from '@/components/ui/native-select';
+import { Select } from '@/components/ui/select';
 
 import {
   CHANGE_MODES,
@@ -114,18 +114,15 @@ export function ApplyToAll({
           {filters.map((filter, option) => (
             <label key={option} className="flex flex-col gap-1 text-sm">
               <span className="text-xs text-muted-foreground">{filter.name}</span>
-              <NativeSelect
+              <Select
                 className="w-40"
                 value={activeChoices[option] === null ? '' : String(activeChoices[option])}
-                onChange={(event) => choose(option, event.target.value)}
-              >
-                <option value="">{t('applyAll.anyValue')}</option>
-                {filter.values.map((label, position) => (
-                  <option key={position} value={String(position)}>
-                    {label}
-                  </option>
-                ))}
-              </NativeSelect>
+                onValueChange={(value) => choose(option, value)}
+                options={[
+                  { value: '', label: t('applyAll.anyValue') },
+                  ...filter.values.map((label, position) => ({ value: String(position), label })),
+                ]}
+              />
             </label>
           ))}
         </div>
@@ -133,32 +130,28 @@ export function ApplyToAll({
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-xs text-muted-foreground">{t('applyAll.mode')}</span>
-          <NativeSelect
+          <Select
             className="w-40"
             value={change.mode}
-            onChange={(event) => changeHow({ mode: event.target.value as ChangeMode })}
-          >
-            {CHANGE_MODES.map((mode) => (
-              <option key={mode} value={mode}>
-                {t(`applyAll.modes.${mode}`)}
-              </option>
-            ))}
-          </NativeSelect>
+            onValueChange={(value) => changeHow({ mode: value as ChangeMode })}
+            options={CHANGE_MODES.map((mode) => ({
+              value: mode,
+              label: t(`applyAll.modes.${mode}`),
+            }))}
+          />
         </label>
         {change.mode !== 'set' && canUsePercent ? (
           <label className="flex flex-col gap-1 text-sm">
             <span className="text-xs text-muted-foreground">{t('applyAll.unit')}</span>
-            <NativeSelect
+            <Select
               className="w-40"
               value={change.unit}
-              onChange={(event) => changeHow({ unit: event.target.value as ChangeUnit })}
-            >
-              {CHANGE_UNITS.map((unit) => (
-                <option key={unit} value={unit}>
-                  {t(`applyAll.units.${unit}`)}
-                </option>
-              ))}
-            </NativeSelect>
+              onValueChange={(value) => changeHow({ unit: value as ChangeUnit })}
+              options={CHANGE_UNITS.map((unit) => ({
+                value: unit,
+                label: t(`applyAll.units.${unit}`),
+              }))}
+            />
           </label>
         ) : null}
         {shown.map((field) => (
@@ -180,21 +173,19 @@ export function ApplyToAll({
         ))}
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-xs text-muted-foreground">{t('columns.isActive')}</span>
-          <NativeSelect
+          <Select
             className="w-40"
             aria-label={t('applyAll.label', { column: t('columns.isActive') })}
             value={sale}
-            onChange={(event) => {
+            onValueChange={(value) => {
               setApplied(null);
-              setSale(event.target.value as SaleChoice);
+              setSale(value as SaleChoice);
             }}
-          >
-            {SALE_CHOICES.map((choice) => (
-              <option key={choice} value={choice}>
-                {t(`applyAll.sale.${choice}`)}
-              </option>
-            ))}
-          </NativeSelect>
+            options={SALE_CHOICES.map((choice) => ({
+              value: choice,
+              label: t(`applyAll.sale.${choice}`),
+            }))}
+          />
         </label>
         <Button
           type="button"
