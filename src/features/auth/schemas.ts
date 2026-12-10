@@ -19,6 +19,8 @@ export const registerSchema = z.object({
   name: z.string().trim().min(1, 'required').max(100, 'nameTooLong'),
   email,
   password: newPassword,
+  /** The terms and privacy policy must be accepted (UU PDP); when is kept in the sign-up metadata. */
+  consent: z.boolean().refine((accepted) => accepted, 'consentRequired'),
 });
 
 export const forgotPasswordSchema = z.object({ email });
@@ -36,4 +38,9 @@ export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;
 
 export type ValidationKey =
-  'required' | 'emailInvalid' | 'passwordTooShort' | 'passwordsDontMatch' | 'nameTooLong';
+  | 'required'
+  | 'emailInvalid'
+  | 'passwordTooShort'
+  | 'passwordsDontMatch'
+  | 'nameTooLong'
+  | 'consentRequired';

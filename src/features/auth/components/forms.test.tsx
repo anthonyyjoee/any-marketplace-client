@@ -21,6 +21,11 @@ vi.mock('@/lib/supabase/browser', () => ({
     auth: { signInWithPassword: mocks.signInWithPassword, signUp: mocks.signUp },
   }),
 }));
+vi.mock('@/i18n/navigation', () => ({
+  Link: ({ href, children }: { href: string; children: ReactNode }) => (
+    <a href={`/en${href}`}>{children}</a>
+  ),
+}));
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace: mocks.replace, refresh: mocks.refresh }),
 }));
@@ -74,20 +79,41 @@ describe('LoginForm', () => {
   });
 });
 
+async function fillRegister({ consent = true } = {}) {
+  await userEvent.type(screen.getByLabelText(en.auth.fields.name), 'Sari');
+  await userEvent.type(screen.getByLabelText(en.auth.fields.email), 'sari@example.com');
+  await userEvent.type(screen.getByLabelText(en.auth.fields.password), 'rahasia123');
+  if (consent) await userEvent.click(screen.getByRole('checkbox'));
+}
+
 describe('RegisterForm', () => {
+  it('requires accepting the terms and privacy policy', async () => {
+    renderWithIntl(<RegisterForm next="/en" />);
+    await fillRegister({ consent: false });
+    await userEvent.click(screen.getByRole('button', { name: en.auth.register.submit }));
+
+    expect(await screen.findByText(en.auth.validation.consentRequired)).toBeInTheDocument();
+    expect(screen.getByRole('checkbox')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('link', { name: 'privacy policy' })).toHaveAttribute(
+      'href',
+      '/en/privacy',
+    );
+    expect(mocks.signUp).not.toHaveBeenCalled();
+  });
+
   it('asks the user to check their email when confirmation is on', async () => {
     mocks.signUp.mockResolvedValue({ data: { session: null }, error: null });
     renderWithIntl(<RegisterForm next="/en" />);
-    await userEvent.type(screen.getByLabelText(en.auth.fields.name), 'Sari');
-    await userEvent.type(screen.getByLabelText(en.auth.fields.email), 'sari@example.com');
-    await userEvent.type(screen.getByLabelText(en.auth.fields.password), 'rahasia123');
+    await fillRegister();
     await userEvent.click(screen.getByRole('button', { name: en.auth.register.submit }));
 
     expect(await screen.findByRole('status')).toHaveTextContent(en.auth.register.checkEmailTitle);
     expect(mocks.signUp).toHaveBeenCalledWith(
       expect.objectContaining({
         email: 'sari@example.com',
-        options: expect.objectContaining({ data: { name: 'Sari', locale: 'en' } }) as unknown,
+        options: expect.objectContaining({
+          data: { name: 'Sari', locale: 'en', consentedAt: expect.any(String) as string },
+        }) as unknown,
       }),
     );
   });
@@ -95,9 +121,7 @@ describe('RegisterForm', () => {
   it('goes straight to next when Supabase returns a session', async () => {
     mocks.signUp.mockResolvedValue({ data: { session: {} }, error: null });
     renderWithIntl(<RegisterForm next="/en/cart" />);
-    await userEvent.type(screen.getByLabelText(en.auth.fields.name), 'Sari');
-    await userEvent.type(screen.getByLabelText(en.auth.fields.email), 'sari@example.com');
-    await userEvent.type(screen.getByLabelText(en.auth.fields.password), 'rahasia123');
+    await fillRegister();
     await userEvent.click(screen.getByRole('button', { name: en.auth.register.submit }));
 
     await vi.waitFor(() => expect(mocks.replace).toHaveBeenCalledWith('/en/cart'));
@@ -109,9 +133,7 @@ describe('RegisterForm', () => {
       error: new AuthApiError('User already registered', 422, 'user_already_exists'),
     });
     renderWithIntl(<RegisterForm next="/en" />);
-    await userEvent.type(screen.getByLabelText(en.auth.fields.name), 'Sari');
-    await userEvent.type(screen.getByLabelText(en.auth.fields.email), 'sari@example.com');
-    await userEvent.type(screen.getByLabelText(en.auth.fields.password), 'rahasia123');
+    await fillRegister();
     await userEvent.click(screen.getByRole('button', { name: en.auth.register.submit }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(en.auth.errors.userExists);

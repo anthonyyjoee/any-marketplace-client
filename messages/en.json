@@ -69,7 +69,8 @@
       "emailInvalid": "Enter a valid email address.",
       "passwordTooShort": "Use at least 8 characters.",
       "passwordsDontMatch": "The passwords don't match.",
-      "nameTooLong": "Use at most 100 characters."
+      "nameTooLong": "Use at most 100 characters.",
+      "consentRequired": "Accept the terms and privacy policy to create an account."
     },
     "errors": {
       "invalidCredentials": "The email or password is incorrect.",
@@ -96,6 +97,7 @@
       "metaDescription": "Create an account to track orders and keep your digital downloads in one place.",
       "title": "Create an account",
       "description": "Track your orders and keep your downloads in one place.",
+      "consent": "I agree to the <terms>terms and conditions</terms> and the <privacy>privacy policy</privacy>, including how my personal data is processed.",
       "submit": "Create account",
       "hasAccount": "Already have an account?",
       "loginLink": "Sign in",
@@ -122,7 +124,8 @@
     },
     "google": {
       "continue": "Continue with Google",
-      "or": "or"
+      "or": "or",
+      "consent": "By continuing with Google you agree to our <terms>terms and conditions</terms> and <privacy>privacy policy</privacy>."
     }
   },
   "admin": {
