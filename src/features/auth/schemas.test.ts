@@ -27,8 +27,19 @@ describe('auth schemas', () => {
       name: 'Sari',
       email: 'sari@example.com',
       password: 'short',
+      consent: true,
     });
     expect(messages(result)).toEqual(['passwordTooShort']);
+  });
+
+  it('requires consent on sign-up', () => {
+    const result = registerSchema.safeParse({
+      name: 'Sari',
+      email: 'sari@example.com',
+      password: 'longenough',
+      consent: false,
+    });
+    expect(messages(result)).toEqual(['consentRequired']);
   });
 
   it('flags mismatched passwords on the confirm field', () => {

@@ -69,7 +69,8 @@
       "emailInvalid": "Masukkan alamat email yang valid.",
       "passwordTooShort": "Gunakan minimal 8 karakter.",
       "passwordsDontMatch": "Kata sandi tidak sama.",
-      "nameTooLong": "Gunakan maksimal 100 karakter."
+      "nameTooLong": "Gunakan maksimal 100 karakter.",
+      "consentRequired": "Setujui syarat dan kebijakan privasi untuk membuat akun."
     },
     "errors": {
       "invalidCredentials": "Email atau kata sandi salah.",
@@ -96,6 +97,7 @@
       "metaDescription": "Buat akun untuk melacak pesanan dan menyimpan produk digital Anda di satu tempat.",
       "title": "Daftar akun",
       "description": "Lacak pesanan dan simpan unduhan Anda di satu tempat.",
+      "consent": "Saya menyetujui <terms>syarat dan ketentuan</terms> serta <privacy>kebijakan privasi</privacy>, termasuk cara data pribadi saya diproses.",
       "submit": "Daftar",
       "hasAccount": "Sudah punya akun?",
       "loginLink": "Masuk",
@@ -122,7 +124,8 @@
     },
     "google": {
       "continue": "Lanjutkan dengan Google",
-      "or": "atau"
+      "or": "atau",
+      "consent": "Dengan melanjutkan dengan Google, Anda menyetujui <terms>syarat dan ketentuan</terms> serta <privacy>kebijakan privasi</privacy> kami."
     }
   },
   "admin": {
