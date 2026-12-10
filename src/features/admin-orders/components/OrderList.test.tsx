@@ -109,4 +109,39 @@ describe('OrderList', () => {
 
     expect(await screen.findByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
+
+  it('moves the ticked orders on together and lists the ones that could not move', async () => {
+    const shipped = buildOrderListItem({ number: 'INV-20261210-0003', status: 'shipped' });
+    vi.mocked(api.fetchOrders).mockResolvedValue({
+      data: [paid, guest, shipped],
+      meta: { page: 1, pageSize: 20, total: 3, totalPages: 1 },
+    });
+    vi.mocked(api.changeOrdersStatus).mockResolvedValue([
+      { number: paid.number, result: 'changed' },
+      { number: shipped.number, result: 'invalid_transition' },
+    ]);
+    const user = userEvent.setup();
+    renderWithProviders(<OrderList />);
+
+    await user.click(await screen.findByRole('checkbox', { name: 'Select all on this page' }));
+    expect(
+      screen.queryByRole('checkbox', { name: `Select ${guest.number}` }),
+    ).not.toBeInTheDocument();
+    const bar = screen.getByRole('region', { name: 'Selected rows' });
+    expect(bar).toHaveTextContent('2 selected');
+    await user.click(within(bar).getByRole('button', { name: 'Mark as processing' }));
+    const dialog = screen.getByRole('dialog', { name: 'Mark 2 orders as processing?' });
+    await user.click(within(dialog).getByRole('button', { name: 'Mark as processing' }));
+
+    expect(api.changeOrdersStatus).toHaveBeenCalledWith(
+      [paid.number, shipped.number],
+      'processing',
+    );
+    expect(await screen.findByRole('status')).toHaveTextContent('1 order updated.');
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      `1 order didn’t change:${shipped.number}: its status doesn’t allow this change`,
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Selected rows' })).not.toBeInTheDocument();
+  });
 });

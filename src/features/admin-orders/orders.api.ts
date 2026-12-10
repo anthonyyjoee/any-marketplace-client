@@ -8,6 +8,8 @@ export type AdminSetStatus = components['schemas']['ChangeOrderStatusRequest']['
 export type ShipOrderBody = components['schemas']['ShipOrderRequest'];
 export type RefundOrderBody = components['schemas']['RefundOrderRequest'];
 export type PackingSlip = components['schemas']['PackingSlip'];
+export type StatusChangeResult =
+  components['schemas']['ChangeOrdersStatusResult']['results'][number];
 export type OrderListQuery = NonNullable<
   paths['/api/v1/admin/orders']['get']['parameters']['query']
 >;
@@ -39,6 +41,17 @@ export async function changeOrderStatus(
     browserApi.PATCH(`${NUMBER_PATH}/status`, { ...at(number), body: { status } }),
   );
   return data;
+}
+
+/** Moves each order given on its own; says what happened to each, in the same order. */
+export async function changeOrdersStatus(
+  numbers: readonly string[],
+  status: AdminSetStatus,
+): Promise<StatusChangeResult[]> {
+  const { data } = await unwrap(
+    browserApi.POST('/api/v1/admin/orders/status', { body: { numbers: [...numbers], status } }),
+  );
+  return data.results;
 }
 
 /** Replaces the internal notes; empty removes them. Returns the order. */

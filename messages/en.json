@@ -573,7 +573,8 @@
         "items": "{count, plural, one {# item} other {# items}}",
         "total": "Total",
         "placed": "Placed",
-        "empty": "No orders match."
+        "empty": "No orders match.",
+        "select": "Select {number}"
       },
       "detail": {
         "back": "All orders",
@@ -727,6 +728,20 @@
         "quantity": "Qty",
         "totalWeight": "Total weight: {grams, number} g",
         "notes": "Notes"
+      },
+      "bulkStatus": {
+        "title": {
+          "processing": "Mark {count, plural, one {# order} other {# orders}} as processing?",
+          "delivered": "Mark {count, plural, one {# order} other {# orders}} as delivered?",
+          "completed": "Mark {count, plural, one {# order} other {# orders}} as completed?"
+        },
+        "description": "Each order moves on its own. One whose status doesn’t allow it stays as it is and is listed afterwards; the rest still move. Completing an order can’t be undone.",
+        "done": "{count, plural, one {# order} other {# orders}} updated.",
+        "failed": "{count, plural, one {# order} other {# orders}} didn’t change:",
+        "reasons": {
+          "notFound": "{number}: no longer exists",
+          "invalidTransition": "{number}: its status doesn’t allow this change"
+        }
       }
     },
     "dashboard": {

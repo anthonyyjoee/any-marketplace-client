@@ -573,7 +573,8 @@
         "items": "{count} barang",
         "total": "Total",
         "placed": "Dibuat",
-        "empty": "Tidak ada pesanan yang cocok."
+        "empty": "Tidak ada pesanan yang cocok.",
+        "select": "Pilih {number}"
       },
       "detail": {
         "back": "Semua pesanan",
@@ -727,6 +728,20 @@
         "quantity": "Jml",
         "totalWeight": "Berat total: {grams, number} g",
         "notes": "Catatan"
+      },
+      "bulkStatus": {
+        "title": {
+          "processing": "Tandai {count, plural, other {# pesanan}} diproses?",
+          "delivered": "Tandai {count, plural, other {# pesanan}} diterima?",
+          "completed": "Tandai {count, plural, other {# pesanan}} selesai?"
+        },
+        "description": "Setiap pesanan dipindahkan sendiri-sendiri. Pesanan yang statusnya tidak memungkinkan tetap seperti semula dan ditampilkan setelahnya; yang lain tetap dipindahkan. Pesanan yang sudah selesai tidak bisa dikembalikan.",
+        "done": "{count, plural, other {# pesanan}} diperbarui.",
+        "failed": "{count, plural, other {# pesanan}} tidak berubah:",
+        "reasons": {
+          "notFound": "{number}: sudah tidak ada",
+          "invalidTransition": "{number}: statusnya tidak memungkinkan perubahan ini"
+        }
       }
     },
     "dashboard": {
