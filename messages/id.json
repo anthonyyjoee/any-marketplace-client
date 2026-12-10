@@ -1248,6 +1248,9 @@
       "continue": "Lanjut"
     },
     "shipping": {
+      "savedAddresses": "Kirim ke",
+      "defaultAddress": "Utama",
+      "newAddress": "Alamat baru",
       "recipient": "Nama penerima",
       "phone": "Nomor HP penerima",
       "destination": "Wilayah",

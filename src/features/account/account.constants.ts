@@ -1,3 +1,4 @@
+import { SAVED_ADDRESSES_QUERY_KEY } from '@/features/checkout';
 import type { Locale } from '@/i18n/routing';
 
 /** Orders per page of the history. */
@@ -10,7 +11,7 @@ export const COPIED_MS = 2_000;
 export const accountQueryKeys = {
   orders: (locale: Locale, page: number) => ['orders', locale, page] as const,
   order: (locale: Locale, number: string) => ['orders', locale, 'detail', number] as const,
-  addresses: ['addresses'] as const,
+  addresses: SAVED_ADDRESSES_QUERY_KEY,
   library: (locale: Locale, page: number) => ['library', locale, page] as const,
 };
 

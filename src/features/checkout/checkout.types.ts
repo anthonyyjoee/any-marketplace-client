@@ -14,4 +14,6 @@ export type ShippingChoice = {
   /** The place as the search found it, with its label. */
   place: components['schemas']['ShippingDestination'];
   rate: components['schemas']['ShippingRate'];
+  /** The saved address it was picked from; absent when typed in. */
+  addressId?: string;
 };

@@ -14,6 +14,14 @@ export async function fetchProfile(): Promise<Profile | null> {
   return data;
 }
 
+export type SavedAddress = components['schemas']['Address'];
+
+/** The signed-in customer's address book, the default first. */
+export async function fetchSavedAddresses(): Promise<SavedAddress[]> {
+  const { data } = await unwrap(browserApi.GET('/api/v1/me/addresses'));
+  return data;
+}
+
 export type ShippingDestination = components['schemas']['ShippingDestination'];
 export type ShippingRates = components['schemas']['ShippingRates'];
 export type ShippingRate = components['schemas']['ShippingRate'];
