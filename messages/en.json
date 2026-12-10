@@ -795,6 +795,14 @@
       "retry": "Try again",
       "continue": "Continue"
     },
+    "review": {
+      "paymentNote": "You’ll pay on Xendit’s secure page by QRIS, virtual account, e-wallet or card. Your items are held for 30 minutes.",
+      "terms": "By placing the order you agree to our <link>terms</link>.",
+      "pay": "Place order and pay {total}",
+      "placing": "Placing your order…",
+      "stillPlacing": "Your order is still being placed. Wait a moment, then try again.",
+      "shippingChanged": "The shipping price changed. Choose a service again."
+    },
     "validation": {
       "required": "This field is required.",
       "tooLong": "This is too long.",

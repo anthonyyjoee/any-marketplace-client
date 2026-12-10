@@ -17,6 +17,8 @@ export const DESTINATION_MIN_QUERY = 3;
 export const DESTINATION_DEBOUNCE_MS = 400;
 
 export const shippingQueryKeys = {
+  /** Every quote, for when the API says a price changed. */
+  allRates: ['shipping', 'rates'] as const,
   destinations: (q: string) => ['shipping', 'destinations', q] as const,
   rates: (destinationId: number, weightG: number) =>
     ['shipping', 'rates', destinationId, weightG] as const,

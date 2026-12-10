@@ -1,3 +1,4 @@
+import type { Locale } from '@/i18n/routing';
 import { unwrap } from '@/lib/api/api-error';
 import { browserApi } from '@/lib/api/browser';
 import { getSupabaseBrowserClient } from '@/lib/supabase/browser';
@@ -36,6 +37,27 @@ export async function fetchShippingRates(
         destination: { id: destination.id, province: destination.province, city: destination.city },
         weightG,
       },
+    }),
+  );
+  return data;
+}
+
+export type CheckoutRequest = components['schemas']['CheckoutRequest'];
+export type CheckoutResult = components['schemas']['CheckoutResult'];
+
+/**
+ * Places the order and starts its payment. The same idempotency key returns the same order, so a
+ * retry after a lost answer never orders twice.
+ */
+export async function placeOrder(
+  locale: Locale,
+  idempotencyKey: string,
+  body: CheckoutRequest,
+): Promise<CheckoutResult> {
+  const { data } = await unwrap(
+    browserApi.POST('/api/v1/checkout', {
+      params: { query: { locale }, header: { 'idempotency-key': idempotencyKey } },
+      body,
     }),
   );
   return data;
