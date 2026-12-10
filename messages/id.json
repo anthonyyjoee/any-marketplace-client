@@ -745,5 +745,51 @@
       "exceedsStock": "Hanya tersisa {max}. Kurangi jumlahnya.",
       "useMax": "Ubah jadi {max}"
     }
+  },
+  "checkout": {
+    "page": {
+      "title": "Checkout",
+      "description": "Data Anda, pengiriman, dan pembayaran."
+    },
+    "loading": "Memuat checkout…",
+    "retry": "Coba lagi",
+    "empty": "Keranjang Anda kosong.",
+    "notReady": "Ada produk di keranjang yang perlu Anda periksa dulu.",
+    "backToCart": "Kembali ke keranjang",
+    "steps": {
+      "contact": "Data kontak",
+      "shipping": "Pengiriman",
+      "review": "Periksa dan bayar",
+      "stepLabel": "Langkah {number}:",
+      "edit": "Ubah",
+      "editLabel": "Ubah {step}"
+    },
+    "contact": {
+      "guestNote": "Checkout sebagai tamu. Sudah punya akun?",
+      "signIn": "Masuk",
+      "email": "Email",
+      "emailHint": "Konfirmasi dan kabar pesanan dikirim ke sini.",
+      "emailLocked": "Email akun Anda. Kabar pesanan dikirim ke sini.",
+      "name": "Nama lengkap",
+      "phone": "Nomor HP",
+      "phoneHint": "Untuk kurir, misalnya 0812-3456-7890.",
+      "continue": "Lanjut"
+    },
+    "validation": {
+      "required": "Kolom ini wajib diisi.",
+      "tooLong": "Isian ini terlalu panjang.",
+      "email": "Masukkan alamat email yang valid.",
+      "phone": "Masukkan nomor HP Indonesia, misalnya 0812-3456-7890."
+    },
+    "summary": {
+      "title": "Ringkasan pesanan",
+      "itemsLabel": "Produk dalam pesanan",
+      "quantity": "{quantity} × {price}",
+      "subtotal": "Subtotal",
+      "shipping": "Ongkos kirim",
+      "shippingLater": "Dipilih di langkah berikutnya",
+      "noShipping": "Tidak perlu",
+      "total": "Total"
+    }
   }
 }
