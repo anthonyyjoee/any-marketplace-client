@@ -1,6 +1,7 @@
 {
   "common": {
-    "skipToContent": "Langsung ke konten utama"
+    "skipToContent": "Langsung ke konten utama",
+    "loading": "Memuat…"
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
