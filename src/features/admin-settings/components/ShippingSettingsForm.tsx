@@ -12,7 +12,7 @@ import { FormSection, useFormErrors } from '@/features/admin-shell';
 import { DestinationSearch } from '@/features/checkout';
 
 import { FLAT_RATE_ZONES, MAX_COURIERS, MAX_FLAT_RATE } from '../admin-settings.constants';
-import { useSaveShippingSettings } from '../hooks/useShippingSettings';
+import { useSaveShippingSettings } from '../hooks/useSettings';
 import type { AdminShippingSettings } from '../settings.api';
 import {
   SHIPPING_FORM_FIELDS,

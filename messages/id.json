@@ -130,7 +130,8 @@
       "products": "Produk",
       "shipping": "Pengiriman",
       "orders": "Pesanan",
-      "customers": "Pelanggan"
+      "customers": "Pelanggan",
+      "store": "Toko"
     },
     "shell": {
       "skipToContent": "Langsung ke konten",
@@ -162,7 +163,10 @@
         "duplicate": "Nilai ini sudah ada di opsi yang sama.",
         "atLeastOne": "Pilih paling sedikit satu.",
         "tooMany": "Pilih paling banyak {max}.",
-        "trackingNoFormat": "Gunakan huruf, angka, dan tanda hubung, mis. JNE0123456789."
+        "trackingNoFormat": "Gunakan huruf, angka, dan tanda hubung, mis. JNE0123456789.",
+        "email": "Masukkan alamat email, mis. halo@example.com.",
+        "phone": "Masukkan nomor Indonesia, mis. 0812-3456-7890.",
+        "senderNameFormat": "Jangan gunakan tanda kutip, < > atau garis miring terbalik."
       },
       "languages": "Bahasa untuk {field}",
       "languageHasError": "(ada kesalahan)"
@@ -761,6 +765,33 @@
         "allOrders": "Semua pesanannya",
         "noOrders": "Belum ada pesanan."
       }
+    },
+    "storeSettings": {
+      "metaTitle": "Pengaturan toko",
+      "title": "Toko",
+      "description": "Cara toko memperkenalkan diri di email dan invoice.",
+      "profile": {
+        "title": "Profil toko",
+        "description": "Tampil di kepala dan kaki setiap email serta di invoice.",
+        "name": "Nama toko",
+        "email": "Email kontak",
+        "whatsapp": "WhatsApp",
+        "whatsappHint": "Opsional; tampil di invoice.",
+        "address": "Alamat",
+        "addressHint": "Nama kota sudah cukup, mis. Bandung, Indonesia."
+      },
+      "sender": {
+        "title": "Pengirim email",
+        "description": "Email dikirim dari {address}; nama di bawah yang tampil di kotak masuk.",
+        "notSending": "Email tidak benar-benar dikirim di sini: atur penyedia email di server untuk mengirimnya.",
+        "name": "Nama pengirim",
+        "nameHint": "Biasanya nama toko.",
+        "replyTo": "Balasan dikirim ke",
+        "replyToHint": "Kosongkan untuk memakai email kontak."
+      },
+      "save": "Simpan",
+      "saving": "Menyimpan…",
+      "saved": "Tersimpan."
     }
   },
   "store": {

@@ -7,7 +7,7 @@ import { FormAlert } from '@/components/ui/form-alert';
 import { PageHeader } from '@/features/admin-shell';
 import { errorMessageKey } from '@/lib/api/error-messages';
 
-import { useShippingSettings } from '../hooks/useShippingSettings';
+import { useShippingSettings } from '../hooks/useSettings';
 import { ShippingSettingsForm } from './ShippingSettingsForm';
 
 /** The shipping settings page: origin, couriers and flat rates (ADM-6, SHP-1). */
