@@ -5,6 +5,9 @@ export const EMAIL_MAX_LENGTH = 254;
 /** The signed-in customer's profile, for filling in their details. */
 export const PROFILE_QUERY_KEY = ['me'] as const;
 
+/** The address book; the account's address pages share this cache. */
+export const SAVED_ADDRESSES_QUERY_KEY = ['addresses'] as const;
+
 /** The steps of checkout, in order; shipping is skipped for a cart with nothing to ship. */
 export const CHECKOUT_STEPS = ['contact', 'shipping', 'review'] as const;
 export type CheckoutStep = (typeof CHECKOUT_STEPS)[number];

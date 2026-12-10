@@ -1248,6 +1248,9 @@
       "continue": "Continue"
     },
     "shipping": {
+      "savedAddresses": "Ship to",
+      "defaultAddress": "Default",
+      "newAddress": "A new address",
       "recipient": "Recipient name",
       "phone": "Recipient phone",
       "destination": "Area",

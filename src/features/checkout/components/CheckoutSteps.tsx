@@ -8,7 +8,7 @@ import { FormAlert } from '@/components/ui/form-alert';
 import type { Cart } from '@/features/cart';
 import { formatPhone, formatRupiah } from '@/lib/format';
 
-import type { Profile } from '../checkout.api';
+import type { Profile, SavedAddress } from '../checkout.api';
 import { shippingQueryKeys } from '../checkout.constants';
 import type { CheckoutStep } from '../checkout.constants';
 import { contactDefaults, shippingDefaults } from '../checkout.defaults';
@@ -17,11 +17,12 @@ import { useRateName } from '../hooks/useRateName';
 import { CheckoutSummary } from './CheckoutSummary';
 import { ContactForm } from './ContactForm';
 import { PlaceOrder } from './PlaceOrder';
+import { NEW_ADDRESS } from './SavedAddressPicker';
 import { ShippingForm } from './ShippingForm';
 import { StepSection } from './StepSection';
 import type { StepStatus } from './StepSection';
 
-type CheckoutStepsProps = { cart: Cart; profile: Profile | null };
+type CheckoutStepsProps = { cart: Cart; profile: Profile | null; savedAddresses?: SavedAddress[] };
 
 /** The steps in order, each done, current or still to come. */
 function statusOf(step: CheckoutStep, current: CheckoutStep, order: CheckoutStep[]): StepStatus {
@@ -31,7 +32,7 @@ function statusOf(step: CheckoutStep, current: CheckoutStep, order: CheckoutStep
 }
 
 /** Contact details, then shipping when the cart has something to ship, then review and pay. */
-export function CheckoutSteps({ cart, profile }: CheckoutStepsProps) {
+export function CheckoutSteps({ cart, profile, savedAddresses = [] }: CheckoutStepsProps) {
   const t = useTranslations('checkout');
   const [step, setStep] = useState<CheckoutStep>('contact');
   const [contact, setContact] = useState<CheckoutContact | null>(null);
@@ -42,6 +43,11 @@ export function CheckoutSteps({ cart, profile }: CheckoutStepsProps) {
     ? ['contact', 'shipping', 'review']
     : ['contact', 'review'];
   const status = (of: CheckoutStep) => statusOf(of, step, order);
+  // The API sends the default first; a first visit starts on it.
+  const defaultAddress = savedAddresses.find((address) => address.isDefault) ?? null;
+  const initialAddressId = shipping
+    ? (shipping.addressId ?? NEW_ADDRESS)
+    : (defaultAddress?.id ?? NEW_ADDRESS);
 
   return (
     <div className="grid gap-8 lg:grid-cols-3">
@@ -81,9 +87,12 @@ export function CheckoutSteps({ cart, profile }: CheckoutStepsProps) {
             {hasRateChanged ? <FormAlert>{t('review.shippingChanged')}</FormAlert> : null}
             <ShippingForm
               defaultValues={{
-                ...shippingDefaults(shipping, contact),
+                ...shippingDefaults(shipping, contact, defaultAddress),
                 ...(hasRateChanged && { rate: '' }),
               }}
+              savedAddresses={savedAddresses}
+              initialAddressId={initialAddressId}
+              newAddressValues={shippingDefaults(null, contact)}
               weightG={cart.weightG}
               onSubmit={(choice) => {
                 setShipping(choice);

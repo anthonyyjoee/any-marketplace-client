@@ -9,6 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { errorMessageKey } from '@/lib/api/error-messages';
 
 import { useProfile } from '../hooks/useProfile';
+import { useSavedAddresses } from '../hooks/useSavedAddresses';
 import { CheckoutSteps } from './CheckoutSteps';
 
 /** Checkout, once the cart and the customer's profile have loaded and the cart can be bought. */
@@ -17,8 +18,11 @@ export function CheckoutView() {
   const messages = useTranslations();
   const cart = useCart();
   const profile = useProfile();
+  const isSignedIn = profile.data != null;
+  // A failed address book only means typing the address; it never blocks checkout.
+  const addresses = useSavedAddresses(isSignedIn);
 
-  if (cart.isPending || profile.isPending) {
+  if (cart.isPending || profile.isPending || (isSignedIn && addresses.isPending)) {
     return (
       <p role="status" className="py-section text-center text-muted-foreground">
         {t('loading')}
@@ -46,5 +50,11 @@ export function CheckoutView() {
     );
   }
 
-  return <CheckoutSteps cart={cart.data} profile={profile.data ?? null} />;
+  return (
+    <CheckoutSteps
+      cart={cart.data}
+      profile={profile.data ?? null}
+      savedAddresses={addresses.data ?? []}
+    />
+  );
 }

@@ -1,6 +1,6 @@
 import { formatPhone } from '@/lib/format';
 
-import type { Profile } from './checkout.api';
+import type { Profile, SavedAddress, ShippingDestination } from './checkout.api';
 import type { CheckoutContact, ShippingChoice } from './checkout.types';
 import { rateKey } from './schemas';
 import type { ContactValues, ShippingValues } from './schemas';
@@ -18,10 +18,33 @@ export function contactDefaults(
   };
 }
 
-/** The shipping form as last sent, or addressed to the contact by default. */
+/** A saved destination as the area search shows it, with its one-line label. */
+export function toShippingDestination(
+  destination: SavedAddress['destination'],
+): ShippingDestination {
+  const { subdistrict, district, city, province, postalCode } = destination;
+  const label = [subdistrict, district, city, province, postalCode].filter(Boolean).join(', ');
+  return { ...destination, label };
+}
+
+/** The shipping form filled in from a saved address; a rate is still to be picked. */
+export function savedAddressValues(address: SavedAddress): ShippingValues {
+  return {
+    recipient: address.recipient,
+    phone: formatPhone(address.phone),
+    line: address.line,
+    destination: toShippingDestination(address.destination),
+    rate: '',
+  };
+}
+
+/**
+ * The shipping form as last sent; else the default saved address; else addressed to the contact.
+ */
 export function shippingDefaults(
   choice: ShippingChoice | null,
   contact: CheckoutContact | null,
+  defaultAddress: SavedAddress | null = null,
 ): ShippingValues {
   if (choice) {
     const { shipping, place, rate } = choice;
@@ -33,6 +56,7 @@ export function shippingDefaults(
       rate: rateKey(rate),
     };
   }
+  if (defaultAddress) return savedAddressValues(defaultAddress);
   return {
     recipient: contact?.name ?? '',
     phone: contact ? formatPhone(contact.phone) : '',

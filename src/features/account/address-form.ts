@@ -1,6 +1,11 @@
 import { z } from 'zod';
 
-import { phoneField, requiredText, toIndonesianE164 } from '@/features/checkout';
+import {
+  phoneField,
+  requiredText,
+  toIndonesianE164,
+  toShippingDestination,
+} from '@/features/checkout';
 import type { ShippingDestination } from '@/features/checkout';
 import { formatPhone } from '@/lib/format';
 
@@ -23,13 +28,6 @@ export const addressSchema = z.object({
 
 export type AddressValues = z.input<typeof addressSchema>;
 
-/** A saved destination as the area search shows it. */
-function toSearchResult(destination: Address['destination']): ShippingDestination {
-  const { subdistrict, district, city, province, postalCode } = destination;
-  const label = [subdistrict, district, city, province, postalCode].filter(Boolean).join(', ');
-  return { ...destination, label };
-}
-
 export function toAddressValues(address?: Address): AddressValues {
   if (!address) {
     return { recipient: '', phone: '', line: '', destination: null, isDefault: false };
@@ -38,7 +36,7 @@ export function toAddressValues(address?: Address): AddressValues {
     recipient: address.recipient,
     phone: formatPhone(address.phone),
     line: address.line,
-    destination: toSearchResult(address.destination),
+    destination: toShippingDestination(address.destination),
     isDefault: address.isDefault,
   };
 }

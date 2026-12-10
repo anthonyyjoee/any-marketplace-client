@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
@@ -9,6 +10,8 @@ import { FormField } from '@/components/ui/form-field';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
+import type { SavedAddress } from '../checkout.api';
+import { savedAddressValues } from '../checkout.defaults';
 import type { ShippingChoice } from '../checkout.types';
 import { useShippingRates } from '../hooks/useShipping';
 import { useValidationMessage } from '../hooks/useValidationMessage';
@@ -17,16 +20,30 @@ import { rateKey, shippingSchema } from '../schemas';
 import type { ShippingValues } from '../schemas';
 import { DestinationSearch } from './DestinationSearch';
 import { RatePicker } from './RatePicker';
+import { NEW_ADDRESS, SavedAddressPicker } from './SavedAddressPicker';
 
 type ShippingFormProps = {
   defaultValues: ShippingValues;
   /** The cart's weight in grams, which the rates are for. */
   weightG: number;
   onSubmit: (choice: ShippingChoice) => void;
+  /** The signed-in customer's address book; empty for a guest. */
+  savedAddresses?: SavedAddress[];
+  /** The saved address the form starts on, or NEW_ADDRESS. */
+  initialAddressId?: string;
+  /** What "new address" starts from: addressed to the contact. */
+  newAddressValues: ShippingValues;
 };
 
 /** Where to ship and with which service (CHK-2). */
-export function ShippingForm({ defaultValues, weightG, onSubmit }: ShippingFormProps) {
+export function ShippingForm({
+  defaultValues,
+  weightG,
+  onSubmit,
+  savedAddresses = [],
+  initialAddressId = NEW_ADDRESS,
+  newAddressValues,
+}: ShippingFormProps) {
   const t = useTranslations('checkout.shipping');
   const message = useValidationMessage();
   const {
@@ -34,17 +51,30 @@ export function ShippingForm({ defaultValues, weightG, onSubmit }: ShippingFormP
     control,
     handleSubmit,
     setValue,
-    formState: { errors },
+    reset,
+    formState: { errors, dirtyFields },
   } = useForm({ resolver: zodResolver(shippingSchema), defaultValues });
+  const [addressId, setAddressId] = useState(initialAddressId);
   const destination = useWatch({ control, name: 'destination' });
   const rates = useShippingRates(destination, weightG);
+
+  function pickAddress(id: string) {
+    setAddressId(id);
+    const saved = savedAddresses.find((address) => address.id === id);
+    reset(saved ? savedAddressValues(saved) : newAddressValues);
+  }
 
   const submit = handleSubmit((values) => {
     const place = values.destination;
     const rate = rates.data?.rates.find((candidate) => rateKey(candidate) === values.rate);
     // The schema requires both; this narrows their types.
     if (!place || !rate) return;
+    // Edited after picking, it is no longer the saved address.
+    const { recipient, phone, line, destination: area } = dirtyFields;
+    const isEdited = Boolean(recipient || phone || line || area);
+    const saved = addressId !== NEW_ADDRESS && !isEdited ? addressId : undefined;
     onSubmit({
+      ...(saved && { addressId: saved }),
       rate,
       place,
       shipping: {
@@ -67,6 +97,9 @@ export function ShippingForm({ defaultValues, weightG, onSubmit }: ShippingFormP
 
   return (
     <form noValidate onSubmit={(event) => void submit(event)} className="flex flex-col gap-4">
+      {savedAddresses.length > 0 ? (
+        <SavedAddressPicker addresses={savedAddresses} value={addressId} onChange={pickAddress} />
+      ) : null}
       <div className="grid gap-4 md:grid-cols-2">
         <FormField
           id="shipping-recipient"

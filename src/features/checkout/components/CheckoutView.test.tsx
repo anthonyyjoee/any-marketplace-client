@@ -7,14 +7,20 @@ import type { Cart } from '@/features/cart';
 import { useCart } from '@/features/cart';
 import { renderWithProviders } from '@/test/render';
 
-import { fetchProfile, fetchShippingRates, searchDestinations } from '../checkout.api';
-import type { Profile } from '../checkout.api';
+import {
+  fetchProfile,
+  fetchSavedAddresses,
+  fetchShippingRates,
+  searchDestinations,
+} from '../checkout.api';
+import type { Profile, SavedAddress } from '../checkout.api';
 import { checkoutCart, checkoutLine } from '../checkout.fixtures';
 import { CheckoutView } from './CheckoutView';
 
 vi.mock('@/features/cart', () => ({ useCart: vi.fn() }));
 vi.mock('../checkout.api', () => ({
   fetchProfile: vi.fn(),
+  fetchSavedAddresses: vi.fn(),
   searchDestinations: vi.fn(),
   fetchShippingRates: vi.fn(),
 }));
@@ -56,6 +62,7 @@ function cartLoaded(cart: Cart) {
 beforeEach(() => {
   cartLoaded(checkoutCart());
   vi.mocked(fetchProfile).mockReset().mockResolvedValue(null);
+  vi.mocked(fetchSavedAddresses).mockReset().mockResolvedValue([]);
   vi.mocked(searchDestinations).mockReset().mockResolvedValue([place]);
   vi.mocked(fetchShippingRates)
     .mockReset()
@@ -91,6 +98,27 @@ const place = {
   subdistrict: 'SELONG',
   postalCode: '12110',
 };
+
+function savedAddress(overrides: Partial<SavedAddress> = {}): SavedAddress {
+  const { id, province, city, district, subdistrict, postalCode } = place;
+  const destination = { id, province, city, district, subdistrict, postalCode };
+  return {
+    id: 'a1',
+    recipient: 'Siti',
+    phone: '+6281298765432',
+    line: 'Jl. Senopati 10',
+    destination,
+    isDefault: true,
+    createdAt: '2026-12-01T00:00:00.000Z',
+    ...overrides,
+  };
+}
+
+async function continueAsSignedIn() {
+  vi.mocked(fetchProfile).mockResolvedValue(profile);
+  renderWithProviders(<CheckoutView />);
+  await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+}
 
 async function fillContact() {
   await userEvent.type(await screen.findByLabelText('Email'), 'budi@example.com');
@@ -142,6 +170,51 @@ describe('CheckoutView', () => {
     expect(screen.getByLabelText('Full name')).toHaveValue('Siti');
     expect(screen.getByLabelText('Phone number')).toHaveValue('0812-9876-5432');
     expect(screen.queryByRole('link', { name: 'Sign in' })).not.toBeInTheDocument();
+  });
+
+  it('starts shipping on the default saved address', async () => {
+    vi.mocked(fetchSavedAddresses).mockResolvedValue([
+      savedAddress(),
+      savedAddress({ id: 'a2', recipient: 'Kantor', line: 'Jl. Sudirman 1', isDefault: false }),
+    ]);
+    await continueAsSignedIn();
+
+    expect(await screen.findByRole('radio', { name: /Siti · 0812-9876-5432/ })).toBeChecked();
+    expect(screen.getByLabelText('Recipient name')).toHaveValue('Siti');
+    expect(screen.getByLabelText('Street address')).toHaveValue('Jl. Senopati 10');
+    // The area is picked, so the search offers to change it.
+    expect(screen.getByRole('button', { name: 'Change' })).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole('radio', { name: /JNE REG/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+
+    expect(fetchShippingRates).toHaveBeenCalledWith(expect.objectContaining({ id: place.id }), 500);
+    expect(await screen.findByText('JNE REG · Rp 20.000')).toBeInTheDocument();
+  });
+
+  it('switches between saved addresses and typing a new one', async () => {
+    vi.mocked(fetchSavedAddresses).mockResolvedValue([
+      savedAddress(),
+      savedAddress({ id: 'a2', recipient: 'Kantor', line: 'Jl. Sudirman 1', isDefault: false }),
+    ]);
+    await continueAsSignedIn();
+
+    await userEvent.click(await screen.findByRole('radio', { name: /Kantor/ }));
+    expect(screen.getByLabelText('Recipient name')).toHaveValue('Kantor');
+    expect(screen.getByLabelText('Street address')).toHaveValue('Jl. Sudirman 1');
+
+    await userEvent.click(screen.getByRole('radio', { name: 'A new address' }));
+    expect(screen.getByLabelText('Recipient name')).toHaveValue('Siti');
+    expect(screen.getByLabelText('Street address')).toHaveValue('');
+    expect(screen.getByLabelText('Area')).toHaveValue('');
+  });
+
+  it('asks for no saved addresses from a guest', async () => {
+    renderWithProviders(<CheckoutView />);
+    await fillContact();
+
+    expect(await screen.findByLabelText('Recipient name')).toBeInTheDocument();
+    expect(fetchSavedAddresses).not.toHaveBeenCalled();
+    expect(screen.queryByRole('group', { name: 'Ship to' })).not.toBeInTheDocument();
   });
 
   it('shows the order summary with shipping still to choose', async () => {
