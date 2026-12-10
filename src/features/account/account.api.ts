@@ -5,6 +5,7 @@ import { browserApi } from '@/lib/api/browser';
 
 import { LIBRARY_PAGE_SIZE, ORDERS_PAGE_SIZE } from './account.constants';
 import type {
+  AccountExport,
   Address,
   CreateAddressRequest,
   CustomerOrder,
@@ -94,5 +95,11 @@ export async function lookupOrder(
   const { data } = await unwrap(
     browserApi.POST('/api/v1/orders/lookup', { params: { query: { locale } }, body }),
   );
+  return data;
+}
+
+/** Everything the store holds about the customer (UU PDP): profile, consent, addresses, orders. */
+export async function fetchAccountExport(): Promise<AccountExport> {
+  const { data } = await unwrap(browserApi.GET('/api/v1/me/export'));
   return data;
 }

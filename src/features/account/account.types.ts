@@ -8,6 +8,7 @@ export type Address = components['schemas']['Address'];
 export type CreateAddressRequest = components['schemas']['CreateAddressRequest'];
 export type UpdateAddressRequest = components['schemas']['UpdateAddressRequest'];
 export type LibraryItem = components['schemas']['LibraryItem'];
+export type AccountExport = components['schemas']['AccountExport'];
 export type UpdateProfileRequest = NonNullable<
   paths['/api/v1/me']['patch']['requestBody']
 >['content']['application/json'];
