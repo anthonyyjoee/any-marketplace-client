@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 
+import { FLAT_RATE_COURIER } from '@/features/checkout';
 import { formatPhone } from '@/lib/format';
 
 import { trackingUrl } from '../account.constants';
@@ -28,7 +29,9 @@ export function OrderShipping({ shipping }: OrderShippingProps) {
           {address.postalCode}
         </span>
       </address>
-      {shipping.courier ? (
+      {shipping.courier === FLAT_RATE_COURIER ? (
+        <p>{t('courierFlat')}</p>
+      ) : shipping.courier ? (
         <p>
           {t('courier', {
             courier: shipping.courier.toUpperCase(),

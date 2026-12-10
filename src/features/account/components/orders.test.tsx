@@ -125,6 +125,18 @@ describe('OrderDetail', () => {
     expect(screen.queryByRole('button', { name: /invoice/ })).not.toBeInTheDocument();
   });
 
+  it('names the flat rate instead of its courier code', async () => {
+    const order = customerOrder();
+    vi.mocked(fetchMyOrder).mockResolvedValue({
+      ...order,
+      shipping: order.shipping && { ...order.shipping, courier: 'flat', service: 'FLAT' },
+    });
+    renderWithProviders(<OrderDetail number="INV-20261210-0001" />);
+
+    expect(await screen.findByText('Courier: Flat rate')).toBeInTheDocument();
+    expect(screen.queryByText(/FLAT/)).not.toBeInTheDocument();
+  });
+
   it('says when the order isn’t the customer’s', async () => {
     vi.mocked(fetchMyOrder).mockRejectedValue(
       new ApiError(404, { error: { code: 'NOT_FOUND', message: 'Order not found' } }),

@@ -905,6 +905,7 @@
       "total": "Total",
       "shipping": "Shipping",
       "courier": "Courier: {courier} {service}",
+      "courierFlat": "Courier: Flat rate",
       "trackingNo": "Tracking number: {trackingNo}",
       "track": "Track the package",
       "invoice": "Download invoice (PDF)",
