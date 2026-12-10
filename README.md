@@ -11,7 +11,7 @@ The REST API lives in the separate `any-marketplace-server` repository.
 - Server-rendered, SEO-ready landing page and catalog in two languages (localized URLs, hreflang, structured data, sitemap)
 - Product pages with variant picker, cart for guests and signed-in customers, checkout with Indonesian shipping and payment methods
 - Customer accounts: order history with tracking numbers, PDF invoices, saved addresses, digital library
-- Admin dashboard: products and variants, prices and stock, orders and refunds, customers, settings and landing-page content
+- Admin dashboard: products and variants, prices and stock, orders and refunds, customers, settings and landing-page content, with bulk actions and two-step sign-in (authenticator app)
 - Re-brandable: colours, radius, spacing, fonts, shadows and brand details come from design tokens and one brand config, with ready-made theme presets
 
 ## Tech stack
@@ -49,6 +49,8 @@ npm run dev                  # http://localhost:3000
 ```
 
 Run `npm run check` (lint, typecheck, unit tests, missing translations) before opening a pull request.
+
+Admins turn on two-step sign-in under **Security** in the admin. It uses Supabase Auth's authenticator-app (TOTP) factors, which hosted Supabase projects allow by default; a local Supabase stack needs `auth.mfa.totp.enroll_enabled` and `verify_enabled` set in its config first.
 
 ## License
 

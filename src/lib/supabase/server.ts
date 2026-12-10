@@ -38,3 +38,16 @@ export async function getServerAccessToken(): Promise<string | undefined> {
   const { data: session } = await supabase.auth.getSession();
   return session.session?.access_token;
 }
+
+/**
+ * Whether the session still owes a second sign-in step: the user has an authenticator app but
+ * signed in with the password alone.
+ */
+export async function needsSecondFactor(accessToken: string): Promise<boolean> {
+  const supabase = await getSupabaseServerClient();
+  const { data: verified } = await supabase.auth.getClaims(accessToken);
+  if (!verified || verified.claims.aal === 'aal2') return false;
+  // Given the token, the factors come from Supabase itself rather than the session cookie.
+  const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel(accessToken);
+  return data?.nextLevel === 'aal2';
+}

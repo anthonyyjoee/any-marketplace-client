@@ -24,7 +24,7 @@
     "VALIDATION_ERROR": "Some of the details aren't valid. Check the highlighted fields.",
     "UNAUTHENTICATED": "Please sign in to continue.",
     "FORBIDDEN": "You don't have access to this.",
-    "MFA_REQUIRED": "Enter the code from your authenticator app to continue.",
+    "MFA_REQUIRED": "This needs two-step sign-in. Set up an authenticator app to continue.",
     "NOT_FOUND": "We couldn't find what you were looking for.",
     "PAYLOAD_TOO_LARGE": "That's too much data to send at once.",
     "UNSUPPORTED_MEDIA_TYPE": "This file type isn't supported. Upload a JPEG, PNG, WebP, AVIF or HEIC image.",
@@ -146,7 +146,8 @@
       "customers": "Customers",
       "store": "Store",
       "content": "Landing page",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "security": "Security"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -971,6 +972,50 @@
         "change": "Change",
         "actor": "By",
         "empty": "No changes match these filters."
+      }
+    },
+    "security": {
+      "metaTitle": "Security",
+      "title": "Security",
+      "description": "How you sign in to the admin.",
+      "loading": "Loading…",
+      "twoFactor": {
+        "title": "Two-step sign-in",
+        "off": "Off. Turn it on to ask for a code from an authenticator app (such as Google Authenticator or 1Password) after your password, so a leaked password alone can’t open the admin.",
+        "on": "On since {date}. Signing in asks for a code from your authenticator app after your password.",
+        "turnOn": "Set up two-step sign-in",
+        "starting": "Starting…",
+        "steps": {
+          "install": "Open an authenticator app on your phone, such as Google Authenticator or 1Password.",
+          "scan": "Scan the QR code, or type the key below into the app.",
+          "code": "Enter the six-digit code the app shows."
+        },
+        "qrAlt": "QR code to add the store to an authenticator app",
+        "secret": "Key:",
+        "confirm": "Turn on",
+        "turnOff": "Turn off two-step sign-in",
+        "turningOff": "Turning off…",
+        "turnOffDialog": {
+          "title": "Turn off two-step sign-in?",
+          "description": "Signing in will ask for your password only. If the server requires two-step sign-in, the admin stops working until you set it up again."
+        }
+      },
+      "code": {
+        "label": "Code",
+        "hint": "Six digits from your authenticator app.",
+        "invalid": "Enter the six digits from your authenticator app.",
+        "checking": "Checking…"
+      },
+      "verify": {
+        "metaTitle": "Enter your code",
+        "title": "Enter your code",
+        "description": "Open your authenticator app and enter the code it shows for this store.",
+        "submit": "Continue"
+      },
+      "errors": {
+        "codeInvalid": "That code isn’t right or has expired. Enter the code the app shows now.",
+        "notEnabled": "Authenticator apps aren’t turned on for this store’s sign-in yet.",
+        "generic": "Something went wrong. Try again."
       }
     }
   },

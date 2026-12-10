@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import { FormAlert } from '@/components/ui/form-alert';
-import { ADMIN_HOME } from '@/config/admin';
+import { ADMIN_HOME, ADMIN_VERIFY } from '@/config/admin';
 import { brand } from '@/config/brand';
 import { getAdminAccess } from '@/features/admin-auth';
 import { AdminLanguageSwitcher } from '@/features/admin-shell';
@@ -20,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AdminLoginPage({ searchParams }: AdminLoginPageProps) {
   const access = await getAdminAccess();
   if (access.status === 'admin') redirect(ADMIN_HOME);
+  if (access.status === 'mfa') redirect(ADMIN_VERIFY);
 
   const t = await getTranslations('admin.login');
   const { error } = await searchParams;
