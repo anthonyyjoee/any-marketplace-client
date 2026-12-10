@@ -212,4 +212,28 @@ describe('ProductList', () => {
     await screen.findByRole('button', { name: 'Duplicate Kopi Gayo' });
     expect(screen.queryByRole('button', { name: 'Archive Kopi Gayo' })).not.toBeInTheDocument();
   });
+
+  it('archives the ticked products at once and says what happened', async () => {
+    vi.mocked(api.archiveProducts).mockResolvedValue([
+      { id: coffee.id, result: 'archived' },
+      { id: ebook.id, result: 'not_found' },
+    ]);
+    const user = userEvent.setup();
+    renderWithProviders(<ProductList />);
+
+    await user.click(await screen.findByRole('checkbox', { name: 'Select Kopi Gayo' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Select Resep Nusantara' }));
+    const bar = screen.getByRole('region', { name: 'Selected rows' });
+    expect(bar).toHaveTextContent('2 selected');
+    await user.click(within(bar).getByRole('button', { name: 'Archive selected' }));
+    const dialog = screen.getByRole('dialog', { name: 'Archive 2 products?' });
+    await user.click(within(dialog).getByRole('button', { name: 'Archive' }));
+
+    expect(api.archiveProducts).toHaveBeenCalledWith([coffee.id, ebook.id]);
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      '1 product archived. 1 was already archived or no longer exists.',
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Selected rows' })).not.toBeInTheDocument();
+  });
 });

@@ -159,6 +159,12 @@
         "previous": "Sebelumnya",
         "next": "Berikutnya",
         "summary": "Halaman {page} dari {totalPages} · {total} data"
+      },
+      "selectAll": "Pilih semua di halaman ini",
+      "bulk": {
+        "label": "Baris terpilih",
+        "selected": "{count} dipilih",
+        "clear": "Hapus pilihan"
       }
     },
     "form": {
@@ -262,7 +268,8 @@
         "empty": "Tidak ada produk yang cocok.",
         "priceRange": "{min} – {max}",
         "variants": "{count} varian",
-        "notTracked": "Tanpa stok"
+        "notTracked": "Tanpa stok",
+        "select": "Pilih {name}"
       },
       "actions": {
         "inventory": "Ubah harga dan stok {name}",
@@ -487,6 +494,13 @@
         "description": "{name} disembunyikan dari toko dan dari daftar ini. Untuk mengembalikannya, saring dengan status Diarsipkan, buka produknya, lalu ubah statusnya ke Draf atau Aktif.",
         "confirm": "Arsipkan",
         "archiving": "Mengarsipkan…"
+      },
+      "bulkArchive": {
+        "action": "Arsipkan yang dipilih",
+        "title": "Arsipkan {count, plural, other {# produk}}?",
+        "description": "Produk disembunyikan dari toko dan dari daftar ini. Pesanan yang sudah dibuat tetap menyimpannya. Untuk memunculkannya lagi, saring dengan Diarsipkan, buka produknya, lalu ubah statusnya ke Draf atau Aktif.",
+        "done": "{archived, plural, other {# produk}} diarsipkan.",
+        "skipped": "{count} produk sudah diarsipkan atau tidak ada lagi."
       }
     },
     "shippingSettings": {

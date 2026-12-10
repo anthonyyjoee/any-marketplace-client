@@ -8,6 +8,8 @@ export type AdminVariant = components['schemas']['AdminVariant'];
 export type ProductListQuery = NonNullable<
   paths['/api/v1/admin/products']['get']['parameters']['query']
 >;
+export type ArchiveResult = components['schemas']['ArchiveProductsResult']['results'][number];
+
 export type ProductPage = {
   data: AdminProductListItem[];
   meta: components['schemas']['PageMeta'];
@@ -92,6 +94,12 @@ export async function archiveProduct(id: string): Promise<AdminProduct> {
     browserApi.POST(`${ID_PATH}/archive`, { params: { path: { id } } }),
   );
   return data;
+}
+
+/** Archives each product given, on its own; says what happened to each, in the same order. */
+export async function archiveProducts(ids: readonly string[]): Promise<ArchiveResult[]> {
+  const { data } = await unwrap(browserApi.POST(`${PATH}/archive`, { body: { ids: [...ids] } }));
+  return data.results;
 }
 
 /**

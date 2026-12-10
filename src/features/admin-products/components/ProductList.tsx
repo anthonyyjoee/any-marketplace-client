@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
 import { ADMIN_PRODUCTS } from '@/config/admin';
 import {
+  BulkActionBar,
   ConfirmDialog,
   FilterSelect,
   PageHeader,
@@ -18,6 +19,7 @@ import {
   SearchBox,
   SORT_PARAM,
   TablePagination,
+  useRowSelection,
   useTableParams,
 } from '@/features/admin-shell';
 import { errorMessageKey } from '@/lib/api/error-messages';
@@ -32,9 +34,13 @@ import {
   STATUS_PARAM,
   TYPE_PARAM,
 } from '../admin-products.constants';
-import { useArchiveProduct, useDuplicateProduct } from '../hooks/useProductMutations';
+import {
+  useArchiveProduct,
+  useArchiveProducts,
+  useDuplicateProduct,
+} from '../hooks/useProductMutations';
 import { useProducts } from '../hooks/useProducts';
-import type { AdminProductListItem, ProductListQuery } from '../products.api';
+import type { AdminProductListItem, ArchiveResult, ProductListQuery } from '../products.api';
 import { InventoryDialog } from './InventoryDialog';
 import { ProductTable } from './ProductTable';
 
@@ -43,7 +49,7 @@ const findIn = <T extends string>(values: readonly T[], value: string) =>
 
 /**
  * The products page: search, filters and pages in the URL; quick price and stock edits, copies
- * (opened once made) and archiving.
+ * (opened once made) and archiving, one product or the ticked ones at once.
  */
 export function ProductList() {
   const t = useTranslations('admin.products');
@@ -55,6 +61,9 @@ export function ProductList() {
   const [archiving, setArchiving] = useState<AdminProductListItem | null>(null);
   const [duplicated, setDuplicated] = useState<AdminProductListItem | null>(null);
   const archive = useArchiveProduct();
+  const archiveMany = useArchiveProducts();
+  const [archivingMany, setArchivingMany] = useState(false);
+  const [archived, setArchived] = useState<ArchiveResult[] | null>(null);
   const duplicate = useDuplicateProduct();
 
   const duplicateProduct = (product: AdminProductListItem) => {
@@ -76,6 +85,23 @@ export function ProductList() {
     ...(type && { type }),
   };
   const products = useProducts(query);
+  const selection = useRowSelection(JSON.stringify(query));
+
+  function archiveSelected() {
+    archiveMany.mutate([...selection.selected], {
+      onSuccess: (results) => {
+        setArchived(results);
+        setArchivingMany(false);
+        selection.clear();
+      },
+    });
+  }
+
+  function closeArchiveMany() {
+    archiveMany.reset();
+    setArchivingMany(false);
+  }
+
   const meta = products.data?.meta;
 
   return (
@@ -135,8 +161,38 @@ export function ProductList() {
           })}
         </FormAlert>
       ) : null}
+      {archived ? (
+        <FormAlert variant="success">
+          {t('bulkArchive.done', {
+            archived: archived.filter(({ result }) => result === 'archived').length,
+          })}
+          {archived.some(({ result }) => result !== 'archived')
+            ? ` ${t('bulkArchive.skipped', {
+                count: archived.filter(({ result }) => result !== 'archived').length,
+              })}`
+            : null}
+        </FormAlert>
+      ) : null}
+      <BulkActionBar count={selection.selected.size} onClear={selection.clear}>
+        <Button
+          size="sm"
+          variant="destructive"
+          onClick={() => {
+            setArchived(null);
+            setArchivingMany(true);
+          }}
+        >
+          {t('bulkArchive.action')}
+        </Button>
+      </BulkActionBar>
       <ProductTable
         rows={products.data?.data}
+        selection={{
+          selected: selection.selected,
+          onChange: selection.setSelected,
+          rowLabel: (product) => t('table.select', { name: product.name.id }),
+          canSelect: (product) => product.status !== 'archived',
+        }}
         sort={query.sort ?? DEFAULT_PRODUCT_SORT}
         onSortChange={(sort) => params.update({ [SORT_PARAM]: sort })}
         onEditInventory={setEditing}
@@ -157,6 +213,18 @@ export function ProductList() {
           productId={editing.id}
           name={editing.name.id}
           onClose={() => setEditing(null)}
+        />
+      ) : null}
+      {archivingMany ? (
+        <ConfirmDialog
+          title={t('bulkArchive.title', { count: selection.selected.size })}
+          description={t('bulkArchive.description')}
+          confirmLabel={t('archiveDialog.confirm')}
+          pendingLabel={t('archiveDialog.archiving')}
+          isPending={archiveMany.isPending}
+          error={archiveMany.error}
+          onConfirm={archiveSelected}
+          onClose={closeArchiveMany}
         />
       ) : null}
       {archiving ? (

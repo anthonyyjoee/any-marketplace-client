@@ -2,8 +2,15 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { productKeys } from '../admin-products.constants';
 import { storeProduct } from '../product-cache';
-import { archiveProduct, createProduct, duplicateProduct, updateProduct } from '../products.api';
+import {
+  archiveProduct,
+  archiveProducts,
+  createProduct,
+  duplicateProduct,
+  updateProduct,
+} from '../products.api';
 import type { CreateProductBody, UpdateProductBody } from '../products.api';
 
 export function useCreateProduct() {
@@ -27,6 +34,15 @@ export function useArchiveProduct() {
   return useMutation({
     mutationFn: (id: string) => archiveProduct(id),
     onSuccess: (product) => storeProduct(queryClient, product),
+  });
+}
+
+/** Resolves with what happened to each product; every product page and list is fetched again. */
+export function useArchiveProducts() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (ids: readonly string[]) => archiveProducts(ids),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: productKeys.all }),
   });
 }
 
