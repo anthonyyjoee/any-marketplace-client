@@ -1,7 +1,14 @@
 {
   "common": {
     "skipToContent": "Langsung ke konten utama",
-    "loading": "Memuat…"
+    "loading": "Memuat…",
+    "error": {
+      "title": "Terjadi kesalahan",
+      "body": "Halaman ini gagal dimuat. Coba lagi, atau kembali sebentar lagi.",
+      "retry": "Coba lagi",
+      "home": "Ke beranda",
+      "dashboard": "Ke dasbor"
+    }
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
