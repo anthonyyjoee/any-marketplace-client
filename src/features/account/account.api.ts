@@ -85,3 +85,14 @@ export async function updateProfile(body: UpdateProfileRequest): Promise<Profile
   const { data } = await unwrap(browserApi.PATCH('/api/v1/me', { body }));
   return data;
 }
+
+/** A guest's order, by its number and the email it was placed with; 404 when they don't match. */
+export async function lookupOrder(
+  locale: Locale,
+  body: { number: string; email: string },
+): Promise<CustomerOrder> {
+  const { data } = await unwrap(
+    browserApi.POST('/api/v1/orders/lookup', { params: { query: { locale } }, body }),
+  );
+  return data;
+}

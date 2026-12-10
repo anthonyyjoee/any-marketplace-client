@@ -979,5 +979,17 @@
         "note": "Each button opens an email to us; send it from your account’s address so we know it’s you. Orders we must keep by law stay, without your details where possible."
       }
     }
+  },
+  "orderLookup": {
+    "title": "Find your order",
+    "description": "Check an order you placed as a guest.",
+    "intro": "Ordered as a guest? Enter the order number from your email and the email you ordered with. Have an account? <link>Sign in</link> to see all your orders.",
+    "number": "Order number",
+    "numberHint": "In your order email, e.g. INV-20261210-0001.",
+    "email": "Email",
+    "find": "Find order",
+    "finding": "Finding…",
+    "notFound": "No order matches this number and email. Check both and try again.",
+    "invoiceNote": "Your invoice is attached to the payment confirmation email."
   }
 }
