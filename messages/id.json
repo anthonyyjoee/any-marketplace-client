@@ -123,10 +123,6 @@
       "description": "Khusus pemilik toko dan staf.",
       "notAdmin": "Akun ini tidak punya akses admin. Masuk dengan akun admin."
     },
-    "home": {
-      "title": "Admin",
-      "signedInAs": "Masuk sebagai {name}."
-    },
     "nav": {
       "label": "Menu admin",
       "home": "Beranda",
@@ -687,6 +683,39 @@
         "quantity": "Jml",
         "totalWeight": "Berat total: {grams, number} g",
         "notes": "Catatan"
+      }
+    },
+    "dashboard": {
+      "metaTitle": "Ringkasan",
+      "title": "Ringkasan",
+      "signedInAs": "Masuk sebagai {name}.",
+      "loading": "Memuat ringkasan…",
+      "revenue": {
+        "title": "Pendapatan",
+        "periods": {
+          "today": "Hari ini",
+          "last7Days": "7 hari terakhir",
+          "last30Days": "30 hari terakhir"
+        },
+        "orders": "{count} pesanan dibayar",
+        "refunded": "{amount} di-refund"
+      },
+      "orders": {
+        "title": "Pesanan per status"
+      },
+      "lowStock": {
+        "title": "Stok menipis",
+        "description": "Tersisa {threshold} atau kurang.",
+        "none": "Tidak ada stok yang menipis.",
+        "left": {
+          "stock": "Sisa {units}",
+          "license_keys": "Sisa {units} kunci"
+        },
+        "out": {
+          "stock": "Habis",
+          "license_keys": "Kunci habis"
+        },
+        "more": "Dan {count} lainnya."
       }
     }
   },
