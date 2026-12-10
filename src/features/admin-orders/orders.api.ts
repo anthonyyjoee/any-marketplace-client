@@ -75,3 +75,13 @@ export async function fetchPackingSlip(number: string): Promise<PackingSlip> {
   const { data } = await unwrap(browserApi.GET(`${NUMBER_PATH}/packing-slip`, at(number)));
   return data;
 }
+
+/** Gives a file item all its downloads back. Returns the order. */
+export async function resetDownloads(number: string, itemId: string): Promise<AdminOrder> {
+  const { data } = await unwrap(
+    browserApi.POST(`${NUMBER_PATH}/items/{itemId}/downloads/reset`, {
+      params: { path: { number, itemId } },
+    }),
+  );
+  return data;
+}

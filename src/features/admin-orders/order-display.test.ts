@@ -39,6 +39,17 @@ describe('describeHistory', () => {
     ).toEqual({ kind: 'refund', amount: 50_000, method: 'provider' });
   });
 
+  it('reads a download reset', () => {
+    expect(
+      describeHistory({
+        ...entry,
+        action: 'download.reset',
+        before: { itemId: 'item-1', used: 5 },
+        after: { itemId: 'item-1', used: 0 },
+      }),
+    ).toEqual({ kind: 'downloadReset', itemId: 'item-1' });
+  });
+
   it('keeps anything else as its action name', () => {
     expect(
       describeHistory({ ...entry, action: 'status.update', before: null, after: { status: 'x' } }),

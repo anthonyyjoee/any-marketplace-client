@@ -11,6 +11,7 @@ export const AUDIT_ACTIONS = [
   'refund.create',
   'price.update',
   'stock.update',
+  'download.reset',
 ] as const satisfies readonly NonNullable<AuditLogQuery['action']>[];
 
 /** Order statuses a change can name, labelled under `admin.orders.status`. */
@@ -34,6 +35,7 @@ export const ACTION_LABELS = {
   'refund.create': 'refundCreate',
   'price.update': 'priceUpdate',
   'stock.update': 'stockUpdate',
+  'download.reset': 'downloadReset',
 } as const satisfies Record<(typeof AUDIT_ACTIONS)[number], string>;
 
 export const AUDIT_PAGE_SIZE = 20;

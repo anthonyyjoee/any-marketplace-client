@@ -571,7 +571,14 @@
           "quantity": "{quantity} × {price}",
           "subtotal": "Subtotal",
           "shipping": "Shipping",
-          "total": "Total"
+          "total": "Total",
+          "downloads": "Downloads used: {used} of {max}",
+          "lastDownload": "last {date}",
+          "resetDownloads": "Reset downloads",
+          "resetTitle": "Reset downloads of {item}?",
+          "resetDescription": "The customer has used {used} of {max} downloads. Resetting gives them all {max} again, for example after they lost the file.",
+          "resetConfirm": "Reset downloads",
+          "resetting": "Resetting…"
         },
         "customer": {
           "title": "Customer",
@@ -610,7 +617,8 @@
           "provider": "through the payment provider",
           "bankTransfer": "by bank transfer",
           "system": "System",
-          "admin": "Admin"
+          "admin": "Admin",
+          "downloadReset": "Downloads reset: {item}"
         },
         "actions": {
           "to": {
@@ -899,7 +907,8 @@
         "statusUpdate": "Status changed",
         "refundCreate": "Refund",
         "priceUpdate": "Price changed",
-        "stockUpdate": "Stock changed"
+        "stockUpdate": "Stock changed",
+        "downloadReset": "Downloads reset"
       },
       "fields": {
         "status": "Status",

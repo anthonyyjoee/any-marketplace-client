@@ -23,6 +23,10 @@ export function OrderTimeline({ order }: OrderTimelineProps) {
       const method = event.method === 'manual_bank_transfer' ? t('bankTransfer') : t('provider');
       return t('refund', { amount: formatRupiah(event.amount), method });
     }
+    if (event.kind === 'downloadReset') {
+      const item = order.items.find((candidate) => candidate.id === event.itemId);
+      return t('downloadReset', { item: item ? item.name[locale] : '' });
+    }
     return event.action;
   };
 

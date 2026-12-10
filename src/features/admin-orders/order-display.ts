@@ -19,6 +19,7 @@ export const isOrderStatus = (value: unknown): value is OrderStatus =>
 export type HistoryEvent =
   | { kind: 'status'; from: OrderStatus | null; to: OrderStatus }
   | { kind: 'refund'; amount: number; method: string }
+  | { kind: 'downloadReset'; itemId: string }
   | { kind: 'other'; action: string };
 
 /** What a recorded change says, read defensively: the log keeps whatever was written. */
@@ -37,6 +38,9 @@ export function describeHistory(entry: AdminOrder['history'][number]): HistoryEv
       amount: after.amount,
       method: typeof after.method === 'string' ? after.method : '',
     };
+  }
+  if (entry.action === 'download.reset' && typeof after?.itemId === 'string') {
+    return { kind: 'downloadReset', itemId: after.itemId };
   }
   return { kind: 'other', action: entry.action };
 }
