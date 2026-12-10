@@ -8,16 +8,18 @@ import { ConfirmDialog } from '@/features/admin-shell';
 
 import { useChangeOrderStatus } from '../hooks/useOrderMutations';
 import type { AdminOrder, AdminSetStatus } from '../orders.api';
+import { ShipOrderDialog } from './ShipOrderDialog';
 
 type StatusActionsProps = { order: AdminOrder };
 
-/** The status changes the API allows for the order now, each asked about first. */
+/** What the API allows for the order now: shipping it, and status changes asked about first. */
 export function StatusActions({ order }: StatusActionsProps) {
   const t = useTranslations('admin.orders.detail.actions');
   const [choice, setChoice] = useState<AdminSetStatus | null>(null);
+  const [isShipping, setIsShipping] = useState(false);
   const change = useChangeOrderStatus(order.number);
 
-  if (order.nextStatuses.length === 0) return null;
+  if (order.nextStatuses.length === 0 && !order.canShip) return null;
   const close = () => {
     change.reset();
     setChoice(null);
@@ -25,6 +27,8 @@ export function StatusActions({ order }: StatusActionsProps) {
 
   return (
     <>
+      {order.canShip ? <Button onClick={() => setIsShipping(true)}>{t('ship')}</Button> : null}
+      {isShipping ? <ShipOrderDialog order={order} onClose={() => setIsShipping(false)} /> : null}
       {order.nextStatuses.map((status) => (
         <Button key={status} variant="outline" onClick={() => setChoice(status)}>
           {t(`to.${status}`)}

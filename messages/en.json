@@ -164,7 +164,8 @@
         "positive": "Must be more than 0.",
         "duplicate": "This value is already in the option.",
         "atLeastOne": "Choose at least one.",
-        "tooMany": "Choose at most {max}."
+        "tooMany": "Choose at most {max}.",
+        "trackingNoFormat": "Use letters, digits and dashes, e.g. JNE0123456789."
       },
       "languages": "Language of {field}",
       "languageHasError": "(has an error)"
@@ -603,7 +604,8 @@
             "delivered": "Order {number} will show as delivered to the customer.",
             "completed": "Order {number} will be closed as completed. This can't be undone."
           },
-          "saving": "Saving…"
+          "saving": "Saving…",
+          "ship": "Ship"
         },
         "notes": {
           "title": "Internal notes",
@@ -611,6 +613,18 @@
           "save": "Save notes",
           "saving": "Saving…",
           "saved": "Notes saved."
+        },
+        "ship": {
+          "title": "Ship order {number}",
+          "description": "The customer gets an email with the tracking number.",
+          "trackingNo": "Tracking number (resi)",
+          "courier": "Courier",
+          "asChosen": "As chosen at checkout: {courier}",
+          "flatRate": "flat rate",
+          "service": "Service",
+          "serviceHint": "As the courier names it, e.g. REG.",
+          "confirm": "Mark as shipped",
+          "shipping": "Saving…"
         }
       }
     }

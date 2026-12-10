@@ -17,7 +17,8 @@ export type AdminValidationKey =
   | 'tooLarge'
   | 'compareAtTooLow'
   | 'atLeastOne'
-  | 'tooMany';
+  | 'tooMany'
+  | 'trackingNoFormat';
 
 /** A field's error, or the one on an array or object field itself (whose `type` may be unset). */
 type FieldMessage = Pick<FieldError, 'message'> & { type?: FieldError['type'] };

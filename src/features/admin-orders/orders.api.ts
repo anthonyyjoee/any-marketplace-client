@@ -5,6 +5,7 @@ import type { components, paths } from '@/types/api';
 export type AdminOrder = components['schemas']['AdminOrder'];
 export type AdminOrderListItem = components['schemas']['AdminOrderListItem'];
 export type AdminSetStatus = components['schemas']['ChangeOrderStatusRequest']['status'];
+export type ShipOrderBody = components['schemas']['ShipOrderRequest'];
 export type OrderListQuery = NonNullable<
   paths['/api/v1/admin/orders']['get']['parameters']['query']
 >;
@@ -43,5 +44,11 @@ export async function saveOrderNotes(number: string, notes: string): Promise<Adm
   const { data } = await unwrap(
     browserApi.PUT(`${NUMBER_PATH}/notes`, { ...at(number), body: { notes } }),
   );
+  return data;
+}
+
+/** Hands the order to the courier with its tracking number; the customer is emailed. */
+export async function shipOrder(number: string, body: ShipOrderBody): Promise<AdminOrder> {
+  const { data } = await unwrap(browserApi.POST(`${NUMBER_PATH}/ship`, { ...at(number), body }));
   return data;
 }
