@@ -22,6 +22,10 @@ export const routing = defineRouting({
     '/register': { id: '/daftar', en: '/register' },
     '/forgot-password': { id: '/lupa-kata-sandi', en: '/forgot-password' },
     '/reset-password': { id: '/atur-ulang-kata-sandi', en: '/reset-password' },
+    // Order emails link to these paths in both languages, so they stay the same in each.
+    '/account': '/account',
+    '/account/orders': '/account/orders',
+    '/account/orders/[number]': '/account/orders/[number]',
   },
 });
 

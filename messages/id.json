@@ -468,7 +468,8 @@
     "header": {
       "home": "Beranda",
       "navLabel": "Navigasi utama",
-      "products": "Produk"
+      "products": "Produk",
+      "account": "Akun"
     },
     "footer": {
       "contact": "Kontak",
@@ -849,6 +850,65 @@
         "title": "Pesanan ini sudah dikembalikan dananya",
         "body": "Pembayaran sudah dikembalikan. Hubungi kami jika ada pertanyaan."
       }
+    }
+  },
+  "account": {
+    "title": "Akun saya",
+    "loading": "Memuat…",
+    "retry": "Coba lagi",
+    "nav": {
+      "label": "Akun",
+      "orders": "Pesanan",
+      "signOut": "Keluar"
+    },
+    "status": {
+      "pending_payment": "Menunggu pembayaran",
+      "paid": "Dibayar",
+      "processing": "Diproses",
+      "shipped": "Dikirim",
+      "delivered": "Diterima",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan",
+      "refunded": "Dana dikembalikan"
+    },
+    "orders": {
+      "title": "Pesanan",
+      "description": "Pesanan Anda dan statusnya.",
+      "empty": "Anda belum pernah memesan.",
+      "browse": "Lihat produk",
+      "listLabel": "Pesanan Anda",
+      "items": "{name} · {count} barang",
+      "pagination": "Halaman",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "pageOf": "Halaman {page} dari {total}"
+    },
+    "order": {
+      "title": "Pesanan {number}",
+      "description": "Produk, pengiriman, dan pembayaran pesanan Anda.",
+      "placedAt": "Dipesan {date}",
+      "notFound": "Pesanan ini tidak ada di akun Anda.",
+      "back": "Kembali ke pesanan",
+      "milestones": {
+        "paidAt": "Dibayar {date}",
+        "shippedAt": "Dikirim {date}",
+        "completedAt": "Selesai {date}",
+        "cancelledAt": "Dibatalkan {date}"
+      },
+      "unpaid": "Pesanan ini menunggu pembayaran.",
+      "payBefore": "Bayar sebelum {time}, atau pesanan dibatalkan.",
+      "pay": "Bayar sekarang",
+      "items": "Produk",
+      "quantity": "{quantity} × {price}",
+      "subtotal": "Subtotal",
+      "shippingCost": "Ongkos kirim",
+      "total": "Total",
+      "shipping": "Pengiriman",
+      "courier": "Kurir: {courier} {service}",
+      "trackingNo": "Nomor resi: {trackingNo}",
+      "track": "Lacak paket",
+      "invoice": "Unduh invoice (PDF)",
+      "invoiceDownloading": "Mengunduh…"
     }
   }
 }

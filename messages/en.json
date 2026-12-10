@@ -468,7 +468,8 @@
     "header": {
       "home": "Home",
       "navLabel": "Main navigation",
-      "products": "Products"
+      "products": "Products",
+      "account": "Account"
     },
     "footer": {
       "contact": "Contact",
@@ -849,6 +850,65 @@
         "title": "This order was refunded",
         "body": "The payment was returned. Contact us if you have questions."
       }
+    }
+  },
+  "account": {
+    "title": "My account",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "nav": {
+      "label": "Account",
+      "orders": "Orders",
+      "signOut": "Sign out"
+    },
+    "status": {
+      "pending_payment": "Awaiting payment",
+      "paid": "Paid",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
+    },
+    "orders": {
+      "title": "Orders",
+      "description": "Your orders and where they are.",
+      "empty": "You haven’t ordered anything yet.",
+      "browse": "Browse products",
+      "listLabel": "Your orders",
+      "items": "{name} · {count, plural, one {# item} other {# items}}",
+      "pagination": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}"
+    },
+    "order": {
+      "title": "Order {number}",
+      "description": "Your order’s items, shipping and payment.",
+      "placedAt": "Placed {date}",
+      "notFound": "We couldn’t find this order in your account.",
+      "back": "Back to orders",
+      "milestones": {
+        "paidAt": "Paid {date}",
+        "shippedAt": "Shipped {date}",
+        "completedAt": "Completed {date}",
+        "cancelledAt": "Cancelled {date}"
+      },
+      "unpaid": "This order is waiting for payment.",
+      "payBefore": "Pay before {time}, or the order is cancelled.",
+      "pay": "Pay now",
+      "items": "Items",
+      "quantity": "{quantity} × {price}",
+      "subtotal": "Subtotal",
+      "shippingCost": "Shipping",
+      "total": "Total",
+      "shipping": "Shipping",
+      "courier": "Courier: {courier} {service}",
+      "trackingNo": "Tracking number: {trackingNo}",
+      "track": "Track the package",
+      "invoice": "Download invoice (PDF)",
+      "invoiceDownloading": "Downloading…"
     }
   }
 }
