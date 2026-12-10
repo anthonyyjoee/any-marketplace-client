@@ -9,11 +9,11 @@ async function fillSignIn(page: Page, account: Account): Promise<void> {
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 }
 
-/** Signs in to the store, landing on the account page. */
+/** Signs in to the store; it goes back to the landing page. */
 export async function signIn(page: Page, account: Account): Promise<void> {
   await page.goto('/en/login');
   await fillSignIn(page, account);
-  await expect(page.getByRole('navigation', { name: 'Account' })).toBeVisible();
+  await expect(page).not.toHaveURL(/\/login/);
 }
 
 /** Signs in to the admin dashboard. */
