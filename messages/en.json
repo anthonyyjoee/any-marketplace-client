@@ -1355,7 +1355,8 @@
       "empty": "You haven’t ordered anything yet.",
       "browse": "Browse products",
       "listLabel": "Your orders",
-      "items": "{name} · {count, plural, one {# item} other {# items}}"
+      "items": "{name} · {count, plural, one {# item} other {# items}}",
+      "pay": "Pay now"
     },
     "order": {
       "title": "Order {number}",
@@ -1370,7 +1371,8 @@
         "cancelledAt": "Cancelled {date}"
       },
       "unpaid": "This order is waiting for payment.",
-      "payBefore": "Pay before {time}, or the order is cancelled.",
+      "payWithin": "{minutes, plural, one {# minute} other {# minutes}} left to pay (until {time}), or the order is cancelled.",
+      "payExpired": "The time to pay has run out, so this order will be cancelled shortly. You can order again from the store.",
       "pay": "Pay now",
       "items": "Items",
       "quantity": "{quantity} × {price}",

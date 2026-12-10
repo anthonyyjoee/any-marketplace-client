@@ -1355,7 +1355,8 @@
       "empty": "Anda belum pernah memesan.",
       "browse": "Lihat produk",
       "listLabel": "Pesanan Anda",
-      "items": "{name} · {count} barang"
+      "items": "{name} · {count} barang",
+      "pay": "Bayar sekarang"
     },
     "order": {
       "title": "Pesanan {number}",
@@ -1370,7 +1371,8 @@
         "cancelledAt": "Dibatalkan {date}"
       },
       "unpaid": "Pesanan ini menunggu pembayaran.",
-      "payBefore": "Bayar sebelum {time}, atau pesanan dibatalkan.",
+      "payWithin": "Sisa waktu bayar {minutes} menit (sampai {time}), atau pesanan dibatalkan.",
+      "payExpired": "Waktu pembayaran sudah habis, jadi pesanan ini akan segera dibatalkan. Anda bisa memesan lagi dari toko.",
       "pay": "Bayar sekarang",
       "items": "Produk",
       "quantity": "{quantity} × {price}",
