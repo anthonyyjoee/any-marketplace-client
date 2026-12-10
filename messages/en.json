@@ -605,7 +605,13 @@
             "completed": "Order {number} will be closed as completed. This can't be undone."
           },
           "saving": "Saving…",
-          "ship": "Ship"
+          "ship": "Ship",
+          "cancel": "Cancel order",
+          "cancelDialog": {
+            "title": "Cancel this order?",
+            "description": "Order {number} hasn't been paid. Cancelling it puts its stock back and the customer can no longer pay it.",
+            "confirm": "Cancel order"
+          }
         },
         "notes": {
           "title": "Internal notes",
@@ -625,6 +631,43 @@
           "serviceHint": "As the courier names it, e.g. REG.",
           "confirm": "Mark as shipped",
           "shipping": "Saving…"
+        },
+        "refunds": {
+          "title": "Refunds",
+          "refundable": "Left to refund: {amount}",
+          "refund": "Refund",
+          "none": "Nothing refunded yet.",
+          "statuses": {
+            "pending": "Processing",
+            "succeeded": "Refunded",
+            "failed": "Failed"
+          },
+          "methods": {
+            "provider": "Through the payment provider",
+            "manual_bank_transfer": "By bank transfer"
+          }
+        },
+        "refund": {
+          "title": "Refund order {number}",
+          "description": "Up to {refundable} is left to refund. A full refund marks the order refunded and, if it hasn't shipped, puts its stock back.",
+          "method": "How",
+          "methods": {
+            "provider": "Back the way the customer paid",
+            "manual_bank_transfer": "I paid it back by bank transfer"
+          },
+          "methodHints": {
+            "provider": "Through the payment provider, to {method}. Virtual accounts and retail outlets can't be refunded this way.",
+            "manual_bank_transfer": "Only records the refund: transfer the money to the customer yourself first."
+          },
+          "amount": "Amount (Rp)",
+          "reason": "Reason",
+          "transferRef": "Transfer reference",
+          "transferRefHint": "Optional, to find it in the bank statement, e.g. BCA 0912-3344.",
+          "confirm": {
+            "provider": "Refund",
+            "manual_bank_transfer": "Record refund"
+          },
+          "saving": "Saving…"
         }
       }
     }

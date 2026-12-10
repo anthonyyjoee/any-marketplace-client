@@ -44,6 +44,11 @@ export const TRACKING_NO_MAX_LENGTH = 50;
 export const TRACKING_NO_PATTERN = /^[A-Za-z0-9-]+$/;
 export const COURIER_SERVICE_MAX_LENGTH = 50;
 
+/** How a refund is paid: back through the payment provider, or by the store's bank transfer. */
+export const REFUND_METHODS = ['provider', 'manual_bank_transfer'] as const;
+export const REFUND_REASON_MAX_LENGTH = 500;
+export const TRANSFER_REF_MAX_LENGTH = 100;
+
 /** What checkout records as the courier when the order paid the flat rate. */
 export const FLAT_RATE_COURIER = 'flat';
 

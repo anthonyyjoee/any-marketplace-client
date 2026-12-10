@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/features/admin-shell';
 
-import { useChangeOrderStatus } from '../hooks/useOrderMutations';
+import { useCancelOrder, useChangeOrderStatus } from '../hooks/useOrderMutations';
 import type { AdminOrder, AdminSetStatus } from '../orders.api';
 import { ShipOrderDialog } from './ShipOrderDialog';
 
@@ -17,12 +17,18 @@ export function StatusActions({ order }: StatusActionsProps) {
   const t = useTranslations('admin.orders.detail.actions');
   const [choice, setChoice] = useState<AdminSetStatus | null>(null);
   const [isShipping, setIsShipping] = useState(false);
+  const [isCancelling, setIsCancelling] = useState(false);
   const change = useChangeOrderStatus(order.number);
+  const cancel = useCancelOrder(order.number);
 
-  if (order.nextStatuses.length === 0 && !order.canShip) return null;
+  if (order.nextStatuses.length === 0 && !order.canShip && !order.canCancel) return null;
   const close = () => {
     change.reset();
     setChoice(null);
+  };
+  const closeCancel = () => {
+    cancel.reset();
+    setIsCancelling(false);
   };
 
   return (
@@ -45,6 +51,23 @@ export function StatusActions({ order }: StatusActionsProps) {
           error={change.error}
           onConfirm={() => change.mutate(choice, { onSuccess: close })}
           onClose={close}
+        />
+      ) : null}
+      {order.canCancel ? (
+        <Button variant="outline" onClick={() => setIsCancelling(true)}>
+          {t('cancel')}
+        </Button>
+      ) : null}
+      {isCancelling ? (
+        <ConfirmDialog
+          title={t('cancelDialog.title')}
+          description={t('cancelDialog.description', { number: order.number })}
+          confirmLabel={t('cancelDialog.confirm')}
+          pendingLabel={t('saving')}
+          isPending={cancel.isPending}
+          error={cancel.error}
+          onConfirm={() => cancel.mutate(undefined, { onSuccess: closeCancel })}
+          onClose={closeCancel}
         />
       ) : null}
     </>

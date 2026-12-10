@@ -605,7 +605,13 @@
             "completed": "Pesanan {number} akan ditutup sebagai selesai. Ini tidak bisa dibatalkan."
           },
           "saving": "Menyimpan…",
-          "ship": "Kirim"
+          "ship": "Kirim",
+          "cancel": "Batalkan pesanan",
+          "cancelDialog": {
+            "title": "Batalkan pesanan ini?",
+            "description": "Pesanan {number} belum dibayar. Membatalkannya mengembalikan stok dan pelanggan tidak bisa membayarnya lagi.",
+            "confirm": "Batalkan pesanan"
+          }
         },
         "notes": {
           "title": "Catatan internal",
@@ -625,6 +631,43 @@
           "serviceHint": "Sesuai nama dari kurir, mis. REG.",
           "confirm": "Tandai dikirim",
           "shipping": "Menyimpan…"
+        },
+        "refunds": {
+          "title": "Refund",
+          "refundable": "Sisa yang bisa di-refund: {amount}",
+          "refund": "Refund",
+          "none": "Belum ada refund.",
+          "statuses": {
+            "pending": "Diproses",
+            "succeeded": "Dikembalikan",
+            "failed": "Gagal"
+          },
+          "methods": {
+            "provider": "Lewat penyedia pembayaran",
+            "manual_bank_transfer": "Lewat transfer bank"
+          }
+        },
+        "refund": {
+          "title": "Refund pesanan {number}",
+          "description": "Sisa yang bisa di-refund: {refundable}. Refund penuh menandai pesanan sebagai dana dikembalikan dan, jika belum dikirim, mengembalikan stoknya.",
+          "method": "Cara",
+          "methods": {
+            "provider": "Kembalikan ke metode bayar pelanggan",
+            "manual_bank_transfer": "Saya sudah transfer bank"
+          },
+          "methodHints": {
+            "provider": "Lewat penyedia pembayaran, ke {method}. Virtual account dan gerai ritel tidak bisa di-refund dengan cara ini.",
+            "manual_bank_transfer": "Hanya mencatat refund: transfer dananya ke pelanggan sendiri dulu."
+          },
+          "amount": "Jumlah (Rp)",
+          "reason": "Alasan",
+          "transferRef": "Referensi transfer",
+          "transferRefHint": "Opsional, untuk mencarinya di mutasi rekening, mis. BCA 0912-3344.",
+          "confirm": {
+            "provider": "Refund",
+            "manual_bank_transfer": "Catat refund"
+          },
+          "saving": "Menyimpan…"
         }
       }
     }

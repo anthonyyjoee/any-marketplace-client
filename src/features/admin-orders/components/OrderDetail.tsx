@@ -13,6 +13,7 @@ import { OrderCustomer } from './OrderCustomer';
 import { OrderItems } from './OrderItems';
 import { OrderNotes } from './OrderNotes';
 import { OrderPayment } from './OrderPayment';
+import { OrderRefunds } from './OrderRefunds';
 import { OrderStatusBadge } from './OrderStatusBadge';
 import { OrderTimeline } from './OrderTimeline';
 import { StatusActions } from './StatusActions';
@@ -55,6 +56,7 @@ export function OrderDetail({ number }: OrderDetailProps) {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-2">
           <OrderItems order={order} />
+          <OrderRefunds order={order} />
           <OrderTimeline order={order} />
         </div>
         <div className="flex flex-col gap-6">

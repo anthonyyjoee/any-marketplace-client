@@ -6,6 +6,7 @@ export type AdminOrder = components['schemas']['AdminOrder'];
 export type AdminOrderListItem = components['schemas']['AdminOrderListItem'];
 export type AdminSetStatus = components['schemas']['ChangeOrderStatusRequest']['status'];
 export type ShipOrderBody = components['schemas']['ShipOrderRequest'];
+export type RefundOrderBody = components['schemas']['RefundOrderRequest'];
 export type OrderListQuery = NonNullable<
   paths['/api/v1/admin/orders']['get']['parameters']['query']
 >;
@@ -50,5 +51,20 @@ export async function saveOrderNotes(number: string, notes: string): Promise<Adm
 /** Hands the order to the courier with its tracking number; the customer is emailed. */
 export async function shipOrder(number: string, body: ShipOrderBody): Promise<AdminOrder> {
   const { data } = await unwrap(browserApi.POST(`${NUMBER_PATH}/ship`, { ...at(number), body }));
+  return data;
+}
+
+/** Cancels an unpaid order; its stock goes back. Returns the order. */
+export async function cancelOrder(number: string): Promise<AdminOrder> {
+  const { data } = await unwrap(browserApi.POST(`${NUMBER_PATH}/cancel`, at(number)));
+  return data;
+}
+
+/**
+ * Refunds all or part of a paid order through the payment provider, or records a refund the
+ * store paid by bank transfer. Returns the order with the refund.
+ */
+export async function refundOrder(number: string, body: RefundOrderBody): Promise<AdminOrder> {
+  const { data } = await unwrap(browserApi.POST(`${NUMBER_PATH}/refunds`, { ...at(number), body }));
   return data;
 }
