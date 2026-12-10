@@ -4,6 +4,94 @@
  */
 
 export interface paths {
+    "/api/v1/webhooks/xendit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Receive a Xendit invoice callback
+         * @description Called by Xendit, not by the store. The `x-callback-token` header must be the account’s webhook verification token (401 otherwise). A paid invoice marks its order paid, and delivers its digital items: an order with nothing to ship is then completed. That holds even for one cancelled meanwhile if its stock is still there; an expired one cancels the order and gives its stock back. Each event is handled once: a repeat answers 200 with `duplicate: true` and changes nothing (CHK-4). 404 while the API doesn’t take payments through Xendit.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "x-callback-token": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** @description The invoice id */
+                        id: string;
+                        /** @description Our order number */
+                        external_id: string;
+                        /** @enum {string} */
+                        status: "PENDING" | "PAID" | "SETTLED" | "EXPIRED";
+                        amount: number;
+                        payment_method?: string;
+                        payment_channel?: string;
+                        /** Format: date-time */
+                        paid_at?: string;
+                    } & {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            responses: {
+                /** @description The callback was handled, now or before */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["WebhookReceipt"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/uploads": {
         parameters: {
             query?: never;
@@ -93,6 +181,237 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shipping/destinations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search shipping destinations
+         * @description Kelurahan matching the search, for the address form. Debounce it: each new search uses the shipping provider’s daily quota.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Part of a kelurahan, kecamatan or city name, or a postal code */
+                    q: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Matching destinations, at most 10 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["ShippingDestination"][];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description An outside service failed */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shipping/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get shipping rates
+         * @description Services of the couriers the store offers, from its origin to the destination (SHP-1). When they are unavailable, the store’s flat rate for the zone instead.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ShippingRatesRequest"];
+                };
+            };
+            responses: {
+                /** @description The rates */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["ShippingRates"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/settings/shipping": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get shipping settings
+         * @description The defaults until the admin first saves them.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The shipping settings */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminShippingSettings"];
+                        };
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Save shipping settings
+         * @description Origin, couriers offered at checkout (SHP-2) and flat rates per zone.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ShippingSettings"];
+                };
+            };
+            responses: {
+                /** @description The saved shipping settings */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminShippingSettings"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2069,6 +2388,330 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List my orders
+         * @description The signed-in customer’s orders, newest first (ACC-2).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    locale?: "id" | "en";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A page of orders */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["CustomerOrderListItem"][];
+                            meta: components["schemas"]["PageMeta"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/orders/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get one of my orders
+         * @description Items as bought, totals, shipping with the tracking number once shipped, and the payment (ACC-2). 404 for an order that isn’t the signed-in customer’s.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    locale?: "id" | "en";
+                };
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The order */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["CustomerOrder"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Look up an order
+         * @description For guests: the order with this number, if it was placed with this email (ACC-3); the same 404 otherwise. 10 tries per 15 minutes, then 429 `RATE_LIMITED`.
+         */
+        post: {
+            parameters: {
+                query?: {
+                    locale?: "id" | "en";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["OrderLookupRequest"];
+                };
+            };
+            responses: {
+                /** @description The order */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["CustomerOrder"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Rate limited (`RATE_LIMITED`) */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/status/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Follow an order’s status
+         * @description For the payment return page, which has the token from checkout or the return URL: whether the order is paid yet, still waiting (with its payment page) or cancelled because it expired (CHK-4, CHK-5). 404 for a token that isn’t valid.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description `statusToken` from checkout */
+                    token: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The status */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["OrderStatus"];
+                        };
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/orders/{number}/invoice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download the invoice of one of my orders
+         * @description The PDF invoice of a paid order of the signed-in customer, in the order’s language (ACC-2). The invoice number is the order number; there is no tax line. 404 for an order that isn’t theirs or isn’t paid.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The invoice */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/pdf": string;
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -2101,6 +2744,129 @@ export interface paths {
                                 status: "ok";
                             };
                         };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List my digital purchases
+         * @description Every digital item of the signed-in customer’s paid orders, with its download links and license keys, the latest bought first. Refunded and cancelled orders drop out.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    locale?: "id" | "en";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A page of digital purchases */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["LibraryItem"][];
+                            meta: components["schemas"]["PageMeta"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/downloads/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download a file bought
+         * @description The link customers get for each file of a paid purchase. Redirects to the file in storage through a link that works for 15 minutes, and counts one of the purchase’s 5 downloads (DIG-2); HEAD answers 204 without counting. 404 for a link that isn’t valid, a file no longer offered or an order not paid; 403 `DOWNLOAD_LIMIT_REACHED` once all are used.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description From the download link of a purchase */
+                    token: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description To the file, through a storage link valid for 15 minutes */
+                302: {
+                    headers: {
+                        location?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
                     };
                 };
             };
@@ -2298,6 +3064,103 @@ export interface paths {
             };
         };
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Place an order and start its payment
+         * @description Turns the signed-in customer’s cart (or the guest cart of the `cart_token` cookie) into an order waiting for payment, holds its stock for 30 minutes and starts a Xendit invoice that expires with it (CHK-1–3). Send the customer to `checkoutUrl`; the order is marked paid only by Xendit’s callback. 201 for a new order; 200 with the same order for a repeated `Idempotency-Key`. 409: `CART_EMPTY`, `CART_NOT_READY` (`details.lines`), `CART_CHANGED`, `OUT_OF_STOCK`, `SHIPPING_RATE_CHANGED` (pick a service again), `IDEMPOTENCY_KEY_REUSED`, `CHECKOUT_IN_PROGRESS`. 502 `PAYMENT_PROVIDER_ERROR`: nothing was ordered, the cart is kept.
+         */
+        post: {
+            parameters: {
+                query?: {
+                    locale?: "id" | "en";
+                };
+                header: {
+                    /** @description One per checkout attempt; repeating it returns the same order */
+                    "idempotency-key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CheckoutRequest"];
+                };
+            };
+            responses: {
+                /** @description The order a previous submit with this key placed */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["CheckoutResult"];
+                        };
+                    };
+                };
+                /** @description The order, waiting for payment */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["CheckoutResult"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Conflicts with the current state */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description An outside service failed */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -3187,6 +4050,227 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/addresses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List my saved addresses
+         * @description The default first, then the newest.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The addresses */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["Address"][];
+                        };
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Save an address
+         * @description 409 `ADDRESS_BOOK_FULL` past 20 addresses.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CreateAddressRequest"];
+                };
+            };
+            responses: {
+                /** @description The saved address */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["Address"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Conflicts with the current state */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/addresses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a saved address
+         * @description Deleting the default makes the newest remaining address the default.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a saved address
+         * @description Only the fields sent change. 404 for an address that isn’t mine.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["UpdateAddressRequest"];
+                };
+            };
+            responses: {
+                /** @description The address */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["Address"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3194,7 +4278,7 @@ export interface components {
         Error: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION_ERROR" | "UNAUTHENTICATED" | "FORBIDDEN" | "NOT_FOUND" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "SLUG_TAKEN" | "CATEGORY_IN_USE" | "SKU_TAKEN" | "STOCK_CHANGED" | "OUT_OF_STOCK" | "CART_FULL" | "RATE_LIMITED" | "INTERNAL_ERROR";
+                code: "VALIDATION_ERROR" | "UNAUTHENTICATED" | "FORBIDDEN" | "NOT_FOUND" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "SLUG_TAKEN" | "CATEGORY_IN_USE" | "SKU_TAKEN" | "STOCK_CHANGED" | "OUT_OF_STOCK" | "CART_FULL" | "CART_EMPTY" | "CART_NOT_READY" | "CART_CHANGED" | "SHIPPING_RATE_CHANGED" | "IDEMPOTENCY_KEY_REUSED" | "CHECKOUT_IN_PROGRESS" | "DOWNLOAD_LIMIT_REACHED" | "ADDRESS_BOOK_FULL" | "RATE_LIMITED" | "SHIPPING_PROVIDER_ERROR" | "PAYMENT_PROVIDER_ERROR" | "INTERNAL_ERROR";
                 message: string;
                 details?: unknown;
             };
@@ -3204,6 +4288,12 @@ export interface components {
             pageSize: number;
             total: number;
             totalPages: number;
+        };
+        WebhookReceipt: {
+            /** @enum {boolean} */
+            received: true;
+            /** @description True when this event was handled before; nothing changed */
+            duplicate: boolean;
         };
         UploadedImage: {
             /**
@@ -3231,6 +4321,87 @@ export interface components {
             filename: string;
             sizeBytes: number;
             contentType: string;
+        };
+        ShippingRatesRequest: {
+            /** @description The destination the customer picked from the search */
+            destination: {
+                id: number;
+                province: string;
+                city: string;
+            };
+            /** @description Total weight in grams: the cart’s `weightG` (0 is quoted as 1 g) */
+            weightG: number;
+        };
+        ShippingDestination: {
+            /** @description RajaOngkir destination id; send it back for rates and orders */
+            id: number;
+            /** @description The whole place in one line, for the search results */
+            label: string;
+            province: string;
+            city: string;
+            /** @description Kecamatan */
+            district: string;
+            /** @description Kelurahan or desa, when there is one */
+            subdistrict: string | null;
+            postalCode: string;
+        };
+        ShippingRate: {
+            /** @description Courier code, or `flat` for the store’s flat rate */
+            courier: string;
+            courierName: string;
+            /** @description The courier’s service code, e.g. `REG` */
+            service: string;
+            description: string;
+            /** @description Whole rupiah */
+            cost: number;
+            /** @description Estimated delivery time as the courier words it */
+            etd: string | null;
+        };
+        ShippingRates: {
+            /**
+             * @description `flat` when live rates were unavailable and the flat rate for the zone applies
+             * @enum {string}
+             */
+            source: "live" | "flat";
+            /** @description Cheapest first */
+            rates: components["schemas"]["ShippingRate"][];
+        };
+        /** @description Where parcels are sent from: one result of `GET /api/v1/shipping/destinations` */
+        ShippingOrigin: {
+            /** @description RajaOngkir destination id */
+            id: number;
+            label: string;
+            province: string;
+            city: string;
+        };
+        ShippingSettings: {
+            /** @description Null until the admin sets it; checkout charges flat rates until then */
+            origin: components["schemas"]["ShippingOrigin"] | null;
+            /** @description Codes of the couriers offered at checkout, from `availableCouriers` */
+            couriers: string[];
+            /** @description Whole rupiah per order, charged when live rates are unavailable */
+            flatRates: {
+                sameCity: number;
+                sameProvince: number;
+                elsewhere: number;
+            };
+        };
+        AdminShippingSettings: {
+            /** @description Null until the admin sets it; checkout charges flat rates until then */
+            origin: components["schemas"]["ShippingOrigin"] | null;
+            /** @description Codes of the couriers offered at checkout, from `availableCouriers` */
+            couriers: string[];
+            /** @description Whole rupiah per order, charged when live rates are unavailable */
+            flatRates: {
+                sameCity: number;
+                sameProvince: number;
+                elsewhere: number;
+            };
+            /** @description Couriers the shipping provider can quote */
+            availableCouriers: {
+                code: string;
+                name: string;
+            }[];
         };
         Profile: {
             /** Format: uuid */
@@ -3491,6 +4662,134 @@ export interface components {
             /** @description No variant can be bought right now */
             soldOut: boolean;
         };
+        OrderLookupRequest: {
+            /** @description The order number, e.g. INV-20261210-0001 */
+            number: string;
+            /**
+             * Format: email
+             * @description The email the order was placed with
+             */
+            email: string;
+        };
+        OrderStatus: {
+            number: string;
+            /** @enum {string} */
+            status: "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "completed" | "cancelled" | "refunded";
+            /** @description Whole rupiah, shipping included */
+            total: number;
+            /** Format: date-time */
+            paidAt: string | null;
+            /** @description The payment page; only while unpaid */
+            checkoutUrl: string | null;
+            /**
+             * Format: date-time
+             * @description When an unpaid order is cancelled; only while unpaid
+             */
+            expiresAt: string | null;
+        };
+        CustomerOrderListItem: {
+            number: string;
+            /** @enum {string} */
+            status: "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "completed" | "cancelled" | "refunded";
+            /** @description Whole rupiah */
+            total: number;
+            /** @description Units bought, all lines together */
+            itemCount: number;
+            /** @description The first line’s name, to recognize the order by */
+            firstItemName: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CustomerOrder: {
+            /** @description Also the invoice number */
+            number: string;
+            /** @enum {string} */
+            status: "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "completed" | "cancelled" | "refunded";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            paidAt: string | null;
+            /** Format: date-time */
+            shippedAt: string | null;
+            /** Format: date-time */
+            completedAt: string | null;
+            /** Format: date-time */
+            cancelledAt: string | null;
+            items: {
+                /** @enum {string} */
+                type: "physical" | "digital";
+                name: string;
+                options: {
+                    name: string;
+                    value: string;
+                }[];
+                sku: string;
+                /** @description Per unit, as bought */
+                price: number;
+                quantity: number;
+                /** @description Whole rupiah */
+                total: number;
+            }[];
+            /** @description Whole rupiah */
+            subtotal: number;
+            /** @description Whole rupiah */
+            shippingCost: number;
+            /** @description Whole rupiah */
+            total: number;
+            /** @description Null for an order with nothing to ship */
+            shipping: {
+                address: {
+                    recipient: string;
+                    phone: string;
+                    line: string;
+                    subdistrict: string | null;
+                    district: string;
+                    city: string;
+                    province: string;
+                    postalCode: string;
+                };
+                /** @description RajaOngkir courier code, e.g. `jne` */
+                courier: string | null;
+                service: string | null;
+                /** @description Set once the order has shipped */
+                trackingNo: string | null;
+            } | null;
+            payment: {
+                method: string | null;
+                /** @description The payment page; only while unpaid */
+                checkoutUrl: string | null;
+                /** Format: date-time */
+                expiresAt: string | null;
+            } | null;
+            /** @description Once paid: `GET …/invoice` sends the PDF */
+            invoiceAvailable: boolean;
+        };
+        LibraryItem: {
+            orderNumber: string;
+            /** Format: date-time */
+            paidAt: string;
+            name: string;
+            options: {
+                name: string;
+                value: string;
+            }[];
+            quantity: number;
+            /** @description Download links; each download counts against `downloads` */
+            files: {
+                filename: string;
+                /** Format: uri */
+                url: string;
+            }[];
+            /** @description Downloads used of those the purchase allows (DIG-2); null without files */
+            downloads: {
+                used: number;
+                max: number;
+            } | null;
+            /** @description License keys, one per unit bought (DIG-3) */
+            keys: string[];
+            /** @description Keys still owed because the store ran out; the seller follows up */
+            missingKeys: number;
+        };
         /** @description The landing page in one language */
         LandingContent: {
             hero: {
@@ -3532,6 +4831,59 @@ export interface components {
         AdminContent: {
             id: components["schemas"]["LandingContent"] | null;
             en: components["schemas"]["LandingContent"] | null;
+        };
+        CheckoutRequest: {
+            /** @description Who the order is for; guests give it at checkout (CHK-1) */
+            contact: {
+                /** Format: email */
+                email: string;
+                name: string;
+                /** @description E.164, e.g. +6281234567890 */
+                phone: string;
+            };
+            /** @description Required when the cart has a physical item; null for a digital-only cart */
+            shipping: {
+                recipient: string;
+                /** @description E.164, e.g. +6281234567890 */
+                phone: string;
+                /** @description Street, number, RT/RW and other details */
+                line: string;
+                /** @description The destination picked from `GET /api/v1/shipping/destinations` */
+                destination: {
+                    id: number;
+                    province: string;
+                    city: string;
+                    district: string;
+                    subdistrict: string | null;
+                    postalCode: string;
+                };
+                /** @description `courier` of the rate picked from `POST /api/v1/shipping/rates` */
+                courier: string;
+                /** @description `service` of that rate */
+                service: string;
+            } | null;
+            /**
+             * Format: uri
+             * @description The store page the payment page sends the customer back to; `order` and `token` are added
+             */
+            returnUrl: string;
+        };
+        CheckoutResult: {
+            /** @description Also the invoice number, e.g. INV-20261210-0001 */
+            orderNumber: string;
+            /** @description For `GET /api/v1/orders/status/{token}`; also added to the return URL as `token` */
+            statusToken: string;
+            /** @enum {string} */
+            status: "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "completed" | "cancelled" | "refunded";
+            /** @description Whole rupiah, shipping included */
+            total: number;
+            /** @description The payment page to send the customer to; null only while a repeat is placed */
+            checkoutUrl: string | null;
+            /**
+             * Format: date-time
+             * @description When the payment and the held stock expire
+             */
+            expiresAt: string | null;
         };
         AdminCategory: {
             /** Format: uuid */
@@ -3626,6 +4978,67 @@ export interface components {
             hasPhysical: boolean;
             /** @description Some lines, none with an issue */
             canCheckout: boolean;
+        };
+        CreateAddressRequest: {
+            recipient: string;
+            /** @description E.164, e.g. +6281234567890 */
+            phone: string;
+            /** @description Street, number, RT/RW and other details */
+            line: string;
+            /** @description The destination picked from `GET /api/v1/shipping/destinations` */
+            destination: {
+                id: number;
+                province: string;
+                city: string;
+                district: string;
+                subdistrict: string | null;
+                postalCode: string;
+            };
+            /**
+             * @description Make it the default; the first address saved always is
+             * @default false
+             */
+            isDefault: boolean;
+        };
+        UpdateAddressRequest: {
+            recipient?: string;
+            /** @description E.164, e.g. +6281234567890 */
+            phone?: string;
+            /** @description Street, number, RT/RW and other details */
+            line?: string;
+            /** @description The destination picked from `GET /api/v1/shipping/destinations` */
+            destination?: {
+                id: number;
+                province: string;
+                city: string;
+                district: string;
+                subdistrict: string | null;
+                postalCode: string;
+            };
+            /**
+             * @description Make it the default; to change the default, set another one
+             * @enum {boolean}
+             */
+            isDefault?: true;
+        };
+        Address: {
+            /** Format: uuid */
+            id: string;
+            recipient: string;
+            phone: string;
+            line: string;
+            /** @description Ready to send as `shipping.destination` at checkout */
+            destination: {
+                id: number;
+                province: string;
+                city: string;
+                district: string;
+                subdistrict: string | null;
+                postalCode: string;
+            };
+            isDefault: boolean;
+            /** Format: date-time */
+            createdAt: string;
         };
     };
     responses: never;
