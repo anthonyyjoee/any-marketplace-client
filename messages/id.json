@@ -905,6 +905,7 @@
       "total": "Total",
       "shipping": "Pengiriman",
       "courier": "Kurir: {courier} {service}",
+      "courierFlat": "Kurir: Tarif flat",
       "trackingNo": "Nomor resi: {trackingNo}",
       "track": "Lacak paket",
       "invoice": "Unduh invoice (PDF)",
