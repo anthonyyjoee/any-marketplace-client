@@ -6,12 +6,14 @@ import type { Profile } from '@/features/checkout';
 import { renderWithProviders } from '@/test/render';
 import { chooseOption } from '@/test/select';
 
-import { updateProfile } from '../account.api';
+import { fetchAccountExport, updateProfile } from '../account.api';
+import { saveFile } from '../save-file';
 import { ProfileSettings } from './ProfileSettings';
 
 const fetchProfile = vi.hoisted(() => vi.fn());
 
-vi.mock('../account.api', () => ({ updateProfile: vi.fn() }));
+vi.mock('../account.api', () => ({ updateProfile: vi.fn(), fetchAccountExport: vi.fn() }));
+vi.mock('../save-file', () => ({ saveFile: vi.fn() }));
 vi.mock('@/features/checkout/checkout.api', () => ({ fetchProfile }));
 
 const profile: Profile = {
@@ -27,6 +29,8 @@ const profile: Profile = {
 beforeEach(() => {
   fetchProfile.mockReset().mockResolvedValue(profile);
   vi.mocked(updateProfile).mockReset();
+  vi.mocked(fetchAccountExport).mockReset();
+  vi.mocked(saveFile).mockReset();
 });
 
 describe('ProfileSettings', () => {
@@ -51,7 +55,35 @@ describe('ProfileSettings', () => {
     });
   });
 
-  it('writes the data requests as emails from the account', async () => {
+  it('downloads the account data as a JSON file named by the Jakarta date', async () => {
+    vi.mocked(fetchAccountExport).mockResolvedValue({
+      exportedAt: '2026-12-10T18:30:00.000Z',
+      profile,
+      consent: { acceptedAt: null },
+      addresses: [],
+      orders: [],
+    });
+    renderWithProviders(<ProfileSettings />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Download my data' }));
+
+    await vi.waitFor(() => expect(saveFile).toHaveBeenCalledOnce());
+    const [blob, filename] = vi.mocked(saveFile).mock.calls[0] ?? [];
+    expect(filename).toBe('account-data-2026-12-11.json');
+    expect(JSON.parse(await (blob as Blob).text())).toMatchObject({ profile: { id: 'u1' } });
+  });
+
+  it('shows why the download failed', async () => {
+    vi.mocked(fetchAccountExport).mockRejectedValue(new TypeError('Failed to fetch'));
+    renderWithProviders(<ProfileSettings />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Download my data' }));
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(saveFile).not.toHaveBeenCalled();
+  });
+
+  it('writes the deletion request as an email from the account', async () => {
     renderWithProviders(<ProfileSettings />);
 
     const link = await screen.findByRole('link', { name: 'Request account deletion' });

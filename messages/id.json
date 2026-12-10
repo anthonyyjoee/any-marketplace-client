@@ -1442,14 +1442,13 @@
       "saved": "Data diri Anda tersimpan.",
       "data": {
         "title": "Data Anda",
-        "intro": "Sesuai UU Pelindungan Data Pribadi, Anda bisa meminta salinan data pribadi yang kami simpan, atau meminta akun dan data Anda dihapus.",
-        "export": "Minta salinan data saya",
+        "intro": "Sesuai UU Pelindungan Data Pribadi, Anda bisa mendapatkan salinan data pribadi yang kami simpan, atau meminta akun dan data Anda dihapus.",
+        "export": "Unduh data saya",
+        "exporting": "Menyiapkan data Anda…",
         "delete": "Minta hapus akun",
-        "exportSubject": "Permintaan salinan data",
-        "exportBody": "Halo, mohon kirimkan salinan data pribadi yang tersimpan untuk akun {email}.",
         "deleteSubject": "Permintaan hapus akun",
         "deleteBody": "Halo, mohon hapus akun {email} beserta data pribadinya.",
-        "note": "Setiap tombol membuka email ke kami; kirim dari alamat email akun Anda agar kami tahu itu benar Anda. Pesanan yang wajib kami simpan menurut hukum tetap disimpan, sebisa mungkin tanpa data diri Anda."
+        "note": "Unduhan berupa file JSON berisi profil, alamat tersimpan, dan pesanan Anda. Tombol hapus membuka email ke kami; kirim dari alamat email akun Anda agar kami tahu itu benar Anda. Pesanan yang wajib kami simpan menurut hukum tetap disimpan, sebisa mungkin tanpa data diri Anda."
       }
     }
   },

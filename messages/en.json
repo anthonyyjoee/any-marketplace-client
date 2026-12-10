@@ -1442,14 +1442,13 @@
       "saved": "Your details are saved.",
       "data": {
         "title": "Your data",
-        "intro": "Under Indonesia’s Personal Data Protection Law you can ask for a copy of the data we hold about you, or for your account and data to be deleted.",
-        "export": "Request a copy of my data",
+        "intro": "Under Indonesia’s Personal Data Protection Law you can get a copy of the data we hold about you, or have your account and data deleted.",
+        "export": "Download my data",
+        "exporting": "Preparing your data…",
         "delete": "Request account deletion",
-        "exportSubject": "Data copy request",
-        "exportBody": "Hello, please send me a copy of the personal data you hold for the account {email}.",
         "deleteSubject": "Account deletion request",
         "deleteBody": "Hello, please delete the account {email} and its personal data.",
-        "note": "Each button opens an email to us; send it from your account’s address so we know it’s you. Orders we must keep by law stay, without your details where possible."
+        "note": "The download is a JSON file with your profile, saved addresses and orders. The deletion button opens an email to us; send it from your account’s address so we know it’s you. Orders we must keep by law stay, without your details where possible."
       }
     }
   },
