@@ -35,11 +35,11 @@ describe('LanguageSwitcher', () => {
   it('links to the current page in every language', () => {
     renderSwitcher();
 
-    expect(screen.getByRole('link', { name: 'Bahasa Indonesia' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'id Bahasa Indonesia' })).toHaveAttribute(
       'href',
       '/id/products/kopi-gayo',
     );
-    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'en English' })).toHaveAttribute(
       'href',
       '/en/products/kopi-gayo',
     );
@@ -48,8 +48,11 @@ describe('LanguageSwitcher', () => {
   it('marks the current language', () => {
     renderSwitcher();
 
-    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('aria-current', 'true');
-    expect(screen.getByRole('link', { name: 'Bahasa Indonesia' })).not.toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'en English' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByRole('link', { name: 'id Bahasa Indonesia' })).not.toHaveAttribute(
       'aria-current',
     );
   });

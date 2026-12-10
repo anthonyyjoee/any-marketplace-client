@@ -24,7 +24,6 @@ export function AdminLanguageSwitcher() {
             name="locale"
             value={locale}
             lang={locale}
-            aria-label={t(locale)}
             aria-pressed={isCurrent}
             className={cn(
               'rounded-md px-2 py-1 text-sm font-medium uppercase transition-colors duration-fast',
@@ -34,6 +33,8 @@ export function AdminLanguageSwitcher() {
             )}
           >
             {locale}
+            {/* The visible code starts the name, as WCAG 2.5.3 asks, then the full one. */}{' '}
+            <span className="sr-only">{t(locale)}</span>
           </button>
         );
       })}

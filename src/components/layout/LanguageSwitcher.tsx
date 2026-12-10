@@ -32,7 +32,6 @@ export function LanguageSwitcher() {
                 hrefLang={locale}
                 lang={locale}
                 aria-current={isCurrent ? 'true' : undefined}
-                aria-label={t(locale)}
                 className={cn(
                   'rounded-md px-2 py-1 text-sm font-medium uppercase transition-colors duration-fast',
                   isCurrent
@@ -41,6 +40,8 @@ export function LanguageSwitcher() {
                 )}
               >
                 {locale}
+                {/* The visible code starts the name, as WCAG 2.5.3 asks, then the full one. */}{' '}
+                <span className="sr-only">{t(locale)}</span>
               </Link>
             </li>
           );
