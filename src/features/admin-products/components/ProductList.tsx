@@ -92,7 +92,7 @@ export function ProductList() {
           </Button>
         }
       />
-      <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
+      <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end">
         <SearchBox
           label={t('search')}
           defaultValue={search}

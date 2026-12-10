@@ -48,7 +48,7 @@ export function AuditLogList() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={t('title')} description={t('description')} />
-      <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
+      <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end">
         <FilterSelect
           id="audit-entity"
           label={t('filters.entity')}
