@@ -13,6 +13,7 @@ import { shippingQueryKeys } from '../checkout.constants';
 import type { CheckoutStep } from '../checkout.constants';
 import { contactDefaults, shippingDefaults } from '../checkout.defaults';
 import type { CheckoutContact, ShippingChoice } from '../checkout.types';
+import { useRateName } from '../hooks/useRateName';
 import { CheckoutSummary } from './CheckoutSummary';
 import { ContactForm } from './ContactForm';
 import { PlaceOrder } from './PlaceOrder';
@@ -119,6 +120,7 @@ export function CheckoutSteps({ cart, profile }: CheckoutStepsProps) {
 
 function ShippingSummary({ choice }: { choice: ShippingChoice }) {
   const { shipping, place, rate } = choice;
+  const rateName = useRateName();
   return (
     <div className="flex flex-col gap-1">
       <p>
@@ -127,7 +129,7 @@ function ShippingSummary({ choice }: { choice: ShippingChoice }) {
       <p>{shipping.line}</p>
       <p>{place.label}</p>
       <p>
-        {rate.courierName} {rate.service} · {formatRupiah(rate.cost)}
+        {rateName(rate)} · {formatRupiah(rate.cost)}
       </p>
     </div>
   );

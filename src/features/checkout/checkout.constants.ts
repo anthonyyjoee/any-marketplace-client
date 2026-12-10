@@ -11,6 +11,9 @@ export type CheckoutStep = (typeof CHECKOUT_STEPS)[number];
 
 export const LINE_MAX_LENGTH = 300;
 
+/** The courier code of the store's flat rate, charged when live courier prices are unavailable. */
+export const FLAT_RATE_COURIER = 'flat';
+
 /** The search needs this many characters (the API's minimum too). */
 export const DESTINATION_MIN_QUERY = 3;
 /** Wait for a pause in typing before searching: every search spends the courier API's quota. */

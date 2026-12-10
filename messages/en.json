@@ -792,6 +792,7 @@
       "ratesLoading": "Getting shipping prices…",
       "noRates": "No shipping service reaches this area. Contact us and we’ll arrange delivery.",
       "flatRate": "Live courier prices aren’t available right now, so a flat rate applies.",
+      "flatRateName": "Flat rate",
       "etd": "Arrives in about {etd}",
       "retry": "Try again",
       "continue": "Continue"
