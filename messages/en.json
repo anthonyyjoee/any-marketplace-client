@@ -775,11 +775,33 @@
       "phoneHint": "For the courier, e.g. 0812-3456-7890.",
       "continue": "Continue"
     },
+    "shipping": {
+      "recipient": "Recipient name",
+      "phone": "Recipient phone",
+      "destination": "Area",
+      "destinationHint": "Type your kelurahan, kecamatan or postal code (at least 3 characters), then pick it from the list.",
+      "searching": "Searching…",
+      "noDestinations": "No matching places. Try your postal code.",
+      "destinationResults": "Matching places",
+      "changeDestination": "Change",
+      "line": "Street address",
+      "lineHint": "Street, house number, RT/RW and anything that helps the courier find you.",
+      "rates": "Shipping service",
+      "ratesPickArea": "Pick your area to see the shipping services.",
+      "ratesLoading": "Getting shipping prices…",
+      "noRates": "No shipping service reaches this area. Contact us and we’ll arrange delivery.",
+      "flatRate": "Live courier prices aren’t available right now, so a flat rate applies.",
+      "etd": "Arrives in about {etd}",
+      "retry": "Try again",
+      "continue": "Continue"
+    },
     "validation": {
       "required": "This field is required.",
       "tooLong": "This is too long.",
       "email": "Enter a valid email address.",
-      "phone": "Enter an Indonesian phone number, e.g. 0812-3456-7890."
+      "phone": "Enter an Indonesian phone number, e.g. 0812-3456-7890.",
+      "destination": "Pick your area from the list.",
+      "rate": "Choose a shipping service."
     },
     "summary": {
       "title": "Order summary",
