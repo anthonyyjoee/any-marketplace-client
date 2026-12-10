@@ -1,18 +1,38 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Profile } from '@/features/checkout';
+import { ApiError } from '@/lib/api/api-error';
 import { renderWithProviders } from '@/test/render';
 import { chooseOption } from '@/test/select';
 
-import { fetchAccountExport, updateProfile } from '../account.api';
+import { deleteAccount, fetchAccountExport, updateProfile } from '../account.api';
 import { saveFile } from '../save-file';
 import { ProfileSettings } from './ProfileSettings';
 
 const fetchProfile = vi.hoisted(() => vi.fn());
 
-vi.mock('../account.api', () => ({ updateProfile: vi.fn(), fetchAccountExport: vi.fn() }));
+const signOut = vi.hoisted(() => vi.fn());
+const router = vi.hoisted(() => ({ replace: vi.fn(), refresh: vi.fn() }));
+
+vi.mock('../account.api', () => ({
+  updateProfile: vi.fn(),
+  fetchAccountExport: vi.fn(),
+  deleteAccount: vi.fn(),
+}));
+vi.mock('@/lib/supabase/browser', () => ({
+  getSupabaseBrowserClient: () => ({ auth: { signOut } }),
+}));
+vi.mock('@/i18n/navigation', () => ({
+  Link: ({ href, children, ...props }: { href: string; children: ReactNode }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+  useRouter: () => router,
+}));
 vi.mock('../save-file', () => ({ saveFile: vi.fn() }));
 vi.mock('@/features/checkout/checkout.api', () => ({ fetchProfile }));
 
@@ -31,6 +51,9 @@ beforeEach(() => {
   vi.mocked(updateProfile).mockReset();
   vi.mocked(fetchAccountExport).mockReset();
   vi.mocked(saveFile).mockReset();
+  vi.mocked(deleteAccount).mockReset();
+  signOut.mockReset().mockResolvedValue({ error: null });
+  router.replace.mockReset();
 });
 
 describe('ProfileSettings', () => {
@@ -83,13 +106,39 @@ describe('ProfileSettings', () => {
     expect(saveFile).not.toHaveBeenCalled();
   });
 
-  it('writes the deletion request as an email from the account', async () => {
+  it('deletes the account after confirming, signs out and leaves', async () => {
+    vi.mocked(deleteAccount).mockResolvedValue();
     renderWithProviders(<ProfileSettings />);
 
-    const link = await screen.findByRole('link', { name: 'Request account deletion' });
-    const href = new URL(link.getAttribute('href') ?? '');
-    expect(href.protocol).toBe('mailto:');
-    expect(href.searchParams.get('subject')).toBe('Account deletion request');
-    expect(href.searchParams.get('body')).toContain('siti@example.com');
+    await userEvent.click(await screen.findByRole('button', { name: 'Delete my account' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Delete your account?' });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Delete my account' }));
+
+    expect(await screen.findByText('Your account is deleted')).toBeInTheDocument();
+    expect(signOut).toHaveBeenCalledOnce();
+    await userEvent.click(screen.getByRole('button', { name: 'Go to the home page' }));
+    expect(router.replace).toHaveBeenCalledWith('/');
+  });
+
+  it('explains that an order in progress blocks deletion', async () => {
+    vi.mocked(deleteAccount).mockRejectedValue(
+      new ApiError(409, { error: { code: 'ACCOUNT_HAS_OPEN_ORDERS', message: 'Open order' } }),
+    );
+    renderWithProviders(<ProfileSettings />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Delete my account' }));
+    const dialog = await screen.findByRole('dialog');
+    const confirm = within(dialog).getByRole('button', { name: 'Delete my account' });
+    await userEvent.click(confirm);
+
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(
+      'You still have an order in progress',
+    );
+    expect(within(dialog).getByRole('link', { name: 'See my orders' })).toHaveAttribute(
+      'href',
+      '/account/orders',
+    );
+    expect(confirm).toBeDisabled();
+    expect(signOut).not.toHaveBeenCalled();
   });
 });

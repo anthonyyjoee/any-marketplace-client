@@ -4,26 +4,16 @@ import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
-import { brand } from '@/config/brand';
 import { errorMessageKey } from '@/lib/api/error-messages';
 
 import { useDownloadMyData } from '../hooks/useAccountData';
+import { DeleteAccountDialog } from './DeleteAccountDialog';
 
-/** An email to the store, written for the customer to send. */
-function mailto(subject: string, body: string): string {
-  const query = new URLSearchParams({ subject, body }).toString().replaceAll('+', '%20');
-  return `mailto:${brand.contact.email}?${query}`;
-}
-
-/**
- * The customer's rights over their data (UU PDP): a copy of it, downloaded here, or its deletion,
- * asked for by email from the account's address so the store can check who is asking.
- */
-export function DataRequests({ email }: { email: string | null }) {
+/** The customer's rights over their data (UU PDP): download a copy of it, or delete the account. */
+export function DataRequests() {
   const t = useTranslations('account.settings.data');
   const messages = useTranslations();
   const download = useDownloadMyData();
-  const account = email ?? '';
   return (
     <section aria-labelledby="data-heading" className="flex max-w-xl flex-col gap-3">
       <h2 id="data-heading" className="text-lg">
@@ -35,11 +25,7 @@ export function DataRequests({ email }: { email: string | null }) {
         <Button variant="outline" disabled={download.isPending} onClick={() => download.mutate()}>
           {download.isPending ? t('exporting') : t('export')}
         </Button>
-        <Button asChild variant="outline">
-          <a href={mailto(t('deleteSubject'), t('deleteBody', { email: account }))}>
-            {t('delete')}
-          </a>
-        </Button>
+        <DeleteAccountDialog />
       </div>
       <p className="text-sm text-muted-foreground">{t('note')}</p>
     </section>

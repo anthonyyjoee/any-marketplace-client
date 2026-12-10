@@ -1445,10 +1445,24 @@
         "intro": "Sesuai UU Pelindungan Data Pribadi, Anda bisa mendapatkan salinan data pribadi yang kami simpan, atau meminta akun dan data Anda dihapus.",
         "export": "Unduh data saya",
         "exporting": "Menyiapkan data Anda…",
-        "delete": "Minta hapus akun",
-        "deleteSubject": "Permintaan hapus akun",
-        "deleteBody": "Halo, mohon hapus akun {email} beserta data pribadinya.",
-        "note": "Unduhan berupa file JSON berisi profil, alamat tersimpan, dan pesanan Anda. Tombol hapus membuka email ke kami; kirim dari alamat email akun Anda agar kami tahu itu benar Anda. Pesanan yang wajib kami simpan menurut hukum tetap disimpan, sebisa mungkin tanpa data diri Anda."
+        "delete": "Hapus akun saya",
+        "note": "Unduhan berupa file JSON berisi profil, alamat tersimpan, dan pesanan Anda.",
+        "deleteDialog": {
+          "title": "Hapus akun Anda?",
+          "description": "Tindakan ini tidak bisa dibatalkan.",
+          "removed": "Akun masuk, profil, alamat tersimpan, dan keranjang Anda dihapus.",
+          "library": "Pustaka digital Anda ikut hilang, jadi unduh file dan kunci lisensi Anda terlebih dahulu.",
+          "kept": "Catatan pesanan tetap disimpan karena diwajibkan hukum, tetapi tidak lagi terhubung dengan Anda.",
+          "openOrders": "Pesanan yang masih berjalan (belum dibayar, sedang disiapkan, dikirim, atau sudah diterima) harus selesai dulu.",
+          "seeOrders": "Lihat pesanan saya",
+          "cancel": "Batal",
+          "confirm": "Hapus akun saya",
+          "deleting": "Menghapus…",
+          "close": "Tutup",
+          "doneTitle": "Akun Anda sudah dihapus",
+          "doneBody": "Anda sudah keluar. Terima kasih sudah berbelanja di toko kami.",
+          "home": "Ke halaman utama"
+        }
       }
     }
   },
