@@ -4,9 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getAdminAccess } from './access';
 
 const getServerAccessToken = vi.hoisted(() => vi.fn<() => Promise<string | undefined>>());
+const needsSecondFactor = vi.hoisted(() => vi.fn<(token: string) => Promise<boolean>>());
 
 vi.mock('server-only', () => ({}));
-vi.mock('@/lib/supabase/server', () => ({ getServerAccessToken }));
+vi.mock('@/lib/supabase/server', () => ({ getServerAccessToken, needsSecondFactor }));
 
 const profile = {
   id: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
@@ -26,6 +27,7 @@ function stubMe(response: Response) {
 
 beforeEach(() => {
   getServerAccessToken.mockResolvedValue('token-123');
+  needsSecondFactor.mockResolvedValue(false);
 });
 
 afterEach(() => {
@@ -48,6 +50,13 @@ describe('getAdminAccess', () => {
     const [request] = fetch.mock.calls[0] ?? [];
     expect(request?.url).toMatch(/\/api\/v1\/me$/);
     expect(request?.headers.get('authorization')).toBe('Bearer token-123');
+  });
+
+  it('asks admins with an authenticator app for its code first', async () => {
+    needsSecondFactor.mockResolvedValue(true);
+    stubMe(Response.json({ data: profile }));
+    await expect(getAdminAccess()).resolves.toEqual({ status: 'mfa' });
+    expect(needsSecondFactor).toHaveBeenCalledWith('token-123');
   });
 
   it('turns signed-in customers away', async () => {

@@ -24,7 +24,7 @@
     "VALIDATION_ERROR": "Ada data yang tidak valid. Periksa kolom yang ditandai.",
     "UNAUTHENTICATED": "Silakan masuk untuk melanjutkan.",
     "FORBIDDEN": "Anda tidak memiliki akses ke halaman ini.",
-    "MFA_REQUIRED": "Masukkan kode dari aplikasi autentikator Anda untuk melanjutkan.",
+    "MFA_REQUIRED": "Ini memerlukan masuk dua langkah. Atur aplikasi autentikator untuk melanjutkan.",
     "NOT_FOUND": "Data yang Anda cari tidak ditemukan.",
     "PAYLOAD_TOO_LARGE": "Data yang dikirim terlalu besar.",
     "UNSUPPORTED_MEDIA_TYPE": "Jenis file ini tidak didukung. Unggah gambar JPEG, PNG, WebP, AVIF, atau HEIC.",
@@ -146,7 +146,8 @@
       "customers": "Pelanggan",
       "store": "Toko",
       "content": "Halaman utama",
-      "audit": "Log audit"
+      "audit": "Log audit",
+      "security": "Keamanan"
     },
     "shell": {
       "skipToContent": "Langsung ke konten",
@@ -971,6 +972,50 @@
         "change": "Perubahan",
         "actor": "Oleh",
         "empty": "Tidak ada perubahan yang cocok dengan filter ini."
+      }
+    },
+    "security": {
+      "metaTitle": "Keamanan",
+      "title": "Keamanan",
+      "description": "Cara Anda masuk ke admin.",
+      "loading": "Memuat…",
+      "twoFactor": {
+        "title": "Masuk dua langkah",
+        "off": "Nonaktif. Aktifkan agar setelah kata sandi diminta kode dari aplikasi autentikator (seperti Google Authenticator atau 1Password), sehingga kata sandi yang bocor saja tidak bisa membuka admin.",
+        "on": "Aktif sejak {date}. Saat masuk, setelah kata sandi Anda diminta kode dari aplikasi autentikator.",
+        "turnOn": "Atur masuk dua langkah",
+        "starting": "Memulai…",
+        "steps": {
+          "install": "Buka aplikasi autentikator di ponsel Anda, seperti Google Authenticator atau 1Password.",
+          "scan": "Pindai kode QR, atau ketik kunci di bawah ke aplikasi.",
+          "code": "Masukkan kode enam digit yang ditampilkan aplikasi."
+        },
+        "qrAlt": "Kode QR untuk menambahkan toko ke aplikasi autentikator",
+        "secret": "Kunci:",
+        "confirm": "Aktifkan",
+        "turnOff": "Nonaktifkan masuk dua langkah",
+        "turningOff": "Menonaktifkan…",
+        "turnOffDialog": {
+          "title": "Nonaktifkan masuk dua langkah?",
+          "description": "Saat masuk hanya akan diminta kata sandi. Jika server mewajibkan masuk dua langkah, admin tidak bisa dipakai sampai Anda mengaturnya lagi."
+        }
+      },
+      "code": {
+        "label": "Kode",
+        "hint": "Enam digit dari aplikasi autentikator Anda.",
+        "invalid": "Masukkan enam digit dari aplikasi autentikator Anda.",
+        "checking": "Memeriksa…"
+      },
+      "verify": {
+        "metaTitle": "Masukkan kode",
+        "title": "Masukkan kode",
+        "description": "Buka aplikasi autentikator Anda dan masukkan kode yang ditampilkan untuk toko ini.",
+        "submit": "Lanjutkan"
+      },
+      "errors": {
+        "codeInvalid": "Kode salah atau sudah kedaluwarsa. Masukkan kode yang ditampilkan aplikasi sekarang.",
+        "notEnabled": "Aplikasi autentikator belum diaktifkan untuk login toko ini.",
+        "generic": "Terjadi kesalahan. Coba lagi."
       }
     }
   },

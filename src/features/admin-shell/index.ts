@@ -12,6 +12,7 @@ export type { FilterOption } from './components/FilterSelect';
 export { LocalizedField } from './components/LocalizedField';
 export { PageHeader } from './components/PageHeader';
 export { SearchBox } from './components/SearchBox';
+export { SignOutButton } from './components/SignOutButton';
 export { TablePagination } from './components/TablePagination';
 export {
   optionalText,

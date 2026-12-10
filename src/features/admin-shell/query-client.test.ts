@@ -12,7 +12,7 @@ function apiError(status: number, code: string): ApiError {
 describe('createAdminQueryClient', () => {
   it('reports an ended session from a query or a mutation', async () => {
     const onUnauthenticated = vi.fn();
-    const client = createAdminQueryClient({ onUnauthenticated });
+    const client = createAdminQueryClient({ onUnauthenticated, onMfaRequired: vi.fn() });
     const expired = () => Promise.reject(apiError(401, 'UNAUTHENTICATED'));
 
     await expect(client.fetchQuery({ queryKey: ['list'], queryFn: expired })).rejects.toThrow();
@@ -21,14 +21,26 @@ describe('createAdminQueryClient', () => {
     expect(onUnauthenticated).toHaveBeenCalledTimes(2);
   });
 
+  it('reports an API that wants two-step sign-in', async () => {
+    const onMfaRequired = vi.fn();
+    const client = createAdminQueryClient({ onUnauthenticated: vi.fn(), onMfaRequired });
+    const needsMfa = () => Promise.reject(apiError(403, 'MFA_REQUIRED'));
+
+    await expect(client.fetchQuery({ queryKey: ['list'], queryFn: needsMfa })).rejects.toThrow();
+
+    expect(onMfaRequired).toHaveBeenCalledOnce();
+  });
+
   it('ignores other failures', async () => {
     const onUnauthenticated = vi.fn();
-    const client = createAdminQueryClient({ onUnauthenticated });
+    const onMfaRequired = vi.fn();
+    const client = createAdminQueryClient({ onUnauthenticated, onMfaRequired });
     const forbidden = () => Promise.reject(apiError(403, 'FORBIDDEN'));
 
     await expect(client.fetchQuery({ queryKey: ['list'], queryFn: forbidden })).rejects.toThrow();
 
     expect(onUnauthenticated).not.toHaveBeenCalled();
+    expect(onMfaRequired).not.toHaveBeenCalled();
   });
 });
 

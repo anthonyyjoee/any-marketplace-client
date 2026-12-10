@@ -4,6 +4,7 @@ import {
   History,
   LayoutDashboard,
   Package,
+  ShieldCheck,
   ShoppingBag,
   Store,
   Truck,
@@ -19,6 +20,7 @@ import {
   ADMIN_HOME,
   ADMIN_ORDERS,
   ADMIN_PRODUCTS,
+  ADMIN_SECURITY,
   ADMIN_SHIPPING_SETTINGS,
   ADMIN_STORE_SETTINGS,
 } from '@/config/admin';
@@ -35,6 +37,7 @@ export type AdminNavItem = {
     | 'content'
     | 'store'
     | 'shipping'
+    | 'security'
     | 'audit';
   icon: LucideIcon;
 };
@@ -49,6 +52,7 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
   { href: ADMIN_CONTENT, labelKey: 'content', icon: FileText },
   { href: ADMIN_STORE_SETTINGS, labelKey: 'store', icon: Store },
   { href: ADMIN_SHIPPING_SETTINGS, labelKey: 'shipping', icon: Truck },
+  { href: ADMIN_SECURITY, labelKey: 'security', icon: ShieldCheck },
   { href: ADMIN_AUDIT_LOGS, labelKey: 'audit', icon: History },
 ];
 
