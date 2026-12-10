@@ -27,6 +27,7 @@ export const routing = defineRouting({
     '/account/orders': '/account/orders',
     '/account/orders/[number]': '/account/orders/[number]',
     '/account/addresses': '/account/addresses',
+    '/account/library': '/account/library',
   },
 });
 

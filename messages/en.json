@@ -860,7 +860,8 @@
       "label": "Account",
       "orders": "Orders",
       "signOut": "Sign out",
-      "addresses": "Addresses"
+      "addresses": "Addresses",
+      "library": "Digital library"
     },
     "status": {
       "pending_payment": "Awaiting payment",
@@ -878,11 +879,7 @@
       "empty": "You haven’t ordered anything yet.",
       "browse": "Browse products",
       "listLabel": "Your orders",
-      "items": "{name} · {count, plural, one {# item} other {# items}}",
-      "pagination": "Pages",
-      "previous": "Previous",
-      "next": "Next",
-      "pageOf": "Page {page} of {total}"
+      "items": "{name} · {count, plural, one {# item} other {# items}}"
     },
     "order": {
       "title": "Order {number}",
@@ -930,6 +927,27 @@
       "save": "Save",
       "saving": "Saving…",
       "close": "Close"
+    },
+    "pager": {
+      "label": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}"
+    },
+    "library": {
+      "title": "Digital library",
+      "description": "Your downloads and license keys.",
+      "empty": "You haven’t bought any digital products yet.",
+      "browse": "Browse products",
+      "listLabel": "Your digital products",
+      "bought": "Bought {date} · order {number}",
+      "downloadsLeft": "{left} of {max} downloads left",
+      "download": "Download {filename}",
+      "noDownloadsLeft": "You’ve used every download. Contact us if you need the file again.",
+      "keys": "{count, plural, one {License key} other {License keys}}",
+      "copy": "Copy",
+      "copied": "Copied",
+      "missingKeys": "Still to come: {count, plural, one {# key} other {# keys}}, because the store ran out. We’ll send them as soon as we can."
     }
   }
 }

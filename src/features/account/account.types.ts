@@ -7,3 +7,4 @@ export type PageMeta = components['schemas']['PageMeta'];
 export type Address = components['schemas']['Address'];
 export type CreateAddressRequest = components['schemas']['CreateAddressRequest'];
 export type UpdateAddressRequest = components['schemas']['UpdateAddressRequest'];
+export type LibraryItem = components['schemas']['LibraryItem'];
