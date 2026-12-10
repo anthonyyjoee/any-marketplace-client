@@ -127,7 +127,8 @@
       "label": "Admin menu",
       "home": "Home",
       "categories": "Categories",
-      "products": "Products"
+      "products": "Products",
+      "shipping": "Shipping"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -156,7 +157,9 @@
         "compareAtTooLow": "The compare-at price must be higher than the price.",
         "skuFormat": "Use letters, digits, dots, dashes or underscores, e.g. GAYO-250.",
         "positive": "Must be more than 0.",
-        "duplicate": "This value is already in the option."
+        "duplicate": "This value is already in the option.",
+        "atLeastOne": "Choose at least one.",
+        "tooMany": "Choose at most {max}."
       },
       "languages": "Language of {field}",
       "languageHasError": "(has an error)"
@@ -462,6 +465,34 @@
         "confirm": "Archive",
         "archiving": "Archiving…"
       }
+    },
+    "shippingSettings": {
+      "metaTitle": "Shipping settings",
+      "title": "Shipping",
+      "description": "Where parcels are sent from, the couriers offered at checkout, and the flat rates charged when courier prices aren’t available.",
+      "origin": {
+        "title": "Origin",
+        "description": "Where parcels are sent from. Courier prices are counted from here.",
+        "label": "Origin",
+        "hint": "Type the kelurahan, kecamatan or postal code you ship from (at least 3 characters), then pick it from the list.",
+        "missing": "No origin yet. Until you set one, checkout charges the flat rate."
+      },
+      "couriers": {
+        "title": "Couriers",
+        "description": "Offered at checkout, up to {max}. Customers choose from each courier’s services and prices.",
+        "label": "Couriers offered"
+      },
+      "flatRates": {
+        "title": "Flat rates",
+        "description": "Charged per order when courier prices aren’t available, by where the parcel goes.",
+        "hint": "In rupiah, e.g. 20000.",
+        "sameCity": "Same city",
+        "sameProvince": "Same province",
+        "elsewhere": "Elsewhere in Indonesia"
+      },
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved."
     }
   },
   "store": {

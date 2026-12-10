@@ -10,7 +10,17 @@ import { toFormErrors } from '@/lib/api/form-errors';
 
 /** Messages admin form schemas use, as keys under `admin.form.validation`. */
 export type AdminValidationKey =
-  'required' | 'tooLong' | 'slugFormat' | 'wholeNumber' | 'tooLarge' | 'compareAtTooLow';
+  | 'required'
+  | 'tooLong'
+  | 'slugFormat'
+  | 'wholeNumber'
+  | 'tooLarge'
+  | 'compareAtTooLow'
+  | 'atLeastOne'
+  | 'tooMany';
+
+/** A field's error, or the one on an array or object field itself (whose `type` may be unset). */
+type FieldMessage = Pick<FieldError, 'message'> & { type?: FieldError['type'] };
 
 /** Marks a field error that came from the API and is already translated. */
 const API_ERROR_TYPE = 'api';
@@ -18,8 +28,8 @@ const API_ERROR_TYPE = 'api';
 /** Translates one field's error: a zod key, or a message already translated from the API. */
 export function useFieldError() {
   const t = useTranslations('admin.form.validation');
-  /** `max` fills in `tooLong` and `tooLarge`. */
-  return (error: FieldError | undefined, max?: number): string | undefined => {
+  /** `max` fills in `tooLong` and `tooLarge`. An array field's own error counts, like `min(1)`. */
+  return (error: FieldMessage | undefined, max?: number): string | undefined => {
     if (!error?.message) return undefined;
     if (error.type === API_ERROR_TYPE) return error.message;
     return t(error.message as AdminValidationKey, { max: max ?? 0 });

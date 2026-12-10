@@ -15,13 +15,24 @@ import { useDestinations } from '../hooks/useShipping';
 
 type DestinationSearchProps = {
   id: string;
-  value: ShippingDestination | null;
+  /** The chosen place; only its label is shown. */
+  value: Pick<ShippingDestination, 'label'> | null;
   onChange: (destination: ShippingDestination | null) => void;
   error?: string;
+  /** Already translated; the customer's "Area" and its hint by default. */
+  label?: string;
+  hint?: string;
 };
 
 /** Finds the customer's area by kelurahan, kecamatan or postal code (CHK-2). */
-export function DestinationSearch({ id, value, onChange, error }: DestinationSearchProps) {
+export function DestinationSearch({
+  id,
+  value,
+  onChange,
+  error,
+  label,
+  hint,
+}: DestinationSearchProps) {
   const t = useTranslations('checkout.shipping');
   const messages = useTranslations();
   const [query, setQuery] = useState('');
@@ -34,7 +45,7 @@ export function DestinationSearch({ id, value, onChange, error }: DestinationSea
   if (value) {
     return (
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium">{t('destination')}</span>
+        <span className="text-sm font-medium">{label ?? t('destination')}</span>
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
           <span>{value.label}</span>
           <Button variant="outline" size="sm" onClick={() => onChange(null)}>
@@ -48,7 +59,7 @@ export function DestinationSearch({ id, value, onChange, error }: DestinationSea
   const isSearching = q.length >= DESTINATION_MIN_QUERY;
   return (
     <div className="flex flex-col gap-2">
-      <Label htmlFor={id}>{t('destination')}</Label>
+      <Label htmlFor={id}>{label ?? t('destination')}</Label>
       <Input
         id={id}
         type="search"
@@ -60,7 +71,7 @@ export function DestinationSearch({ id, value, onChange, error }: DestinationSea
         aria-controls={resultsId}
       />
       <p id={hintId} className="text-sm text-muted-foreground">
-        {t('destinationHint')}
+        {hint ?? t('destinationHint')}
       </p>
       {error ? (
         <p id={errorId} className="text-sm text-destructive">
