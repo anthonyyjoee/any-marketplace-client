@@ -1,6 +1,7 @@
 {
   "common": {
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "loading": "Loading…"
   },
   "notFound": {
     "title": "Page not found",
