@@ -6,6 +6,7 @@ const KNOWN_CODES: Record<ApiErrorCode, true> = {
   VALIDATION_ERROR: true,
   UNAUTHENTICATED: true,
   FORBIDDEN: true,
+  MFA_REQUIRED: true,
   NOT_FOUND: true,
   PAYLOAD_TOO_LARGE: true,
   UNSUPPORTED_MEDIA_TYPE: true,

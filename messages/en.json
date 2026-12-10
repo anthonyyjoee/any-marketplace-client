@@ -24,6 +24,7 @@
     "VALIDATION_ERROR": "Some of the details aren't valid. Check the highlighted fields.",
     "UNAUTHENTICATED": "Please sign in to continue.",
     "FORBIDDEN": "You don't have access to this.",
+    "MFA_REQUIRED": "Enter the code from your authenticator app to continue.",
     "NOT_FOUND": "We couldn't find what you were looking for.",
     "PAYLOAD_TOO_LARGE": "That's too much data to send at once.",
     "UNSUPPORTED_MEDIA_TYPE": "This file type isn't supported. Upload a JPEG, PNG, WebP, AVIF or HEIC image.",

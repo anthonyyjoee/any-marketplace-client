@@ -3046,6 +3046,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/products/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Archive several products
+         * @description Archives each product given, on its own: one that is missing or already archived is reported and the rest still go. The results follow the order of `ids`.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ArchiveProductsRequest"];
+                };
+            };
+            responses: {
+                /** @description What happened to each product */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["ArchiveProductsResult"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/products": {
         parameters: {
             query?: never;
@@ -3751,6 +3823,150 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{number}/items/{itemId}/downloads/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Give a file item its downloads back
+         * @description Sets the item’s used downloads back to zero (DIG-2), for a customer who lost the file or ran out, and records who did it. 404 when the item isn’t the order’s or has no downloads.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                    itemId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The order, with the item’s downloads reset */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminOrder"];
+                        };
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change several orders’ status
+         * @description Moves each order to processing, delivered or completed as its own change, with its own audit record. An order that is missing or whose status doesn’t allow it is reported as `not_found` or `invalid_transition` and the rest still go. Results follow the order of `numbers`.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ChangeOrdersStatusRequest"];
+                };
+            };
+            responses: {
+                /** @description What happened to each order */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["ChangeOrdersStatusResult"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -5439,7 +5655,7 @@ export interface paths {
                     entity?: "product_variant" | "order";
                     /** @description Changes to this one order or variant */
                     entityId?: string;
-                    action?: "price.update" | "stock.update" | "status.update" | "refund.create";
+                    action?: "price.update" | "stock.update" | "status.update" | "refund.create" | "download.reset";
                     /** @description Changes made by this admin */
                     actorId?: string;
                     /** @description Made on or after this day, in Jakarta time (YYYY-MM-DD) */
@@ -5509,7 +5725,7 @@ export interface components {
         Error: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION_ERROR" | "UNAUTHENTICATED" | "FORBIDDEN" | "NOT_FOUND" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "SLUG_TAKEN" | "CATEGORY_IN_USE" | "SKU_TAKEN" | "STOCK_CHANGED" | "OUT_OF_STOCK" | "INVALID_STATUS_TRANSITION" | "REFUND_NOT_SUPPORTED" | "PARTIAL_REFUND_NOT_SUPPORTED" | "REFUND_TOO_LARGE" | "CART_FULL" | "CART_EMPTY" | "CART_NOT_READY" | "CART_CHANGED" | "SHIPPING_RATE_CHANGED" | "IDEMPOTENCY_KEY_REUSED" | "CHECKOUT_IN_PROGRESS" | "DOWNLOAD_LIMIT_REACHED" | "ADDRESS_BOOK_FULL" | "ACCOUNT_HAS_OPEN_ORDERS" | "RATE_LIMITED" | "SHIPPING_PROVIDER_ERROR" | "PAYMENT_PROVIDER_ERROR" | "INTERNAL_ERROR";
+                code: "VALIDATION_ERROR" | "UNAUTHENTICATED" | "FORBIDDEN" | "MFA_REQUIRED" | "NOT_FOUND" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "SLUG_TAKEN" | "CATEGORY_IN_USE" | "SKU_TAKEN" | "STOCK_CHANGED" | "OUT_OF_STOCK" | "INVALID_STATUS_TRANSITION" | "REFUND_NOT_SUPPORTED" | "PARTIAL_REFUND_NOT_SUPPORTED" | "REFUND_TOO_LARGE" | "CART_FULL" | "CART_EMPTY" | "CART_NOT_READY" | "CART_CHANGED" | "SHIPPING_RATE_CHANGED" | "IDEMPOTENCY_KEY_REUSED" | "CHECKOUT_IN_PROGRESS" | "DOWNLOAD_LIMIT_REACHED" | "ADDRESS_BOOK_FULL" | "ACCOUNT_HAS_OPEN_ORDERS" | "RATE_LIMITED" | "SHIPPING_PROVIDER_ERROR" | "PAYMENT_PROVIDER_ERROR" | "INTERNAL_ERROR";
                 message: string;
                 details?: unknown;
             };
@@ -6117,6 +6333,18 @@ export interface components {
             /** @description Fewer than 10 left */
             low: boolean;
         };
+        ArchiveProductsRequest: {
+            /** @description Up to 50 product ids */
+            ids: string[];
+        };
+        ArchiveProductsResult: {
+            results: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                result: "archived" | "already_archived" | "not_found";
+            }[];
+        };
         StoreImage: {
             /**
              * Format: uri
@@ -6296,6 +6524,13 @@ export interface components {
                 total: number;
                 /** @description Per unit, as bought; null when digital */
                 weightG: number | null;
+                /** @description Downloads of a file item, once paid; null for anything else */
+                downloads: {
+                    used: number;
+                    max: number;
+                    /** Format: date-time */
+                    lastAt: string | null;
+                } | null;
             }[];
             /** @description Whole rupiah */
             subtotal: number;
@@ -6389,6 +6624,19 @@ export interface components {
         ChangeOrderStatusRequest: {
             /** @enum {string} */
             status: "processing" | "delivered" | "completed";
+        };
+        ChangeOrdersStatusRequest: {
+            /** @description Up to 50 order numbers */
+            numbers: string[];
+            /** @enum {string} */
+            status: "processing" | "delivered" | "completed";
+        };
+        ChangeOrdersStatusResult: {
+            results: {
+                number: string;
+                /** @enum {string} */
+                result: "changed" | "not_found" | "invalid_transition";
+            }[];
         };
         ShipOrderRequest: {
             /** @description The courier’s tracking number (resi) */
