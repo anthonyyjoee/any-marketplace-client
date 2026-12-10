@@ -54,6 +54,19 @@ describe('OrderHistory', () => {
     expect(fetchMyOrders).toHaveBeenCalledWith('en', 1);
   });
 
+  it('offers to pay an unpaid order from the list', async () => {
+    vi.mocked(fetchMyOrders).mockResolvedValue({
+      data: [orderListItem({ status: 'pending_payment' })],
+      meta,
+    });
+    renderWithProviders(<OrderHistory page={1} />);
+
+    expect(await screen.findByRole('link', { name: 'Pay now INV-20261210-0001' })).toHaveAttribute(
+      'href',
+      '/en/account/orders/INV-20261210-0001',
+    );
+  });
+
   it('pages through a long history', async () => {
     vi.mocked(fetchMyOrders).mockResolvedValue({
       data: [orderListItem()],
@@ -102,7 +115,8 @@ describe('OrderDetail', () => {
     expect(saveFile).toHaveBeenCalledWith(pdf, 'INV-20261210-0001.pdf');
   });
 
-  it('offers the payment page of an unpaid order and no invoice', async () => {
+  it('offers the payment page of an unpaid order with the time left, and no invoice', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date('2026-12-10T03:05:30.000Z') });
     vi.mocked(fetchMyOrder).mockResolvedValue(
       customerOrder({
         status: 'pending_payment',
@@ -122,7 +136,34 @@ describe('OrderDetail', () => {
       'href',
       'https://checkout.xendit.co/web/inv-1',
     );
+    expect(screen.getByText(/^25 minutes left to pay/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /invoice/ })).not.toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it('drops the payment button once the time to pay is over', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date('2026-12-10T03:29:30.000Z') });
+    vi.mocked(fetchMyOrder).mockResolvedValue(
+      customerOrder({
+        status: 'pending_payment',
+        paidAt: null,
+        shippedAt: null,
+        invoiceAvailable: false,
+        payment: {
+          method: null,
+          checkoutUrl: 'https://checkout.xendit.co/web/inv-1',
+          expiresAt: '2026-12-10T03:30:00.000Z',
+        },
+      }),
+    );
+    renderWithProviders(<OrderDetail number="INV-20261210-0001" />);
+
+    expect(await screen.findByText(/^1 minute left to pay/)).toBeInTheDocument();
+    await vi.advanceTimersByTimeAsync(30_000);
+
+    expect(await screen.findByText(/The time to pay has run out/)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Pay now' })).not.toBeInTheDocument();
+    vi.useRealTimers();
   });
 
   it('names the flat rate instead of its courier code', async () => {

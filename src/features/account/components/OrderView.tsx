@@ -1,13 +1,13 @@
 import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
-import { Button } from '@/components/ui/button';
 import { formatDate } from '@/lib/format';
 
 import type { CustomerOrder } from '../account.types';
 import { OrderLines } from './OrderLines';
 import { OrderShipping } from './OrderShipping';
 import { OrderStatusBadge } from './OrderStatusBadge';
+import { PaymentDue } from './PaymentDue';
 
 /** Dates worth showing, in the order they happen. */
 const MILESTONES = ['paidAt', 'shippedAt', 'completedAt', 'cancelledAt'] as const;
@@ -38,16 +38,7 @@ export function OrderView({ order: data, children }: OrderViewProps) {
         })}
       </ul>
       {data.status === 'pending_payment' && data.payment?.checkoutUrl ? (
-        <div className="flex flex-col items-start gap-2 rounded-lg border border-border p-4">
-          <p className="text-sm">
-            {data.payment.expiresAt
-              ? t('payBefore', { time: formatDate(data.payment.expiresAt, locale) })
-              : t('unpaid')}
-          </p>
-          <Button asChild>
-            <a href={data.payment.checkoutUrl}>{t('pay')}</a>
-          </Button>
-        </div>
+        <PaymentDue checkoutUrl={data.payment.checkoutUrl} expiresAt={data.payment.expiresAt} />
       ) : null}
       <OrderLines order={data} />
       {data.shipping ? <OrderShipping shipping={data.shipping} /> : null}

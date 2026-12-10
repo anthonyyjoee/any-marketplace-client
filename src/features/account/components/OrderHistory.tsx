@@ -57,7 +57,19 @@ export function OrderHistory({ page }: OrderHistoryProps) {
                 {t('items', { name: order.firstItemName, count: order.itemCount })}
               </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {order.status === 'pending_payment' ? (
+                <Button asChild size="sm">
+                  <Link
+                    href={{
+                      pathname: '/account/orders/[number]',
+                      params: { number: order.number },
+                    }}
+                  >
+                    {t('pay')} <span className="sr-only">{order.number}</span>
+                  </Link>
+                </Button>
+              ) : null}
               <OrderStatusBadge status={order.status} />
               <span className="font-medium">{formatRupiah(order.total)}</span>
             </div>
