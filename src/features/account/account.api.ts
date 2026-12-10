@@ -103,3 +103,8 @@ export async function fetchAccountExport(): Promise<AccountExport> {
   const { data } = await unwrap(browserApi.GET('/api/v1/me/export'));
   return data;
 }
+
+/** Deletes the account (UU PDP): sign-in, profile, addresses and cart. Orders stay, unlinked. */
+export async function deleteAccount(): Promise<void> {
+  await unwrap(browserApi.DELETE('/api/v1/me'));
+}

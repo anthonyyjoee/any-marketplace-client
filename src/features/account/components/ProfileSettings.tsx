@@ -34,7 +34,7 @@ export function ProfileSettings() {
   return (
     <div className="flex flex-col gap-10">
       <ProfileForm profile={profile.data} />
-      <DataRequests email={profile.data.email} />
+      <DataRequests />
     </div>
   );
 }

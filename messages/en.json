@@ -1445,10 +1445,24 @@
         "intro": "Under Indonesia’s Personal Data Protection Law you can get a copy of the data we hold about you, or have your account and data deleted.",
         "export": "Download my data",
         "exporting": "Preparing your data…",
-        "delete": "Request account deletion",
-        "deleteSubject": "Account deletion request",
-        "deleteBody": "Hello, please delete the account {email} and its personal data.",
-        "note": "The download is a JSON file with your profile, saved addresses and orders. The deletion button opens an email to us; send it from your account’s address so we know it’s you. Orders we must keep by law stay, without your details where possible."
+        "delete": "Delete my account",
+        "note": "The download is a JSON file with your profile, saved addresses and orders.",
+        "deleteDialog": {
+          "title": "Delete your account?",
+          "description": "This can’t be undone.",
+          "removed": "Your sign-in, profile, saved addresses and cart are deleted.",
+          "library": "Your digital library goes with it, so download your files and license keys first.",
+          "kept": "Order records stay, as the law requires us to keep them, but no longer linked to you.",
+          "openOrders": "An order still in progress (unpaid, being prepared, shipped or delivered) has to finish first.",
+          "seeOrders": "See my orders",
+          "cancel": "Cancel",
+          "confirm": "Delete my account",
+          "deleting": "Deleting…",
+          "close": "Close",
+          "doneTitle": "Your account is deleted",
+          "doneBody": "You are signed out. Thank you for shopping with us.",
+          "home": "Go to the home page"
+        }
       }
     }
   },

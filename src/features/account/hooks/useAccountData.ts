@@ -1,8 +1,10 @@
 'use client';
 
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { fetchAccountExport } from '../account.api';
+import { getSupabaseBrowserClient } from '@/lib/supabase/browser';
+
+import { deleteAccount, fetchAccountExport } from '../account.api';
 import type { AccountExport } from '../account.types';
 import { saveFile } from '../save-file';
 
@@ -21,6 +23,21 @@ export function useDownloadMyData() {
       const data = await fetchAccountExport();
       const json = JSON.stringify(data, null, 2);
       saveFile(new Blob([json], { type: 'application/json' }), exportFilename(data));
+    },
+  });
+}
+
+/**
+ * Deletes the account, then signs out: the session's token would keep working until it expires,
+ * and nothing it reaches exists any more. Cached account data goes too.
+ */
+export function useDeleteAccount() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      await deleteAccount();
+      await getSupabaseBrowserClient().auth.signOut();
+      queryClient.clear();
     },
   });
 }
