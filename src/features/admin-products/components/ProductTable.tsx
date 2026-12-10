@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { ADMIN_PRODUCTS } from '@/config/admin';
 import { DataTable } from '@/features/admin-shell';
-import type { DataTableColumn } from '@/features/admin-shell';
+import type { DataTableColumn, RowSelection } from '@/features/admin-shell';
 import { formatDate, formatRupiah } from '@/lib/format';
 
 import { hasPriceRange } from '../product-display';
@@ -25,6 +25,7 @@ type ProductTableProps = {
   onArchive: (product: AdminProductListItem) => void;
   /** The product being copied, whose copy button waits. */
   duplicatingId?: string | undefined;
+  selection?: RowSelection<AdminProductListItem>;
 };
 
 /** One page of products: what they are, their price and stock, and what can be done to each. */
@@ -36,6 +37,7 @@ export function ProductTable({
   onDuplicate,
   onArchive,
   duplicatingId,
+  selection,
 }: ProductTableProps) {
   const t = useTranslations('admin.products');
   const locale = useLocale();
@@ -145,6 +147,7 @@ export function ProductTable({
       sort={sort}
       onSortChange={onSortChange}
       emptyMessage={t('table.empty')}
+      selection={selection}
     />
   );
 }

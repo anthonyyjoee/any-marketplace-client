@@ -159,6 +159,12 @@
         "previous": "Previous",
         "next": "Next",
         "summary": "Page {page} of {totalPages} · {total, plural, one {# item} other {# items}}"
+      },
+      "selectAll": "Select all on this page",
+      "bulk": {
+        "label": "Selected rows",
+        "selected": "{count} selected",
+        "clear": "Clear selection"
       }
     },
     "form": {
@@ -262,7 +268,8 @@
         "empty": "No products match.",
         "priceRange": "{min} – {max}",
         "variants": "{count, plural, one {# variant} other {# variants}}",
-        "notTracked": "Not tracked"
+        "notTracked": "Not tracked",
+        "select": "Select {name}"
       },
       "actions": {
         "inventory": "Edit price and stock of {name}",
@@ -487,6 +494,13 @@
         "description": "{name} is hidden from the store and from this list. To bring it back, filter by Archived, open it and set its status to Draft or Active.",
         "confirm": "Archive",
         "archiving": "Archiving…"
+      },
+      "bulkArchive": {
+        "action": "Archive selected",
+        "title": "Archive {count, plural, one {# product} other {# products}}?",
+        "description": "They are hidden from the store and from this list. Orders already placed keep them. To bring one back, filter by Archived, open it and set its status to Draft or Active.",
+        "done": "{archived, plural, one {# product} other {# products}} archived.",
+        "skipped": "{count, plural, one {# was already archived or no longer exists.} other {# were already archived or no longer exist.}}"
       }
     },
     "shippingSettings": {

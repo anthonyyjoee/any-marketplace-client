@@ -81,4 +81,52 @@ describe('DataTable', () => {
     renderTable({ rows: [] });
     expect(screen.getByText('No products yet')).toBeInTheDocument();
   });
+
+  it('ticks rows one by one or all at once, skipping rows that cannot be picked', async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <DataTable
+          caption="Products"
+          columns={columns}
+          rows={rows}
+          rowKey={(row) => row.id}
+          emptyMessage="No products yet"
+          selection={{
+            selected: new Set(),
+            onChange,
+            rowLabel: (row) => `Select ${row.name}`,
+            canSelect: (row) => row.stock > 0,
+          }}
+        />
+      </NextIntlClientProvider>,
+    );
+
+    expect(screen.queryByRole('checkbox', { name: 'Select Teh Melati' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select Kopi Gayo' }));
+    expect(onChange).toHaveBeenLastCalledWith(new Set(['a']));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select all on this page' }));
+    expect(onChange).toHaveBeenLastCalledWith(new Set(['a']));
+
+    rerender(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <DataTable
+          caption="Products"
+          columns={columns}
+          rows={rows}
+          rowKey={(row) => row.id}
+          emptyMessage="No products yet"
+          selection={{
+            selected: new Set(['a']),
+            onChange,
+            rowLabel: (row) => `Select ${row.name}`,
+            canSelect: (row) => row.stock > 0,
+          }}
+        />
+      </NextIntlClientProvider>,
+    );
+    expect(screen.getByRole('checkbox', { name: 'Select all on this page' })).toBeChecked();
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select all on this page' }));
+    expect(onChange).toHaveBeenLastCalledWith(new Set());
+  });
 });
