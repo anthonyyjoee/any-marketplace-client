@@ -62,3 +62,13 @@ export async function placeOrder(
   );
   return data;
 }
+
+export type OrderStatus = components['schemas']['OrderStatus'];
+
+/** Where an order stands, for the holder of the token checkout gave (paid, waiting, cancelled). */
+export async function fetchOrderStatus(token: string): Promise<OrderStatus> {
+  const { data } = await unwrap(
+    browserApi.GET('/api/v1/orders/status/{token}', { params: { path: { token } } }),
+  );
+  return data;
+}

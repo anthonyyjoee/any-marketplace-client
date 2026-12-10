@@ -23,3 +23,11 @@ export const shippingQueryKeys = {
   rates: (destinationId: number, weightG: number) =>
     ['shipping', 'rates', destinationId, weightG] as const,
 };
+
+export const orderStatusQueryKey = (token: string) => ['order-status', token] as const;
+
+/** How often the return page asks whether the payment arrived: often at first, then less. */
+export const STATUS_POLL_FAST_MS = 3_000;
+export const STATUS_POLL_SLOW_MS = 15_000;
+/** After this long, a payment that hasn't arrived is checked at the slow pace. */
+export const STATUS_POLL_FAST_FOR_MS = 2 * 60_000;
