@@ -820,6 +820,35 @@
       "shippingLater": "Chosen in the next step",
       "noShipping": "Not needed",
       "total": "Total"
+    },
+    "complete": {
+      "title": "Payment",
+      "description": "Where your order stands after payment.",
+      "checking": "Checking your payment…",
+      "retry": "Try again",
+      "notFound": "We couldn’t find this order.",
+      "missing": "We don’t know which order this is. Your order confirmation email has its details.",
+      "home": "Back to the store",
+      "order": "Order {number} · {total}",
+      "continueShopping": "Continue shopping",
+      "paid": {
+        "title": "Thank you! Your payment arrived.",
+        "body": "We’ve emailed you the receipt and the invoice, and we’ll let you know when your order ships. Digital items are in the email too."
+      },
+      "pending": {
+        "title": "Waiting for your payment",
+        "body": "This page updates as soon as your payment arrives.",
+        "bodyUntil": "Pay before {time}. This page updates as soon as your payment arrives.",
+        "pay": "Go to the payment page"
+      },
+      "cancelled": {
+        "title": "This order was cancelled",
+        "body": "The time to pay ran out, so nothing was charged and the items went back on sale. Order again whenever you like."
+      },
+      "refunded": {
+        "title": "This order was refunded",
+        "body": "The payment was returned. Contact us if you have questions."
+      }
     }
   }
 }

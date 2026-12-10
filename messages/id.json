@@ -820,6 +820,35 @@
       "shippingLater": "Dipilih di langkah berikutnya",
       "noShipping": "Tidak perlu",
       "total": "Total"
+    },
+    "complete": {
+      "title": "Pembayaran",
+      "description": "Status pesanan Anda setelah pembayaran.",
+      "checking": "Memeriksa pembayaran Anda…",
+      "retry": "Coba lagi",
+      "notFound": "Pesanan ini tidak ditemukan.",
+      "missing": "Kami tidak tahu pesanan mana yang dimaksud. Detailnya ada di email konfirmasi pesanan Anda.",
+      "home": "Kembali ke toko",
+      "order": "Pesanan {number} · {total}",
+      "continueShopping": "Lanjut belanja",
+      "paid": {
+        "title": "Terima kasih! Pembayaran Anda sudah diterima.",
+        "body": "Bukti bayar dan invoice sudah kami kirim ke email Anda, dan kami akan mengabari saat pesanan dikirim. Produk digital juga ada di email tersebut."
+      },
+      "pending": {
+        "title": "Menunggu pembayaran Anda",
+        "body": "Halaman ini akan diperbarui begitu pembayaran Anda masuk.",
+        "bodyUntil": "Bayar sebelum {time}. Halaman ini akan diperbarui begitu pembayaran Anda masuk.",
+        "pay": "Ke halaman pembayaran"
+      },
+      "cancelled": {
+        "title": "Pesanan ini dibatalkan",
+        "body": "Batas waktu pembayaran habis, jadi tidak ada tagihan dan produknya kembali dijual. Silakan pesan lagi kapan saja."
+      },
+      "refunded": {
+        "title": "Pesanan ini sudah dikembalikan dananya",
+        "body": "Pembayaran sudah dikembalikan. Hubungi kami jika ada pertanyaan."
+      }
     }
   }
 }
