@@ -2,7 +2,22 @@ import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+import { securityHeaders } from './src/config/security-headers';
+import { env } from './src/env';
+
 const nextConfig: NextConfig = {
+  headers() {
+    return Promise.resolve([
+      {
+        source: '/:path*',
+        headers: securityHeaders({
+          apiUrl: env.NEXT_PUBLIC_API_URL,
+          supabaseUrl: env.NEXT_PUBLIC_SUPABASE_URL,
+          development: process.env.NODE_ENV === 'development',
+        }),
+      },
+    ]);
+  },
   images: {
     // Images are pre-sized by the API's upload pipeline and served from R2; see src/lib/image-loader.ts.
     loader: 'custom',
