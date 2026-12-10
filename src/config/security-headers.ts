@@ -3,6 +3,8 @@ export type SecurityHeaderOptions = {
   apiUrl: string;
   /** Supabase, for sign-in. */
   supabaseUrl: string;
+  /** Where browser errors are reported, when Sentry is on. */
+  sentryDsn?: string;
   /** `next dev` needs eval and a websocket for hot reload. */
   development: boolean;
 };
@@ -39,6 +41,7 @@ export function contentSecurityPolicy(options: SecurityHeaderOptions): string {
       origin(options.apiUrl),
       origin(options.supabaseUrl),
       ANALYTICS_BEACON,
+      ...(options.sentryDsn ? [origin(options.sentryDsn)] : []),
       ...(development ? ['ws:'] : []),
     ],
     'frame-src': ["'none'"],

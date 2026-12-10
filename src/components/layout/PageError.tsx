@@ -2,11 +2,15 @@
 
 import NextLink from 'next/link';
 import { useTranslations } from 'next-intl';
+import { useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
+import { reportError } from '@/lib/monitoring';
 
 type PageErrorProps = {
+  /** What went wrong; reported to error monitoring, never shown. */
+  error: unknown;
   /** Renders the page again, fetching its data anew. */
   retry: () => void;
   /** `store` links home in the page's language; `admin` links to the dashboard. */
@@ -14,8 +18,11 @@ type PageErrorProps = {
 };
 
 /** What a page shows when it fails to render: an apology, "Try again" and a way out. */
-export function PageError({ retry, area = 'store' }: PageErrorProps) {
+export function PageError({ error, retry, area = 'store' }: PageErrorProps) {
   const t = useTranslations('common.error');
+  useEffect(() => {
+    reportError(error);
+  }, [error]);
   return (
     <div
       role="alert"

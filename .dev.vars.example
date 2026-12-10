@@ -14,6 +14,10 @@ NEXT_PUBLIC_AUTH_GOOGLE=false
 # Cloudflare Web Analytics site token (dashboard > Web Analytics). Leave unset to load no beacon;
 # set it only for production in wrangler.jsonc.
 # NEXT_PUBLIC_CF_ANALYTICS_TOKEN=
+# Sentry DSN for errors in the browser (Sentry > Project > Client Keys) and the deployment's name.
+# Leave unset to load no Sentry code.
+# NEXT_PUBLIC_SENTRY_DSN=
+# NEXT_PUBLIC_SENTRY_ENVIRONMENT=staging
 
 # Secrets (never NEXT_PUBLIC_). Must match the API's REVALIDATE_SECRET, which it sends to
 # POST /api/revalidate after products or page content change; any long random string locally.

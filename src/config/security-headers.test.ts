@@ -37,6 +37,17 @@ describe('contentSecurityPolicy', () => {
     expect(policy.has('upgrade-insecure-requests')).toBe(true);
   });
 
+  it('lets pages report errors to Sentry only when it is on', () => {
+    const policy = directives(
+      contentSecurityPolicy({
+        ...production,
+        sentryDsn: 'https://public-key@o123.ingest.sentry.io/456',
+      }),
+    );
+
+    expect(policy.get('connect-src')).toContain('https://o123.ingest.sentry.io');
+  });
+
   it('allows what next dev needs only in development', () => {
     const policy = directives(
       contentSecurityPolicy({

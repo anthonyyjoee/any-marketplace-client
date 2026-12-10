@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
         headers: securityHeaders({
           apiUrl: env.NEXT_PUBLIC_API_URL,
           supabaseUrl: env.NEXT_PUBLIC_SUPABASE_URL,
+          sentryDsn: env.NEXT_PUBLIC_SENTRY_DSN,
           development: process.env.NODE_ENV === 'development',
         }),
       },
