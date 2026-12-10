@@ -2,10 +2,12 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { orderKeys } from '../admin-orders.constants';
 import { storeOrder } from '../order-cache';
 import {
   cancelOrder,
   changeOrderStatus,
+  changeOrdersStatus,
   refundOrder,
   resetDownloads,
   saveOrderNotes,
@@ -58,5 +60,15 @@ export function useResetDownloads(number: string) {
   return useMutation({
     mutationFn: (itemId: string) => resetDownloads(number, itemId),
     onSuccess: (order) => storeOrder(queryClient, order),
+  });
+}
+
+/** Resolves with what happened to each order; every order page and list is fetched again. */
+export function useChangeOrdersStatus() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ numbers, status }: { numbers: readonly string[]; status: AdminSetStatus }) =>
+      changeOrdersStatus(numbers, status),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: orderKeys.all }),
   });
 }

@@ -2,10 +2,13 @@
 
 import { X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
 import {
+  BulkActionBar,
+  ConfirmDialog,
   DateFilter,
   FilterSelect,
   PageHeader,
@@ -14,14 +17,17 @@ import {
   SearchBox,
   SORT_PARAM,
   TablePagination,
+  useRowSelection,
   useTableParams,
 } from '@/features/admin-shell';
 import { errorMessageKey } from '@/lib/api/error-messages';
 
 import {
+  BULK_STATUSES,
   CUSTOMER_PARAM,
   DEFAULT_ORDER_SORT,
   FROM_PARAM,
+  MOVABLE_STATUSES,
   ORDER_SORTS,
   ORDER_STATUSES,
   ORDER_TYPES,
@@ -29,11 +35,19 @@ import {
   TO_PARAM,
   TYPE_PARAM,
 } from '../admin-orders.constants';
+import { useChangeOrdersStatus } from '../hooks/useOrderMutations';
 import { useOrders } from '../hooks/useOrders';
 import { toOrderListQuery } from '../list-filters';
+import type { AdminSetStatus, StatusChangeResult } from '../orders.api';
+import { BulkStatusResults } from './BulkStatusResults';
 import { OrderTable } from './OrderTable';
 
-/** The orders page (ADM-4): search, filters by status, contents and day, and pages in the URL. */
+const isMovable = (status: string) => (MOVABLE_STATUSES as readonly string[]).includes(status);
+
+/**
+ * The orders page: search, filters by status, contents and day, and pages in the URL; the ticked
+ * orders can be moved on together.
+ */
 export function OrderList() {
   const t = useTranslations('admin.orders');
   const common = useTranslations('admin.form');
@@ -51,6 +65,29 @@ export function OrderList() {
   });
   const orders = useOrders(query);
   const meta = orders.data?.meta;
+  const selection = useRowSelection(JSON.stringify(query));
+  const changeMany = useChangeOrdersStatus();
+  const [moving, setMoving] = useState<AdminSetStatus | null>(null);
+  const [results, setResults] = useState<StatusChangeResult[] | null>(null);
+  const actions = useTranslations('admin.orders.detail.actions');
+
+  function moveSelected(status: AdminSetStatus) {
+    changeMany.mutate(
+      { numbers: [...selection.selected], status },
+      {
+        onSuccess: (answer) => {
+          setResults(answer);
+          setMoving(null);
+          selection.clear();
+        },
+      },
+    );
+  }
+
+  function closeMove() {
+    changeMany.reset();
+    setMoving(null);
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -112,8 +149,30 @@ export function OrderList() {
           </Button>
         </FormAlert>
       ) : null}
+      {results ? <BulkStatusResults results={results} /> : null}
+      <BulkActionBar count={selection.selected.size} onClear={selection.clear}>
+        {BULK_STATUSES.map((status) => (
+          <Button
+            key={status}
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setResults(null);
+              setMoving(status);
+            }}
+          >
+            {actions(`to.${status}`)}
+          </Button>
+        ))}
+      </BulkActionBar>
       <OrderTable
         rows={orders.data?.data}
+        selection={{
+          selected: selection.selected,
+          onChange: selection.setSelected,
+          rowLabel: (order) => t('table.select', { number: order.number }),
+          canSelect: (order) => isMovable(order.status),
+        }}
         sort={query.sort ?? DEFAULT_ORDER_SORT}
         onSortChange={(sort) => params.update({ [SORT_PARAM]: sort })}
       />
@@ -123,6 +182,19 @@ export function OrderList() {
           totalPages={meta.totalPages}
           total={meta.total}
           onPageChange={(page) => params.update({ [PAGE_PARAM]: String(page) })}
+        />
+      ) : null}
+      {moving ? (
+        <ConfirmDialog
+          title={t(`bulkStatus.title.${moving}`, { count: selection.selected.size })}
+          description={t('bulkStatus.description')}
+          confirmLabel={actions(`to.${moving}`)}
+          pendingLabel={actions('saving')}
+          confirmVariant="default"
+          isPending={changeMany.isPending}
+          error={changeMany.error}
+          onConfirm={() => moveSelected(moving)}
+          onClose={closeMove}
         />
       ) : null}
     </div>

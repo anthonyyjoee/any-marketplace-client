@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { ADMIN_ORDERS } from '@/config/admin';
 import { DataTable } from '@/features/admin-shell';
-import type { DataTableColumn } from '@/features/admin-shell';
+import type { DataTableColumn, RowSelection } from '@/features/admin-shell';
 import { formatDate, formatRupiah } from '@/lib/format';
 
 import type { AdminOrderListItem } from '../orders.api';
@@ -17,10 +17,11 @@ type OrderTableProps = {
   rows: readonly AdminOrderListItem[] | undefined;
   sort: string;
   onSortChange: (sort: string) => void;
+  selection?: RowSelection<AdminOrderListItem>;
 };
 
 /** One page of orders: who placed them, what they hold and where they stand. */
-export function OrderTable({ rows, sort, onSortChange }: OrderTableProps) {
+export function OrderTable({ rows, sort, onSortChange, selection }: OrderTableProps) {
   const t = useTranslations('admin.orders');
   const locale = useLocale();
 
@@ -91,6 +92,7 @@ export function OrderTable({ rows, sort, onSortChange }: OrderTableProps) {
       sort={sort}
       onSortChange={onSortChange}
       emptyMessage={t('table.empty')}
+      selection={selection}
     />
   );
 }

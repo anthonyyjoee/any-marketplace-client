@@ -1,4 +1,4 @@
-import type { AdminOrderListItem, OrderListQuery } from './orders.api';
+import type { AdminOrderListItem, AdminSetStatus, OrderListQuery } from './orders.api';
 
 export type OrderStatus = AdminOrderListItem['status'];
 export const ORDER_STATUSES = [
@@ -10,6 +10,20 @@ export const ORDER_STATUSES = [
   'completed',
   'cancelled',
   'refunded',
+] as const satisfies readonly OrderStatus[];
+
+/** What an admin can move many orders to at once, as on an order's own page. */
+export const BULK_STATUSES = [
+  'processing',
+  'delivered',
+  'completed',
+] as const satisfies readonly AdminSetStatus[];
+/** Orders that may still move to one of them; the others get no checkbox. */
+export const MOVABLE_STATUSES = [
+  'paid',
+  'processing',
+  'shipped',
+  'delivered',
 ] as const satisfies readonly OrderStatus[];
 
 /** `physical`: something to ship; `digital`: nothing to ship. */
