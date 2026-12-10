@@ -1,3 +1,4 @@
+import type { Profile } from '@/features/checkout';
 import type { Locale } from '@/i18n/routing';
 import { unwrap } from '@/lib/api/api-error';
 import { browserApi } from '@/lib/api/browser';
@@ -11,6 +12,7 @@ import type {
   LibraryItem,
   PageMeta,
   UpdateAddressRequest,
+  UpdateProfileRequest,
 } from './account.types';
 
 /** A page of the signed-in customer's orders, newest first. */
@@ -76,4 +78,10 @@ export async function fetchLibrary(
       params: { query: { locale, page, pageSize: LIBRARY_PAGE_SIZE } },
     }),
   );
+}
+
+/** Changes the customer's name, phone or the language of their emails and invoices. */
+export async function updateProfile(body: UpdateProfileRequest): Promise<Profile> {
+  const { data } = await unwrap(browserApi.PATCH('/api/v1/me', { body }));
+  return data;
 }
