@@ -745,5 +745,51 @@
       "exceedsStock": "Only {max} left. Lower the quantity.",
       "useMax": "Change to {max}"
     }
+  },
+  "checkout": {
+    "page": {
+      "title": "Checkout",
+      "description": "Your details, shipping and payment."
+    },
+    "loading": "Loading checkout…",
+    "retry": "Try again",
+    "empty": "Your cart is empty.",
+    "notReady": "Some items in your cart need your attention first.",
+    "backToCart": "Back to cart",
+    "steps": {
+      "contact": "Contact details",
+      "shipping": "Shipping",
+      "review": "Review and pay",
+      "stepLabel": "Step {number}:",
+      "edit": "Edit",
+      "editLabel": "Edit {step}"
+    },
+    "contact": {
+      "guestNote": "Checking out as a guest. Have an account?",
+      "signIn": "Sign in",
+      "email": "Email",
+      "emailHint": "We send your order confirmation and updates here.",
+      "emailLocked": "Your account’s email. Order updates go here.",
+      "name": "Full name",
+      "phone": "Phone number",
+      "phoneHint": "For the courier, e.g. 0812-3456-7890.",
+      "continue": "Continue"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "tooLong": "This is too long.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter an Indonesian phone number, e.g. 0812-3456-7890."
+    },
+    "summary": {
+      "title": "Order summary",
+      "itemsLabel": "Items in your order",
+      "quantity": "{quantity} × {price}",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "shippingLater": "Chosen in the next step",
+      "noShipping": "Not needed",
+      "total": "Total"
+    }
   }
 }
