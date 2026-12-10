@@ -16,9 +16,14 @@ export async function signIn(page: Page, account: Account): Promise<void> {
   await expect(page).not.toHaveURL(/\/login/);
 }
 
-/** Signs in to the admin dashboard. */
+/** Signs in to the admin dashboard, in English (it starts in Bahasa Indonesia). */
 export async function signInAdmin(page: Page, account: Account): Promise<void> {
   await page.goto('/admin/login');
+  const english = page.getByRole('button', { name: 'English' });
+  if ((await english.getAttribute('aria-pressed')) !== 'true') {
+    await english.click();
+    await expect(english).toHaveAttribute('aria-pressed', 'true');
+  }
   await fillSignIn(page, account);
   await expect(page).toHaveURL(/\/admin\/?$/);
 }
