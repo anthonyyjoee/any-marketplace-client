@@ -41,6 +41,7 @@
     "CHECKOUT_IN_PROGRESS": "Pesanan Anda sedang diproses. Tunggu sebentar.",
     "DOWNLOAD_LIMIT_REACHED": "Batas unduhan untuk pembelian ini sudah habis. Hubungi kami jika perlu unduh lagi.",
     "ADDRESS_BOOK_FULL": "Daftar alamat Anda sudah penuh. Hapus salah satu alamat dulu.",
+    "ACCOUNT_HAS_OPEN_ORDERS": "Masih ada pesanan yang sedang berjalan. Akun Anda bisa dihapus setelah semua pesanan selesai atau dibatalkan.",
     "RATE_LIMITED": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
     "SHIPPING_PROVIDER_ERROR": "Ongkos kirim belum bisa dihitung saat ini. Silakan coba lagi sebentar lagi.",
     "PAYMENT_PROVIDER_ERROR": "Pembayaran belum bisa dimulai saat ini. Tidak ada tagihan; silakan coba lagi.",
