@@ -132,7 +132,8 @@
       "orders": "Orders",
       "customers": "Customers",
       "store": "Store",
-      "content": "Landing page"
+      "content": "Landing page",
+      "audit": "Audit log"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -866,6 +867,59 @@
         "results": "Search results",
         "add": "Feature {name}",
         "addShort": "Add"
+      }
+    },
+    "audit": {
+      "metaTitle": "Audit log",
+      "title": "Audit log",
+      "description": "Every change to a price, stock level or order status, and every refund, newest first.",
+      "none": "none",
+      "fromTo": "{before} → {after}",
+      "deleted": "(deleted)",
+      "system": "System",
+      "unnamedAdmin": "Admin",
+      "entities": {
+        "order": "Order",
+        "product_variant": "Product variant"
+      },
+      "actions": {
+        "statusUpdate": "Status changed",
+        "refundCreate": "Refund",
+        "priceUpdate": "Price changed",
+        "stockUpdate": "Stock changed"
+      },
+      "fields": {
+        "status": "Status",
+        "price": "Price",
+        "compareAtPrice": "Compare-at price",
+        "stock": "Stock",
+        "refundable": "Refundable",
+        "amount": "Amount",
+        "method": "Method",
+        "courier": "Courier",
+        "trackingNo": "Tracking number",
+        "orderNumber": "Order",
+        "reason": "Reason"
+      },
+      "methods": {
+        "provider": "Through the payment provider",
+        "manual_bank_transfer": "By bank transfer"
+      },
+      "filters": {
+        "entity": "Record",
+        "allEntities": "All records",
+        "action": "Change",
+        "allActions": "All changes",
+        "from": "From",
+        "to": "To"
+      },
+      "table": {
+        "caption": "Recorded changes",
+        "at": "When",
+        "record": "Record",
+        "change": "Change",
+        "actor": "By",
+        "empty": "No changes match these filters."
       }
     }
   },

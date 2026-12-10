@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
 import {
+  DateFilter,
   FilterSelect,
   PageHeader,
   PAGE_PARAM,
@@ -30,7 +31,6 @@ import {
 } from '../admin-orders.constants';
 import { useOrders } from '../hooks/useOrders';
 import { toOrderListQuery } from '../list-filters';
-import { DateFilter } from './DateFilter';
 import { OrderTable } from './OrderTable';
 
 /** The orders page (ADM-4): search, filters by status, contents and day, and pages in the URL. */

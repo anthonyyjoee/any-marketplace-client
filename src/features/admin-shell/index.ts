@@ -3,6 +3,7 @@ export { AdminLanguageSwitcher } from './components/AdminLanguageSwitcher';
 export { AdminShell } from './components/AdminShell';
 export { ConfirmDialog } from './components/ConfirmDialog';
 export { DataTable } from './components/DataTable';
+export { DateFilter } from './components/DateFilter';
 export type { DataTableColumn } from './components/DataTable';
 export { FilterSelect } from './components/FilterSelect';
 export { FormSection } from './components/FormSection';
