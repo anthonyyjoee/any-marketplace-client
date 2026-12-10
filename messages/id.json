@@ -24,6 +24,7 @@
     "VALIDATION_ERROR": "Ada data yang tidak valid. Periksa kolom yang ditandai.",
     "UNAUTHENTICATED": "Silakan masuk untuk melanjutkan.",
     "FORBIDDEN": "Anda tidak memiliki akses ke halaman ini.",
+    "MFA_REQUIRED": "Masukkan kode dari aplikasi autentikator Anda untuk melanjutkan.",
     "NOT_FOUND": "Data yang Anda cari tidak ditemukan.",
     "PAYLOAD_TOO_LARGE": "Data yang dikirim terlalu besar.",
     "UNSUPPORTED_MEDIA_TYPE": "Jenis file ini tidak didukung. Unggah gambar JPEG, PNG, WebP, AVIF, atau HEIC.",

@@ -49,6 +49,7 @@ export function buildOrder(overrides: Partial<AdminOrder> = {}): AdminOrder {
         quantity: 2,
         total: 150_000,
         weightG: 250,
+        downloads: null,
       },
     ],
     subtotal: 150_000,
