@@ -105,7 +105,7 @@ export default defineConfig(
     rules: { '@next/next/no-html-link-for-pages': 'off' },
   },
   {
-    files: ['src/env.ts', 'src/env.server.ts', '*.config.{js,ts}'],
+    files: ['src/env.ts', 'src/env.server.ts', '*.config.{js,ts}', 'e2e/**'],
     rules: { 'no-restricted-properties': 'off' },
   },
   {
@@ -114,7 +114,7 @@ export default defineConfig(
   },
   {
     // Tests, tooling scripts and developer pages aren't user-facing text.
-    files: ['**/*.test.{ts,tsx}', 'scripts/**', 'src/app/dev/**'],
+    files: ['**/*.test.{ts,tsx}', 'e2e/**', 'scripts/**', 'src/app/dev/**'],
     rules: { 'i18next/no-literal-string': 'off' },
   },
   {
