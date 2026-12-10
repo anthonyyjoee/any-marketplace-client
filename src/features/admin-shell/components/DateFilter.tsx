@@ -12,13 +12,11 @@ type DateFilterProps = {
   onChange: (value: string) => void;
 };
 
-/** A labelled day that bounds a list, such as the first day orders were placed. */
+/** A labelled day that bounds a list, such as the first day orders were placed; the label sits above it. */
 export function DateFilter({ id, label, value, onChange }: DateFilterProps) {
   return (
-    <div className="flex items-center gap-2">
-      <Label htmlFor={id} className="whitespace-nowrap">
-        {label}
-      </Label>
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={id}>{label}</Label>
       <Input
         id={id}
         type="date"

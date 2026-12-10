@@ -15,13 +15,11 @@ type FilterSelectProps = {
   onChange: (value: string) => void;
 };
 
-/** A labelled choice that narrows a list, such as its status. */
+/** A labelled choice that narrows a list, such as its status; the label sits above it. */
 export function FilterSelect({ id, label, value, options, onChange }: FilterSelectProps) {
   return (
-    <div className="flex items-center gap-2">
-      <Label htmlFor={id} className="whitespace-nowrap">
-        {label}
-      </Label>
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={id}>{label}</Label>
       <NativeSelect id={id} value={value} onChange={(event) => onChange(event.target.value)}>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
