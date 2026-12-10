@@ -8,6 +8,8 @@ import { errorMessageKey } from '@/lib/api/error-messages';
 import { formatRupiah } from '@/lib/format';
 
 import type { ShippingDestination } from '../checkout.api';
+import { FLAT_RATE_COURIER } from '../checkout.constants';
+import { useRateName } from '../hooks/useRateName';
 import { useShippingRates } from '../hooks/useShipping';
 import { rateKey } from '../schemas';
 
@@ -24,6 +26,7 @@ export function RatePicker({ destination, weightG, value, onChange, error }: Rat
   const t = useTranslations('checkout.shipping');
   const messages = useTranslations();
   const rates = useShippingRates(destination, weightG);
+  const rateName = useRateName();
 
   return (
     <fieldset className="flex flex-col gap-3">
@@ -64,12 +67,12 @@ export function RatePicker({ destination, weightG, value, onChange, error }: Rat
                   className="accent-primary"
                 />
                 <span className="flex flex-1 flex-col text-sm">
-                  <span className="font-medium">
-                    {rate.courierName} {rate.service}
-                  </span>
-                  <span className="text-muted-foreground">
-                    {rate.etd ? t('etd', { etd: rate.etd }) : rate.description}
-                  </span>
+                  <span className="font-medium">{rateName(rate)}</span>
+                  {rate.etd ? (
+                    <span className="text-muted-foreground">{t('etd', { etd: rate.etd })}</span>
+                  ) : rate.courier === FLAT_RATE_COURIER ? null : (
+                    <span className="text-muted-foreground">{rate.description}</span>
+                  )}
                 </span>
                 <span className="text-sm font-medium">{formatRupiah(rate.cost)}</span>
               </label>

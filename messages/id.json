@@ -791,7 +791,8 @@
       "ratesPickArea": "Pilih wilayah untuk melihat layanan pengiriman.",
       "ratesLoading": "Menghitung ongkos kirim…",
       "noRates": "Belum ada layanan pengiriman ke wilayah ini. Hubungi kami untuk mengatur pengiriman.",
-      "flatRate": "Tarif kurir sedang tidak tersedia, jadi berlaku tarif tetap.",
+      "flatRate": "Tarif kurir sedang tidak tersedia, jadi berlaku tarif flat.",
+      "flatRateName": "Tarif flat",
       "etd": "Estimasi tiba {etd}",
       "retry": "Coba lagi",
       "continue": "Lanjut"
