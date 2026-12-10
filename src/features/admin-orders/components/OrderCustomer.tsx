@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 import { Badge } from '@/components/ui/badge';
-import { ADMIN_ORDERS } from '@/config/admin';
+import { ADMIN_CUSTOMERS, ADMIN_ORDERS } from '@/config/admin';
 import { FormSection } from '@/features/admin-shell';
 import { formatPhone } from '@/lib/format';
 
@@ -34,12 +34,20 @@ export function OrderCustomer({ order }: OrderCustomerProps) {
         </a>
         <span>{formatPhone(customer.phone)}</span>
         {customer.userId ? (
-          <Link
-            href={`${ADMIN_ORDERS}?${CUSTOMER_PARAM}=${customer.userId}`}
-            className="w-fit text-primary hover:underline"
-          >
-            {t('customer.allOrders')}
-          </Link>
+          <>
+            <Link
+              href={`${ADMIN_CUSTOMERS}/${customer.userId}`}
+              className="w-fit text-primary hover:underline"
+            >
+              {t('customer.profile')}
+            </Link>
+            <Link
+              href={`${ADMIN_ORDERS}?${CUSTOMER_PARAM}=${customer.userId}`}
+              className="w-fit text-primary hover:underline"
+            >
+              {t('customer.allOrders')}
+            </Link>
+          </>
         ) : null}
       </div>
       {shipping ? (

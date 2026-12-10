@@ -1,8 +1,9 @@
-import { FolderTree, LayoutDashboard, Package, ShoppingBag, Truck } from 'lucide-react';
+import { FolderTree, LayoutDashboard, Package, ShoppingBag, Truck, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 import {
   ADMIN_CATEGORIES,
+  ADMIN_CUSTOMERS,
   ADMIN_HOME,
   ADMIN_ORDERS,
   ADMIN_PRODUCTS,
@@ -12,7 +13,7 @@ import {
 export type AdminNavItem = {
   href: string;
   /** Its label's key under `admin.nav`. */
-  labelKey: 'home' | 'orders' | 'products' | 'categories' | 'shipping';
+  labelKey: 'home' | 'orders' | 'customers' | 'products' | 'categories' | 'shipping';
   icon: LucideIcon;
 };
 
@@ -20,6 +21,7 @@ export type AdminNavItem = {
 export const ADMIN_NAV: readonly AdminNavItem[] = [
   { href: ADMIN_HOME, labelKey: 'home', icon: LayoutDashboard },
   { href: ADMIN_ORDERS, labelKey: 'orders', icon: ShoppingBag },
+  { href: ADMIN_CUSTOMERS, labelKey: 'customers', icon: Users },
   { href: ADMIN_PRODUCTS, labelKey: 'products', icon: Package },
   { href: ADMIN_CATEGORIES, labelKey: 'categories', icon: FolderTree },
   { href: ADMIN_SHIPPING_SETTINGS, labelKey: 'shipping', icon: Truck },
