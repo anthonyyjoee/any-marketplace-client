@@ -23,6 +23,8 @@ type ConfirmDialogProps = {
   /** Shown on the button while the action runs. */
   pendingLabel: string;
   isPending: boolean;
+  /** `default` for an action that moves things on rather than removes them. */
+  confirmVariant?: 'destructive' | 'default';
   /** The action's failure, if it failed; shown in the dialog, which stays open. */
   error: unknown;
   onConfirm: () => void;
@@ -36,6 +38,7 @@ export function ConfirmDialog({
   confirmLabel,
   pendingLabel,
   isPending,
+  confirmVariant = 'destructive',
   error,
   onConfirm,
   onClose,
@@ -54,7 +57,7 @@ export function ConfirmDialog({
           <DialogClose asChild>
             <Button variant="outline">{common('cancel')}</Button>
           </DialogClose>
-          <Button variant="destructive" disabled={isPending} onClick={onConfirm}>
+          <Button variant={confirmVariant} disabled={isPending} onClick={onConfirm}>
             {isPending ? pendingLabel : confirmLabel}
           </Button>
         </DialogFooter>

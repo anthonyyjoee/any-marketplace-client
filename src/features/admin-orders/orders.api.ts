@@ -2,7 +2,9 @@ import { unwrap } from '@/lib/api/api-error';
 import { browserApi } from '@/lib/api/browser';
 import type { components, paths } from '@/types/api';
 
+export type AdminOrder = components['schemas']['AdminOrder'];
 export type AdminOrderListItem = components['schemas']['AdminOrderListItem'];
+export type AdminSetStatus = components['schemas']['ChangeOrderStatusRequest']['status'];
 export type OrderListQuery = NonNullable<
   paths['/api/v1/admin/orders']['get']['parameters']['query']
 >;
@@ -12,7 +14,34 @@ export type OrderPage = {
 };
 
 const PATH = '/api/v1/admin/orders';
+const NUMBER_PATH = '/api/v1/admin/orders/{number}';
+
+const at = (number: string) => ({ params: { path: { number } } });
 
 export async function fetchOrders(query: OrderListQuery): Promise<OrderPage> {
   return unwrap(browserApi.GET(PATH, { params: { query } }));
+}
+
+export async function fetchOrder(number: string): Promise<AdminOrder> {
+  const { data } = await unwrap(browserApi.GET(NUMBER_PATH, at(number)));
+  return data;
+}
+
+/** Moves the order on (processing, delivered, completed); returns it as it is now. */
+export async function changeOrderStatus(
+  number: string,
+  status: AdminSetStatus,
+): Promise<AdminOrder> {
+  const { data } = await unwrap(
+    browserApi.PATCH(`${NUMBER_PATH}/status`, { ...at(number), body: { status } }),
+  );
+  return data;
+}
+
+/** Replaces the internal notes; empty removes them. Returns the order. */
+export async function saveOrderNotes(number: string, notes: string): Promise<AdminOrder> {
+  const { data } = await unwrap(
+    browserApi.PUT(`${NUMBER_PATH}/notes`, { ...at(number), body: { notes } }),
+  );
+  return data;
 }

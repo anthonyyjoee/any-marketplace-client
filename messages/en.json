@@ -542,6 +542,76 @@
         "total": "Total",
         "placed": "Placed",
         "empty": "No orders match."
+      },
+      "detail": {
+        "back": "All orders",
+        "loading": "Loading the order…",
+        "title": "Order {number}",
+        "placed": "Placed {date}",
+        "items": {
+          "title": "Items",
+          "quantity": "{quantity} × {price}",
+          "subtotal": "Subtotal",
+          "shipping": "Shipping",
+          "total": "Total"
+        },
+        "customer": {
+          "title": "Customer",
+          "guest": "Guest",
+          "allOrders": "All their orders"
+        },
+        "shipping": {
+          "title": "Ship to",
+          "courier": "Courier: {courier}",
+          "flatRate": "Flat rate",
+          "trackingNo": "Tracking number: {trackingNo}",
+          "none": "Nothing to ship: digital items only."
+        },
+        "payment": {
+          "title": "Payment",
+          "status": "Status",
+          "statuses": {
+            "pending": "Waiting",
+            "paid": "Paid",
+            "expired": "Expired",
+            "failed": "Failed"
+          },
+          "method": "Method",
+          "amount": "Amount",
+          "paidAt": "Paid",
+          "expiresAt": "Expires",
+          "none": "No payment yet."
+        },
+        "timeline": {
+          "title": "History",
+          "placed": "Order placed",
+          "status": "Status: {status}",
+          "refund": "Refund of {amount} ({method})",
+          "provider": "through the payment provider",
+          "bankTransfer": "by bank transfer",
+          "system": "System",
+          "admin": "Admin"
+        },
+        "actions": {
+          "to": {
+            "processing": "Mark as processing",
+            "delivered": "Mark as delivered",
+            "completed": "Mark as completed"
+          },
+          "confirm": {
+            "processing": "Order {number} will show as being prepared.",
+            "delivered": "Order {number} will show as delivered to the customer.",
+            "completed": "Order {number} will be closed as completed. This can't be undone."
+          },
+          "saving": "Saving…"
+        },
+        "notes": {
+          "title": "Internal notes",
+          "description": "Only admins see these; the customer never does.",
+          "save": "Save notes",
+          "saving": "Saving…",
+          "saved": "Notes saved."
+        }
       }
     }
   },

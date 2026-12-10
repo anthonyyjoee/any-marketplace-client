@@ -36,6 +36,12 @@ export const FROM_PARAM = 'from';
 export const TO_PARAM = 'to';
 export const CUSTOMER_PARAM = 'customerId';
 
+/** The API keeps up to this many characters of internal notes. */
+export const NOTES_MAX_LENGTH = 2000;
+
+/** What checkout records as the courier when the order paid the flat rate. */
+export const FLAT_RATE_COURIER = 'flat';
+
 /** TanStack Query keys: every list under `lists()`, so one write can refresh them all. */
 export const orderKeys = {
   all: ['admin', 'orders'] as const,

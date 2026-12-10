@@ -542,6 +542,76 @@
         "total": "Total",
         "placed": "Dibuat",
         "empty": "Tidak ada pesanan yang cocok."
+      },
+      "detail": {
+        "back": "Semua pesanan",
+        "loading": "Memuat pesanan…",
+        "title": "Pesanan {number}",
+        "placed": "Dibuat {date}",
+        "items": {
+          "title": "Barang",
+          "quantity": "{quantity} × {price}",
+          "subtotal": "Subtotal",
+          "shipping": "Ongkos kirim",
+          "total": "Total"
+        },
+        "customer": {
+          "title": "Pelanggan",
+          "guest": "Tamu",
+          "allOrders": "Semua pesanannya"
+        },
+        "shipping": {
+          "title": "Dikirim ke",
+          "courier": "Kurir: {courier}",
+          "flatRate": "Tarif flat",
+          "trackingNo": "Nomor resi: {trackingNo}",
+          "none": "Tidak ada yang dikirim: hanya produk digital."
+        },
+        "payment": {
+          "title": "Pembayaran",
+          "status": "Status",
+          "statuses": {
+            "pending": "Menunggu",
+            "paid": "Lunas",
+            "expired": "Kedaluwarsa",
+            "failed": "Gagal"
+          },
+          "method": "Metode",
+          "amount": "Jumlah",
+          "paidAt": "Dibayar",
+          "expiresAt": "Berlaku sampai",
+          "none": "Belum ada pembayaran."
+        },
+        "timeline": {
+          "title": "Riwayat",
+          "placed": "Pesanan dibuat",
+          "status": "Status: {status}",
+          "refund": "Refund {amount} ({method})",
+          "provider": "lewat penyedia pembayaran",
+          "bankTransfer": "lewat transfer bank",
+          "system": "Sistem",
+          "admin": "Admin"
+        },
+        "actions": {
+          "to": {
+            "processing": "Tandai diproses",
+            "delivered": "Tandai diterima",
+            "completed": "Tandai selesai"
+          },
+          "confirm": {
+            "processing": "Pesanan {number} akan tampil sedang disiapkan.",
+            "delivered": "Pesanan {number} akan tampil sudah diterima pelanggan.",
+            "completed": "Pesanan {number} akan ditutup sebagai selesai. Ini tidak bisa dibatalkan."
+          },
+          "saving": "Menyimpan…"
+        },
+        "notes": {
+          "title": "Catatan internal",
+          "description": "Hanya admin yang melihatnya; pelanggan tidak.",
+          "save": "Simpan catatan",
+          "saving": "Menyimpan…",
+          "saved": "Catatan disimpan."
+        }
       }
     }
   },
