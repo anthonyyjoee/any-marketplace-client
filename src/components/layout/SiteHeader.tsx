@@ -27,6 +27,14 @@ export function SiteHeader({ cart }: { cart: ReactNode }) {
                   {t('products')}
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/account"
+                  className="text-muted-foreground transition-colors duration-fast hover:text-foreground"
+                >
+                  {t('account')}
+                </Link>
+              </li>
             </ul>
           </nav>
           {cart}

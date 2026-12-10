@@ -1,0 +1,4 @@
+/** Public entry of the account feature (client side: components). */
+export { AccountNav } from './components/AccountNav';
+export { OrderDetail } from './components/OrderDetail';
+export { OrderHistory } from './components/OrderHistory';
