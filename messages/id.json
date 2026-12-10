@@ -795,6 +795,14 @@
       "retry": "Coba lagi",
       "continue": "Lanjut"
     },
+    "review": {
+      "paymentNote": "Anda akan membayar di halaman aman Xendit dengan QRIS, virtual account, e-wallet, atau kartu. Produk Anda ditahan selama 30 menit.",
+      "terms": "Dengan membuat pesanan, Anda menyetujui <link>syarat dan ketentuan</link> kami.",
+      "pay": "Buat pesanan dan bayar {total}",
+      "placing": "Membuat pesanan…",
+      "stillPlacing": "Pesanan Anda masih diproses. Tunggu sebentar, lalu coba lagi.",
+      "shippingChanged": "Ongkos kirim berubah. Pilih layanan pengiriman lagi."
+    },
     "validation": {
       "required": "Kolom ini wajib diisi.",
       "tooLong": "Isian ini terlalu panjang.",

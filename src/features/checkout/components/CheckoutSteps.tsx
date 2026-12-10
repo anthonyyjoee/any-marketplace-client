@@ -1,17 +1,21 @@
 'use client';
 
+import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { FormAlert } from '@/components/ui/form-alert';
 import type { Cart } from '@/features/cart';
 import { formatPhone, formatRupiah } from '@/lib/format';
 
 import type { Profile } from '../checkout.api';
+import { shippingQueryKeys } from '../checkout.constants';
 import type { CheckoutStep } from '../checkout.constants';
 import { contactDefaults, shippingDefaults } from '../checkout.defaults';
 import type { CheckoutContact, ShippingChoice } from '../checkout.types';
 import { CheckoutSummary } from './CheckoutSummary';
 import { ContactForm } from './ContactForm';
+import { PlaceOrder } from './PlaceOrder';
 import { ShippingForm } from './ShippingForm';
 import { StepSection } from './StepSection';
 import type { StepStatus } from './StepSection';
@@ -31,6 +35,8 @@ export function CheckoutSteps({ cart, profile }: CheckoutStepsProps) {
   const [step, setStep] = useState<CheckoutStep>('contact');
   const [contact, setContact] = useState<CheckoutContact | null>(null);
   const [shipping, setShipping] = useState<ShippingChoice | null>(null);
+  const [hasRateChanged, setHasRateChanged] = useState(false);
+  const queryClient = useQueryClient();
   const order: CheckoutStep[] = cart.hasPhysical
     ? ['contact', 'shipping', 'review']
     : ['contact', 'review'];
@@ -71,11 +77,16 @@ export function CheckoutSteps({ cart, profile }: CheckoutStepsProps) {
             onEdit={() => setStep('shipping')}
             summary={shipping ? <ShippingSummary choice={shipping} /> : null}
           >
+            {hasRateChanged ? <FormAlert>{t('review.shippingChanged')}</FormAlert> : null}
             <ShippingForm
-              defaultValues={shippingDefaults(shipping, contact)}
+              defaultValues={{
+                ...shippingDefaults(shipping, contact),
+                ...(hasRateChanged && { rate: '' }),
+              }}
               weightG={cart.weightG}
               onSubmit={(choice) => {
                 setShipping(choice);
+                setHasRateChanged(false);
                 setStep('review');
               }}
             />
@@ -86,7 +97,20 @@ export function CheckoutSteps({ cart, profile }: CheckoutStepsProps) {
           number={order.length}
           title={t('steps.review')}
           status={status('review')}
-        />
+        >
+          {contact ? (
+            <PlaceOrder
+              contact={contact}
+              shipping={shipping}
+              total={cart.subtotal + (shipping?.rate.cost ?? 0)}
+              onShippingChanged={() => {
+                void queryClient.invalidateQueries({ queryKey: shippingQueryKeys.allRates });
+                setHasRateChanged(true);
+                setStep('shipping');
+              }}
+            />
+          ) : null}
+        </StepSection>
       </div>
       <CheckoutSummary cart={cart} shippingCost={shipping?.rate.cost} />
     </div>
