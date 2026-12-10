@@ -7,6 +7,7 @@ import {
   cancelOrder,
   changeOrderStatus,
   refundOrder,
+  resetDownloads,
   saveOrderNotes,
   shipOrder,
 } from '../orders.api';
@@ -48,6 +49,14 @@ export function useRefundOrder(number: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (body: RefundOrderBody) => refundOrder(number, body),
+    onSuccess: (order) => storeOrder(queryClient, order),
+  });
+}
+
+export function useResetDownloads(number: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (itemId: string) => resetDownloads(number, itemId),
     onSuccess: (order) => storeOrder(queryClient, order),
   });
 }

@@ -96,6 +96,39 @@ describe('OrderDetail', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Notes saved.');
   });
 
+  it('gives a file back its downloads after asking', async () => {
+    const ebook = {
+      ...order.items[0]!,
+      id: 'item-2',
+      type: 'digital' as const,
+      name: { id: 'E-book Resep', en: 'Recipe e-book' },
+      options: [],
+      sku: 'EBOOK-1',
+      weightG: null,
+      downloads: { used: 5, max: 5, lastAt: '2026-12-10T04:00:00.000Z' },
+    };
+    const digital = { ...order, items: [ebook] };
+    vi.mocked(api.fetchOrder).mockResolvedValue(digital);
+    vi.mocked(api.resetDownloads).mockResolvedValue({
+      ...digital,
+      items: [{ ...ebook, downloads: { ...ebook.downloads, used: 0 } }],
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<OrderDetail number={order.number} />);
+
+    const items = await screen.findByRole('region', { name: 'Items' });
+    expect(items).toHaveTextContent('Downloads used: 5 of 5');
+    await user.click(within(items).getByRole('button', { name: 'Reset downloads' }));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('Reset downloads of Recipe e-book?');
+    await user.click(within(dialog).getByRole('button', { name: 'Reset downloads' }));
+
+    expect(api.resetDownloads).toHaveBeenCalledWith(order.number, 'item-2');
+    expect(await within(items).findByText(/Downloads used: 0 of 5/)).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(within(items).getByRole('button', { name: 'Reset downloads' })).toBeDisabled();
+  });
+
   it('says so when there is no such order', async () => {
     vi.mocked(api.fetchOrder).mockRejectedValue(
       new ApiError(404, { error: { code: 'NOT_FOUND', message: 'no' } }),

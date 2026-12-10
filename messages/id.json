@@ -571,7 +571,14 @@
           "quantity": "{quantity} × {price}",
           "subtotal": "Subtotal",
           "shipping": "Ongkos kirim",
-          "total": "Total"
+          "total": "Total",
+          "downloads": "Unduhan terpakai: {used} dari {max}",
+          "lastDownload": "terakhir {date}",
+          "resetDownloads": "Reset unduhan",
+          "resetTitle": "Reset unduhan {item}?",
+          "resetDescription": "Pelanggan sudah memakai {used} dari {max} unduhan. Reset memberikan {max} unduhan lagi, misalnya setelah file mereka hilang.",
+          "resetConfirm": "Reset unduhan",
+          "resetting": "Mereset…"
         },
         "customer": {
           "title": "Pelanggan",
@@ -610,7 +617,8 @@
           "provider": "lewat penyedia pembayaran",
           "bankTransfer": "lewat transfer bank",
           "system": "Sistem",
-          "admin": "Admin"
+          "admin": "Admin",
+          "downloadReset": "Unduhan direset: {item}"
         },
         "actions": {
           "to": {
@@ -899,7 +907,8 @@
         "statusUpdate": "Status diubah",
         "refundCreate": "Refund",
         "priceUpdate": "Harga diubah",
-        "stockUpdate": "Stok diubah"
+        "stockUpdate": "Stok diubah",
+        "downloadReset": "Unduhan direset"
       },
       "fields": {
         "status": "Status",
