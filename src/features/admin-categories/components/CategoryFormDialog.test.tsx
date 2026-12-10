@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/lib/api/api-error';
 import { showLanguage } from '@/test/localized';
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import * as api from '../categories.api';
 import type { AdminCategory } from '../categories.api';
@@ -46,7 +47,7 @@ describe('CategoryFormDialog', () => {
     await userEvent.clear(field('Slug (English)'));
     await userEvent.type(field('Slug (English)'), 'arabica');
     await userEvent.type(field('Name (English)'), ' Beans');
-    await userEvent.selectOptions(screen.getByLabelText('Parent category'), 'Minuman');
+    await chooseOption(userEvent, 'Parent category', 'Minuman');
     await userEvent.click(screen.getByRole('button', { name: 'Create category' }));
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());
@@ -80,8 +81,10 @@ describe('CategoryFormDialog', () => {
     expect(field('Name (Bahasa Indonesia)')).toHaveValue('Camilan');
     await userEvent.type(field('Name (Bahasa Indonesia)'), ' Gurih');
     expect(field('Slug (Bahasa Indonesia)')).toHaveValue(snacks.slug.id);
-    expect(screen.getByRole('option', { name: 'Minuman' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('combobox', { name: 'Parent category' }));
+    expect(await screen.findByRole('option', { name: 'Minuman' })).toBeInTheDocument();
     expect(screen.queryByRole('option', { name: 'Camilan' })).not.toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());

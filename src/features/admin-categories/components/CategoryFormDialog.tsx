@@ -15,7 +15,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { FormAlert } from '@/components/ui/form-alert';
-import { SelectField } from '@/components/ui/select-field';
+import { FormSelectField } from '@/components/ui/select-field';
 import { LocalizedField, useFormErrors } from '@/features/admin-shell';
 import type { routing } from '@/i18n/routing';
 import { SLUG_MAX_LENGTH, slugify } from '@/lib/slug';
@@ -54,6 +54,7 @@ export function CategoryFormDialog({ category, categories, onClose }: CategoryFo
   const isParentLocked = isEditing && parents.length === 0;
   const {
     register,
+    control,
     handleSubmit,
     setError,
     setValue,
@@ -118,21 +119,19 @@ export function CategoryFormDialog({ category, categories, onClose }: CategoryFo
               en: fieldError(errors.slug?.en, SLUG_MAX_LENGTH),
             }}
           />
-          <SelectField
+          <FormSelectField
             id="category-parent"
             label={t('parent')}
             hint={isParentLocked ? t('parentLocked') : undefined}
             error={fieldError(errors.parentId)}
             disabled={isParentLocked}
-            {...register('parentId')}
-          >
-            <option value="">{t('topLevel')}</option>
-            {parents.map((parent) => (
-              <option key={parent.id} value={parent.id}>
-                {parent.name.id}
-              </option>
-            ))}
-          </SelectField>
+            control={control}
+            name="parentId"
+            options={[
+              { value: '', label: t('topLevel') },
+              ...parents.map((parent) => ({ value: parent.id, label: parent.name.id })),
+            ]}
+          />
         </form>
         <DialogFooter>
           <DialogClose asChild>

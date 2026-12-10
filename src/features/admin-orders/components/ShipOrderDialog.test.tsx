@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api/api-error';
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import * as api from '../orders.api';
 import { buildOrder } from '../orders.fixtures';
@@ -45,7 +46,7 @@ describe('shipping an order', () => {
     vi.mocked(api.shipOrder).mockResolvedValue(shipped);
     const { user, dialog } = await openDialog();
 
-    expect(within(dialog).getByLabelText('Courier')).toHaveDisplayValue(
+    expect(within(dialog).getByRole('combobox', { name: 'Courier' })).toHaveTextContent(
       'As chosen at checkout: JNE REG',
     );
     await user.type(within(dialog).getByLabelText('Tracking number (resi)'), 'JNE0123');
@@ -62,7 +63,7 @@ describe('shipping an order', () => {
     const { user, dialog } = await openDialog();
 
     await user.type(within(dialog).getByLabelText('Tracking number (resi)'), 'SC1');
-    await user.selectOptions(await within(dialog).findByLabelText('Courier'), 'sicepat');
+    await chooseOption(user, 'Courier', 'SiCepat');
     await user.type(within(dialog).getByLabelText('Service'), 'BEST');
     await user.click(within(dialog).getByRole('button', { name: 'Mark as shipped' }));
 

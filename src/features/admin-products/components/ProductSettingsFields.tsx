@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useFormContext, useWatch } from 'react-hook-form';
 
-import { SelectField } from '@/components/ui/select-field';
+import { FormSelectField } from '@/components/ui/select-field';
 import { categoryOptions, useCategories } from '@/features/admin-categories';
 import { useFieldError } from '@/features/admin-shell';
 
@@ -16,7 +16,6 @@ type ProductSettingsFieldsProps = { isCreating: boolean; isArchived: boolean };
 export function ProductSettingsFields({ isCreating, isArchived }: ProductSettingsFieldsProps) {
   const t = useTranslations('admin.products');
   const {
-    register,
     control,
     formState: { errors },
   } = useFormContext<ProductFormValues>();
@@ -26,65 +25,53 @@ export function ProductSettingsFields({ isCreating, isArchived }: ProductSetting
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <SelectField
+      <FormSelectField
         id="product-type"
         label={t('form.type')}
         hint={isCreating ? t('form.typeHint') : undefined}
         disabled={!isCreating}
-        {...register('type')}
-      >
-        {PRODUCT_TYPES.map((value) => (
-          <option key={value} value={value}>
-            {t(`type.${value}`)}
-          </option>
-        ))}
-      </SelectField>
+        control={control}
+        name="type"
+        options={PRODUCT_TYPES.map((value) => ({ value, label: t(`type.${value}`) }))}
+      />
       {type === 'digital' ? (
-        <SelectField
+        <FormSelectField
           id="product-delivery"
           label={t('form.delivery')}
           error={fieldError(errors.digitalDelivery)}
-          {...register('digitalDelivery')}
-        >
-          <option value="">{t('form.deliveryChoose')}</option>
-          {DIGITAL_DELIVERIES.map((value) => (
-            <option key={value} value={value}>
-              {t(`delivery.${value}`)}
-            </option>
-          ))}
-        </SelectField>
+          control={control}
+          name="digitalDelivery"
+          options={[
+            { value: '', label: t('form.deliveryChoose') },
+            ...DIGITAL_DELIVERIES.map((value) => ({ value, label: t(`delivery.${value}`) })),
+          ]}
+        />
       ) : null}
-      <SelectField
+      <FormSelectField
         id="product-status"
         label={t('form.status')}
         hint={isArchived ? t('form.archivedHint') : t('form.statusHint')}
         error={fieldError(errors.status)}
-        {...register('status')}
-      >
-        {isArchived ? (
-          <option value="archived" disabled>
-            {t('status.archived')}
-          </option>
-        ) : null}
-        {EDITABLE_STATUSES.map((value) => (
-          <option key={value} value={value}>
-            {t(`status.${value}`)}
-          </option>
-        ))}
-      </SelectField>
-      <SelectField
+        control={control}
+        name="status"
+        options={[
+          ...(isArchived
+            ? [{ value: 'archived', label: t('status.archived'), disabled: true }]
+            : []),
+          ...EDITABLE_STATUSES.map((value) => ({ value, label: t(`status.${value}`) })),
+        ]}
+      />
+      <FormSelectField
         id="product-category"
         label={t('form.category')}
         error={fieldError(errors.categoryId)}
-        {...register('categoryId')}
-      >
-        <option value="">{t('form.noCategory')}</option>
-        {categoryOptions(categories.data ?? []).map(({ value, label }) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </SelectField>
+        control={control}
+        name="categoryId"
+        options={[
+          { value: '', label: t('form.noCategory') },
+          ...categoryOptions(categories.data ?? []),
+        ]}
+      />
     </div>
   );
 }

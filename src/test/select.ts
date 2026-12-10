@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 
-/** Opens the select named `select` and picks the option named `option`, as a user would. */
+/** Opens the select named `select` and picks the option named `option`, as a user would (`userEvent` or a `setup()` instance). */
 export async function chooseOption(
-  user: UserEvent,
+  user: Pick<UserEvent, 'click'>,
   select: string | RegExp,
   option: string | RegExp,
 ): Promise<void> {

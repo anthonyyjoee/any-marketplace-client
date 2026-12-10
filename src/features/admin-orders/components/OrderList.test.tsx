@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api/api-error';
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import * as api from '../orders.api';
 import { buildOrderListItem } from '../orders.fixtures';
@@ -82,7 +83,7 @@ describe('OrderList', () => {
     renderWithProviders(<OrderList />);
     await screen.findByRole('row', { name: /INV-20261210-0001/ });
 
-    await user.selectOptions(screen.getByLabelText('Status'), 'shipped');
+    await chooseOption(user, 'Status', 'Shipped');
     expect(lastUrl()).toBe('/admin/orders?status=shipped');
 
     await user.click(screen.getByRole('button', { name: 'Total' }));

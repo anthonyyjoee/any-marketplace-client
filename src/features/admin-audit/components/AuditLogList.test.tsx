@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import * as api from '../audit.api';
 import type { AuditLogItem } from '../audit.api';
@@ -118,7 +119,7 @@ describe('AuditLogList', () => {
       action: 'refund.create',
       from: '2026-12-01',
     });
-    await user.selectOptions(screen.getByLabelText('Change'), 'price.update');
+    await chooseOption(user, 'Change', 'Price changed');
     expect(navigation.replace).toHaveBeenLastCalledWith(
       '/admin/audit-logs?entity=order&action=price.update&from=2026-12-01',
       { scroll: false },

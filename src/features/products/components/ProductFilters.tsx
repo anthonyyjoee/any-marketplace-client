@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { NativeSelect } from '@/components/ui/native-select';
+import { Select } from '@/components/ui/select';
 import type { CategoryWithDepth } from '@/features/categories';
 import { getPathname } from '@/i18n/navigation';
 
@@ -51,24 +51,31 @@ export function ProductFilters({ query, categories }: ProductFiltersProps) {
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="products-category">{t('category')}</Label>
-        <NativeSelect id="products-category" name="category" defaultValue={query.category ?? ''}>
-          <option value="">{t('allCategories')}</option>
-          {categories.map(({ category, depth }) => (
-            <option key={category.id} value={category.slug}>
-              {'  '.repeat(depth) + category.name}
-            </option>
-          ))}
-        </NativeSelect>
+        <Select
+          id="products-category"
+          name="category"
+          defaultValue={query.category ?? ''}
+          options={[
+            { value: '', label: t('allCategories') },
+            ...categories.map(({ category, depth }) => ({
+              value: category.slug,
+              label: category.name,
+              depth,
+            })),
+          ]}
+        />
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="products-sort">{t('sort')}</Label>
-        <NativeSelect id="products-sort" name="sort" defaultValue={query.sort}>
-          {PRODUCT_SORTS.map((sort) => (
-            <option key={sort} value={sort}>
-              {t(`sorts.${SORT_LABELS[sort]}`)}
-            </option>
-          ))}
-        </NativeSelect>
+        <Select
+          id="products-sort"
+          name="sort"
+          defaultValue={query.sort}
+          options={PRODUCT_SORTS.map((sort) => ({
+            value: sort,
+            label: t(`sorts.${SORT_LABELS[sort]}`),
+          }))}
+        />
       </div>
       <Button type="submit">
         <Search aria-hidden />

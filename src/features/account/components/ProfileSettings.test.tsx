@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Profile } from '@/features/checkout';
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import { updateProfile } from '../account.api';
 import { ProfileSettings } from './ProfileSettings';
@@ -39,7 +40,7 @@ describe('ProfileSettings', () => {
 
     expect(await screen.findByLabelText('Email')).toHaveValue('siti@example.com');
     await userEvent.type(screen.getByLabelText('Phone number'), '0812 3456 7890');
-    await userEvent.selectOptions(screen.getByLabelText('Email language'), 'en');
+    await chooseOption(userEvent, 'Email language', 'English');
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByText('Your details are saved.')).toBeInTheDocument();

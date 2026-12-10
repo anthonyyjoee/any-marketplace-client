@@ -20,7 +20,6 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { NativeSelect } from '@/components/ui/native-select';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { brand } from '@/config/brand';
@@ -171,18 +170,34 @@ export default function ThemePreviewPage() {
               <Input aria-invalid defaultValue="0812" />
             </label>
             <Input disabled placeholder="Disabled" aria-label="Disabled" />
-            <label className="grid gap-1.5 text-sm font-medium">
-              Status
-              <NativeSelect defaultValue="active">
-                <option value="active">Active</option>
-                <option value="draft">Draft</option>
-                <option value="archived">Archived</option>
-              </NativeSelect>
-            </label>
             <div className="grid gap-1.5 text-sm font-medium">
-              Category (styled)
+              Variant
               <Select
-                aria-label="Category (styled)"
+                aria-label="Variant"
+                defaultValue=""
+                options={[
+                  { value: '', label: 'Any option' },
+                  {
+                    label: 'Size',
+                    options: [
+                      { value: 'size-250', label: '250 g' },
+                      { value: 'size-1000', label: '1 kg' },
+                    ],
+                  },
+                  {
+                    label: 'Grind',
+                    options: [
+                      { value: 'grind-whole', label: 'Whole bean' },
+                      { value: 'grind-fine', label: 'Fine' },
+                    ],
+                  },
+                ]}
+              />
+            </div>
+            <div className="grid gap-1.5 text-sm font-medium">
+              Category
+              <Select
+                aria-label="Category"
                 defaultValue=""
                 options={[
                   { value: '', label: 'All categories' },

@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import { FormAlert } from '@/components/ui/form-alert';
 import { FormField } from '@/components/ui/form-field';
-import { SelectField } from '@/components/ui/select-field';
+import { FormSelectField } from '@/components/ui/select-field';
 import { useFormErrors } from '@/features/admin-shell';
 import { formatRupiah } from '@/lib/format';
 
@@ -89,19 +89,15 @@ export function RefundOrderDialog({ order, onClose }: RefundOrderDialogProps) {
           className="flex flex-col gap-4"
         >
           {formError ? <FormAlert>{formError}</FormAlert> : null}
-          <SelectField
+          <FormSelectField
             id="refund-method"
             label={t('method')}
             hint={t(`methodHints.${method}`, { method: order.payment?.method ?? '—' })}
             error={fieldError(errors.method)}
-            {...register('method')}
-          >
-            {REFUND_METHODS.map((value) => (
-              <option key={value} value={value}>
-                {t(`methods.${value}`)}
-              </option>
-            ))}
-          </SelectField>
+            control={control}
+            name="method"
+            options={REFUND_METHODS.map((value) => ({ value, label: t(`methods.${value}`) }))}
+          />
           <FormField
             id="refund-amount"
             label={t('amount')}

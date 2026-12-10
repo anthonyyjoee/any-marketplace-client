@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api/api-error';
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import * as api from '../products.api';
 import { buildListItem, buildProduct } from '../products.fixtures';
@@ -100,9 +101,9 @@ describe('ProductList', () => {
     renderWithProviders(<ProductList />);
     await screen.findByRole('row', { name: /Kopi Gayo/ });
 
-    await userEvent.selectOptions(screen.getByLabelText('Status'), 'Archived');
+    await chooseOption(userEvent, 'Status', 'Archived');
     expect(lastUrl()).toBe('/admin/products?status=archived');
-    await userEvent.selectOptions(screen.getByLabelText('Type'), 'Digital');
+    await chooseOption(userEvent, 'Type', 'Digital');
     expect(lastUrl()).toBe('/admin/products?type=digital');
     await userEvent.click(screen.getByRole('button', { name: 'Product' }));
     expect(lastUrl()).toBe('/admin/products?sort=name%3Aasc');

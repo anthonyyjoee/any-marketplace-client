@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/lib/api/api-error';
 import { showLanguage } from '@/test/localized';
 import { renderWithProviders } from '@/test/render';
+import { chooseOption } from '@/test/select';
 
 import { MAX_IMAGE_BYTES } from '../admin-products.constants';
 import * as media from '../media.api';
@@ -108,20 +109,26 @@ describe('ImagesEditor', () => {
       ...withOptions,
       images: [first, linked, third],
     });
-    renderWithProviders(<ImagesEditor product={withOptions} />);
+    const { unmount } = renderWithProviders(<ImagesEditor product={withOptions} />);
     const select = screen.getByRole('combobox', { name: 'Show image 2 for' });
 
-    expect(select).toHaveValue('');
+    expect(select).toHaveTextContent('Any choice');
     expect(select).toHaveAccessibleDescription(
       'When a buyer picks this value, the store shows this image.',
     );
-    await userEvent.selectOptions(select, 'Gelap');
+    await chooseOption(userEvent, 'Show image 2 for', 'Gelap');
 
     expect(media.updateImageOption).toHaveBeenCalledWith(withOptions.id, second.id, {
       key: 'roast',
       value: 'dark',
     });
-    await userEvent.selectOptions(select, 'Any choice');
+    // The page shows the saved product, with the image now linked to the value.
+    unmount();
+    renderWithProviders(
+      <ImagesEditor product={{ ...withOptions, images: [first, linked, third] }} />,
+    );
+    expect(screen.getByRole('combobox', { name: 'Show image 2 for' })).toHaveTextContent('Gelap');
+    await chooseOption(userEvent, 'Show image 2 for', 'Any choice');
     expect(media.updateImageOption).toHaveBeenLastCalledWith(withOptions.id, second.id, null);
   });
 

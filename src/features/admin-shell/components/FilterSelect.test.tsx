@@ -1,6 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+
+import { chooseOption } from '@/test/select';
 
 import { FilterSelect } from './FilterSelect';
 
@@ -20,7 +22,7 @@ describe('FilterSelect', () => {
       />,
     );
 
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Status' }), 'Draft');
+    await chooseOption(userEvent, 'Status', 'Draft');
 
     expect(onChange).toHaveBeenCalledWith('draft');
   });
