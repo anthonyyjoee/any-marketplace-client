@@ -129,7 +129,8 @@
       "categories": "Categories",
       "products": "Products",
       "shipping": "Shipping",
-      "orders": "Orders"
+      "orders": "Orders",
+      "customers": "Customers"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -555,7 +556,8 @@
         "customer": {
           "title": "Customer",
           "guest": "Guest",
-          "allOrders": "All their orders"
+          "allOrders": "All their orders",
+          "profile": "Customer page"
         },
         "shipping": {
           "title": "Ship to",
@@ -716,6 +718,48 @@
           "license_keys": "No keys left"
         },
         "more": "And {count} more."
+      }
+    },
+    "customers": {
+      "metaTitle": "Customers",
+      "title": "Customers",
+      "description": "Customer accounts and what they have ordered. Guests aren't listed.",
+      "search": "Search name, email or phone",
+      "table": {
+        "caption": "Customers",
+        "customer": "Customer",
+        "unnamed": "No name",
+        "orders": "Orders",
+        "spent": "Spent",
+        "lastOrder": "Last order",
+        "never": "None yet",
+        "joined": "Joined",
+        "empty": "No customers match."
+      },
+      "detail": {
+        "metaTitle": "Customer",
+        "back": "All customers",
+        "loading": "Loading the customer…",
+        "unnamed": "No name",
+        "joined": "Joined {date}",
+        "contact": "Contact",
+        "email": "Email",
+        "phone": "Phone",
+        "language": "Email language",
+        "languages": {
+          "id": "Indonesian",
+          "en": "English"
+        },
+        "spending": "Orders",
+        "totalSpent": "Spent",
+        "orderCount": "Orders placed",
+        "lastOrder": "Last order",
+        "addresses": "Addresses",
+        "noAddresses": "No saved addresses.",
+        "default": "Default",
+        "recentOrders": "Latest orders",
+        "allOrders": "All their orders",
+        "noOrders": "No orders yet."
       }
     }
   },

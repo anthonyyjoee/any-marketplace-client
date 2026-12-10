@@ -129,7 +129,8 @@
       "categories": "Kategori",
       "products": "Produk",
       "shipping": "Pengiriman",
-      "orders": "Pesanan"
+      "orders": "Pesanan",
+      "customers": "Pelanggan"
     },
     "shell": {
       "skipToContent": "Langsung ke konten",
@@ -555,7 +556,8 @@
         "customer": {
           "title": "Pelanggan",
           "guest": "Tamu",
-          "allOrders": "Semua pesanannya"
+          "allOrders": "Semua pesanannya",
+          "profile": "Halaman pelanggan"
         },
         "shipping": {
           "title": "Dikirim ke",
@@ -716,6 +718,48 @@
           "license_keys": "Kunci habis"
         },
         "more": "Dan {count} lainnya."
+      }
+    },
+    "customers": {
+      "metaTitle": "Pelanggan",
+      "title": "Pelanggan",
+      "description": "Akun pelanggan dan pesanan mereka. Tamu tidak ditampilkan.",
+      "search": "Cari nama, email, atau nomor HP",
+      "table": {
+        "caption": "Daftar pelanggan",
+        "customer": "Pelanggan",
+        "unnamed": "Tanpa nama",
+        "orders": "Pesanan",
+        "spent": "Belanja",
+        "lastOrder": "Pesanan terakhir",
+        "never": "Belum ada",
+        "joined": "Bergabung",
+        "empty": "Tidak ada pelanggan yang cocok."
+      },
+      "detail": {
+        "metaTitle": "Pelanggan",
+        "back": "Semua pelanggan",
+        "loading": "Memuat pelanggan…",
+        "unnamed": "Tanpa nama",
+        "joined": "Bergabung {date}",
+        "contact": "Kontak",
+        "email": "Email",
+        "phone": "Nomor HP",
+        "language": "Bahasa email",
+        "languages": {
+          "id": "Bahasa Indonesia",
+          "en": "Inggris"
+        },
+        "spending": "Pesanan",
+        "totalSpent": "Total belanja",
+        "orderCount": "Jumlah pesanan",
+        "lastOrder": "Pesanan terakhir",
+        "addresses": "Alamat",
+        "noAddresses": "Belum ada alamat tersimpan.",
+        "default": "Utama",
+        "recentOrders": "Pesanan terbaru",
+        "allOrders": "Semua pesanannya",
+        "noOrders": "Belum ada pesanan."
       }
     }
   },
