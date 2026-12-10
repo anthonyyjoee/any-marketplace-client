@@ -10,7 +10,7 @@
 
 1. Merge the PR into `main` (CI green: lint, typecheck, unit tests, i18n check, build, bundle size).
 2. CI builds with `opennextjs-cloudflare build` and deploys with `npm run deploy -- --env staging`.
-3. CI then runs Lighthouse CI and the Playwright tests against staging (`BASE_URL=https://staging.<domain> npm run e2e`).
+3. Run the Playwright tests that don't pay against staging ([run the end-to-end tests](run-e2e.md#against-staging)), and Lighthouse on the landing and product pages.
 
 ## Production
 

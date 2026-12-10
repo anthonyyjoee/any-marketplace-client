@@ -160,7 +160,7 @@ Rules marked **(lint)** are enforced by ESLint or the TypeScript compiler; the r
 ## Tests
 
 - Vitest + Testing Library for components and hooks with logic (cart totals, variant picker, formatters).
-- Playwright in `e2e/` for the main flows: guest buys a physical item, customer buys a digital item and downloads it, admin adds a product and ships an order. Runs against staging with Xendit test mode.
+- Playwright in `e2e/` for the main flows: guest buys a physical item, customer buys a digital item and downloads it, admin adds a product and ships an order. Runs against a local stack whose API pays through its fake payment page ([run the end-to-end tests](how-to/run-e2e.md)).
 
 ## Git
 
