@@ -127,7 +127,8 @@
       "label": "Menu admin",
       "home": "Beranda",
       "categories": "Kategori",
-      "products": "Produk"
+      "products": "Produk",
+      "shipping": "Pengiriman"
     },
     "shell": {
       "skipToContent": "Langsung ke konten",
@@ -156,7 +157,9 @@
         "compareAtTooLow": "Harga coret harus lebih tinggi dari harga.",
         "skuFormat": "Gunakan huruf, angka, titik, tanda hubung, atau garis bawah, mis. KOPI-250.",
         "positive": "Harus lebih dari 0.",
-        "duplicate": "Nilai ini sudah ada di opsi yang sama."
+        "duplicate": "Nilai ini sudah ada di opsi yang sama.",
+        "atLeastOne": "Pilih paling sedikit satu.",
+        "tooMany": "Pilih paling banyak {max}."
       },
       "languages": "Bahasa untuk {field}",
       "languageHasError": "(ada kesalahan)"
@@ -462,6 +465,34 @@
         "confirm": "Arsipkan",
         "archiving": "Mengarsipkan…"
       }
+    },
+    "shippingSettings": {
+      "metaTitle": "Pengaturan pengiriman",
+      "title": "Pengiriman",
+      "description": "Lokasi asal paket, kurir yang ditawarkan saat checkout, dan tarif flat saat tarif kurir tidak tersedia.",
+      "origin": {
+        "title": "Lokasi asal",
+        "description": "Tempat paket dikirim. Ongkos kirim dari kurir dihitung dari sini.",
+        "label": "Lokasi asal",
+        "hint": "Ketik kelurahan, kecamatan, atau kode pos tempat Anda mengirim paket (minimal 3 karakter), lalu pilih dari daftar.",
+        "missing": "Lokasi asal belum diatur. Sampai diatur, checkout memakai tarif flat."
+      },
+      "couriers": {
+        "title": "Kurir",
+        "description": "Ditawarkan saat checkout, paling banyak {max}. Pembeli memilih dari layanan dan harga setiap kurir.",
+        "label": "Kurir yang ditawarkan"
+      },
+      "flatRates": {
+        "title": "Tarif flat",
+        "description": "Ongkos kirim per pesanan saat tarif kurir tidak tersedia, menurut tujuan paket.",
+        "hint": "Dalam rupiah, mis. 20000.",
+        "sameCity": "Kota yang sama",
+        "sameProvince": "Provinsi yang sama",
+        "elsewhere": "Tempat lain di Indonesia"
+      },
+      "save": "Simpan",
+      "saving": "Menyimpan…",
+      "saved": "Tersimpan."
     }
   },
   "store": {

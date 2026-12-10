@@ -1,12 +1,17 @@
-import { FolderTree, LayoutDashboard, Package } from 'lucide-react';
+import { FolderTree, LayoutDashboard, Package, Truck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-import { ADMIN_CATEGORIES, ADMIN_HOME, ADMIN_PRODUCTS } from '@/config/admin';
+import {
+  ADMIN_CATEGORIES,
+  ADMIN_HOME,
+  ADMIN_PRODUCTS,
+  ADMIN_SHIPPING_SETTINGS,
+} from '@/config/admin';
 
 export type AdminNavItem = {
   href: string;
   /** Its label's key under `admin.nav`. */
-  labelKey: 'home' | 'products' | 'categories';
+  labelKey: 'home' | 'products' | 'categories' | 'shipping';
   icon: LucideIcon;
 };
 
@@ -15,6 +20,7 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
   { href: ADMIN_HOME, labelKey: 'home', icon: LayoutDashboard },
   { href: ADMIN_PRODUCTS, labelKey: 'products', icon: Package },
   { href: ADMIN_CATEGORIES, labelKey: 'categories', icon: FolderTree },
+  { href: ADMIN_SHIPPING_SETTINGS, labelKey: 'shipping', icon: Truck },
 ];
 
 /** One admin edits the data, so a list fetched half a minute ago is still fresh. */
