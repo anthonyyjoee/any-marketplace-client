@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { NativeSelect } from '@/components/ui/native-select';
+import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { brand } from '@/config/brand';
 
@@ -178,6 +179,20 @@ export default function ThemePreviewPage() {
                 <option value="archived">Archived</option>
               </NativeSelect>
             </label>
+            <div className="grid gap-1.5 text-sm font-medium">
+              Category (styled)
+              <Select
+                aria-label="Category (styled)"
+                defaultValue=""
+                options={[
+                  { value: '', label: 'All categories' },
+                  { value: 'coffee', label: 'Coffee' },
+                  { value: 'single-origin', label: 'Single origin', depth: 1 },
+                  { value: 'tea', label: 'Tea' },
+                  { value: 'gear', label: 'Brewing gear', disabled: true },
+                ]}
+              />
+            </div>
             <label className="grid gap-1.5 text-sm font-medium">
               Description
               <Textarea placeholder="Ceritakan produk Anda" />
