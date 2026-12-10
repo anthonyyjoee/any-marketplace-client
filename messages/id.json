@@ -38,7 +38,11 @@
     "PAYMENT_PROVIDER_ERROR": "Pembayaran belum bisa dimulai saat ini. Tidak ada tagihan; silakan coba lagi.",
     "INTERNAL_ERROR": "Terjadi kesalahan di sistem kami. Silakan coba lagi.",
     "NETWORK_ERROR": "Tidak dapat terhubung ke server. Periksa koneksi Anda, lalu coba lagi.",
-    "invalidField": "Isian ini tidak valid."
+    "invalidField": "Isian ini tidak valid.",
+    "INVALID_STATUS_TRANSITION": "Status pesanan tidak bisa diubah ke status itu dari status sekarang. Muat ulang lalu coba lagi.",
+    "REFUND_NOT_SUPPORTED": "Metode pembayaran ini tidak bisa di-refund lewat penyedia pembayaran. Kembalikan dana lewat transfer bank lalu catat di sini.",
+    "PARTIAL_REFUND_NOT_SUPPORTED": "Metode pembayaran ini hanya bisa di-refund penuh lewat penyedia pembayaran.",
+    "REFUND_TOO_LARGE": "Jumlahnya melebihi sisa dana yang bisa dikembalikan untuk pesanan ini."
   },
   "auth": {
     "layout": {
@@ -128,7 +132,8 @@
       "home": "Beranda",
       "categories": "Kategori",
       "products": "Produk",
-      "shipping": "Pengiriman"
+      "shipping": "Pengiriman",
+      "orders": "Pesanan"
     },
     "shell": {
       "skipToContent": "Langsung ke konten",
@@ -493,6 +498,51 @@
       "save": "Simpan",
       "saving": "Menyimpan…",
       "saved": "Tersimpan."
+    },
+    "orders": {
+      "metaTitle": "Pesanan",
+      "title": "Pesanan",
+      "description": "Cari pesanan, tindak lanjuti, dan kirim.",
+      "search": "Cari nomor, nama, atau email",
+      "filters": {
+        "status": "Status",
+        "allStatuses": "Semua status",
+        "type": "Isi",
+        "allTypes": "Semua pesanan",
+        "types": {
+          "physical": "Ada barang dikirim",
+          "digital": "Hanya digital"
+        },
+        "from": "Dari",
+        "to": "Sampai",
+        "clearCustomer": "Tampilkan pesanan semua pelanggan"
+      },
+      "status": {
+        "pending_payment": "Menunggu pembayaran",
+        "paid": "Dibayar",
+        "processing": "Diproses",
+        "shipped": "Dikirim",
+        "delivered": "Diterima",
+        "completed": "Selesai",
+        "cancelled": "Dibatalkan",
+        "refunded": "Dana dikembalikan"
+      },
+      "contents": {
+        "physical": "Dikirim",
+        "digital": "Digital",
+        "mixed": "Dikirim + digital"
+      },
+      "table": {
+        "caption": "Daftar pesanan",
+        "order": "Pesanan",
+        "customer": "Pelanggan",
+        "guest": "Tamu",
+        "contents": "Isi",
+        "items": "{count} barang",
+        "total": "Total",
+        "placed": "Dibuat",
+        "empty": "Tidak ada pesanan yang cocok."
+      }
     }
   },
   "store": {

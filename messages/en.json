@@ -38,7 +38,11 @@
     "PAYMENT_PROVIDER_ERROR": "We can't start the payment right now. Nothing was charged; please try again.",
     "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
     "NETWORK_ERROR": "Can't reach the server. Check your connection and try again.",
-    "invalidField": "This field isn't valid."
+    "invalidField": "This field isn't valid.",
+    "INVALID_STATUS_TRANSITION": "The order can't move to that status from where it is now. Reload it and try again.",
+    "REFUND_NOT_SUPPORTED": "This payment method can't be refunded through the payment provider. Pay the customer back by bank transfer and record it.",
+    "PARTIAL_REFUND_NOT_SUPPORTED": "This payment method can only be refunded in full through the payment provider.",
+    "REFUND_TOO_LARGE": "That's more than is left to refund on this order."
   },
   "auth": {
     "layout": {
@@ -128,7 +132,8 @@
       "home": "Home",
       "categories": "Categories",
       "products": "Products",
-      "shipping": "Shipping"
+      "shipping": "Shipping",
+      "orders": "Orders"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -493,6 +498,51 @@
       "save": "Save",
       "saving": "Saving…",
       "saved": "Saved."
+    },
+    "orders": {
+      "metaTitle": "Orders",
+      "title": "Orders",
+      "description": "Find orders, follow them up and ship them.",
+      "search": "Search number, name or email",
+      "filters": {
+        "status": "Status",
+        "allStatuses": "All statuses",
+        "type": "Contents",
+        "allTypes": "All orders",
+        "types": {
+          "physical": "Something to ship",
+          "digital": "Digital only"
+        },
+        "from": "From",
+        "to": "To",
+        "clearCustomer": "Show every customer's orders"
+      },
+      "status": {
+        "pending_payment": "Awaiting payment",
+        "paid": "Paid",
+        "processing": "Processing",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "refunded": "Refunded"
+      },
+      "contents": {
+        "physical": "To ship",
+        "digital": "Digital",
+        "mixed": "To ship + digital"
+      },
+      "table": {
+        "caption": "Orders",
+        "order": "Order",
+        "customer": "Customer",
+        "guest": "Guest",
+        "contents": "Contents",
+        "items": "{count, plural, one {# item} other {# items}}",
+        "total": "Total",
+        "placed": "Placed",
+        "empty": "No orders match."
+      }
     }
   },
   "store": {

@@ -187,6 +187,65 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get dashboard stats
+         * @description Revenue for today and the last 7 and 30 days, orders by status, and stock running low (5 units or fewer). Revenue counts orders by the day they were paid.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The dashboard stats */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["DashboardStats"];
+                        };
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/shipping/destinations": {
         parameters: {
             query?: never;
@@ -379,6 +438,121 @@ export interface paths {
                     content: {
                         "application/json": {
                             data: components["schemas"]["AdminShippingSettings"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/settings/store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get store settings
+         * @description The store profile and email sender; the defaults until the admin first saves them.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The store settings */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminStoreSettings"];
+                        };
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Save store settings
+         * @description The store profile and email sender (ADM-6). Emails and invoices use them from then on.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["StoreSettings"];
+                };
+            };
+            responses: {
+                /** @description The saved store settings */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminStoreSettings"];
                         };
                     };
                 };
@@ -2652,6 +2826,693 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List orders
+         * @description Every order, filtered, searched and sorted, newest first by default (ADM-4).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    /** @description Part of the order number, or of the customer’s name or email */
+                    q?: string;
+                    status?: "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "completed" | "cancelled" | "refunded";
+                    /** @description `physical`: orders with something to ship; `digital`: orders with nothing to ship */
+                    type?: "physical" | "digital";
+                    /** @description Placed on or after this day, in Jakarta time (YYYY-MM-DD) */
+                    from?: string;
+                    /** @description Placed on or before this day, in Jakarta time (YYYY-MM-DD) */
+                    to?: string;
+                    /** @description Placed by this customer account */
+                    customerId?: string;
+                    sort?: "createdAt:desc" | "createdAt:asc" | "total:desc" | "total:asc";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A page of orders */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminOrderListItem"][];
+                            meta: components["schemas"]["PageMeta"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get an order
+         * @description Everything about one order: the customer, items in both languages, shipping, the latest payment, internal notes and the history of its changes (ADM-4).
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The order */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminOrder"];
+                        };
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{number}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change an order’s status
+         * @description Moves the order to processing, delivered or completed, as its `nextStatuses` allow, and records who did it. Shipping, cancelling and refunding have their own actions. 409 `INVALID_STATUS_TRANSITION` when the order’s status doesn’t allow the change.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ChangeOrderStatusRequest"];
+                };
+            };
+            responses: {
+                /** @description The order, changed */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminOrder"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Conflicts with the current state */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{number}/ship": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ship an order
+         * @description Records the tracking number, marks a paid or processing order shipped and emails the customer (SHP-3). `courier` and `service` replace the ones chosen at checkout, for example for an order at the flat rate. 409 `INVALID_STATUS_TRANSITION` when `canShip` is false.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ShipOrderRequest"];
+                };
+            };
+            responses: {
+                /** @description The order, shipped */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminOrder"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Conflicts with the current state */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{number}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save an order’s internal notes
+         * @description Notes for the store only; the customer never sees them.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["OrderNotesRequest"];
+                };
+            };
+            responses: {
+                /** @description The order */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminOrder"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{number}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel an unpaid order
+         * @description Cancels an order still waiting for payment and gives its stock back, recording who did it. A paid order is refunded instead. If the customer still pays the old payment page, the order re-opens when its stock is there. 409 `INVALID_STATUS_TRANSITION` when `canCancel` is false.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The order, cancelled */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminOrder"];
+                        };
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Conflicts with the current state */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{number}/packing-slip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get an order’s packing slip
+         * @description What goes in the parcel and where it goes, for printing. 409 `INVALID_STATUS_TRANSITION` for an order with nothing to ship or not paid for.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The packing slip */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["PackingSlip"];
+                        };
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Conflicts with the current state */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/orders/{number}/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refund an order
+         * @description Gives all or part of a paid order’s payment back, or records that the store paid it back by bank transfer (for virtual accounts and retail outlets, which the provider can’t refund). A bank transfer counts at once; through the provider, the refund may stay pending until its callback; once refunds give back the whole payment, the order is refunded, and an order not sent yet gives its stock back. 409 `REFUND_TOO_LARGE` above `refundable`, `REFUND_NOT_SUPPORTED` or `PARTIAL_REFUND_NOT_SUPPORTED` when the payment can’t be refunded that way (virtual accounts and retail outlets can’t), `INVALID_STATUS_TRANSITION` when `canRefund` is false; 502 when the provider failed.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The order number, e.g. INV-20261210-0001 */
+                    number: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["RefundOrderRequest"];
+                };
+            };
+            responses: {
+                /** @description The order, with the refund */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminOrder"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Conflicts with the current state */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description An outside service failed */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/orders/{number}/invoice": {
         parameters: {
             query?: never;
@@ -2850,6 +3711,381 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content?: never;
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/addresses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List my saved addresses
+         * @description The default first, then the newest.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The addresses */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["Address"][];
+                        };
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Save an address
+         * @description 409 `ADDRESS_BOOK_FULL` past 20 addresses.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CreateAddressRequest"];
+                };
+            };
+            responses: {
+                /** @description The saved address */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["Address"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Conflicts with the current state */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/addresses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a saved address
+         * @description Deleting the default makes the newest remaining address the default.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a saved address
+         * @description Only the fields sent change. 404 for an address that isn’t mine.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["UpdateAddressRequest"];
+                };
+            };
+            responses: {
+                /** @description The address */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["Address"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Resource does not exist (`NOT_FOUND`) */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/v1/admin/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List customers
+         * @description Customer accounts (ADM-5). Guests, who order without an account, aren’t listed.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    /** @description Part of the customer’s name, email or phone number */
+                    q?: string;
+                    sort?: "createdAt:desc" | "createdAt:asc" | "totalSpent:desc" | "lastOrderAt:desc";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A page of customers */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminCustomerListItem"][];
+                            meta: components["schemas"]["PageMeta"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/customers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a customer
+         * @description Their details, saved addresses and latest orders. Read-only.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The customer */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["AdminCustomer"];
+                        };
+                    };
+                };
+                /** @description Input fails validation (`VALIDATION_ERROR`) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
                 };
                 /** @description Signed in but not allowed (`FORBIDDEN`) */
                 403: {
@@ -4050,7 +5286,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/me/addresses": {
+    "/api/v1/admin/audit-logs": {
         parameters: {
             query?: never;
             header?: never;
@@ -4058,66 +5294,40 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List my saved addresses
-         * @description The default first, then the newest.
+         * List audit logs
+         * @description Every change to a price, stock level or order status, and every refund: who made it, when, and the values before and after (ADM-7). Newest first.
          */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    entity?: "product_variant" | "order";
+                    /** @description Changes to this one order or variant */
+                    entityId?: string;
+                    action?: "price.update" | "stock.update" | "status.update" | "refund.create";
+                    /** @description Changes made by this admin */
+                    actorId?: string;
+                    /** @description Made on or after this day, in Jakarta time (YYYY-MM-DD) */
+                    from?: string;
+                    /** @description Made on or before this day, in Jakarta time (YYYY-MM-DD) */
+                    to?: string;
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
             };
             requestBody?: never;
             responses: {
-                /** @description The addresses */
+                /** @description A page of recorded changes */
                 200: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": {
-                            data: components["schemas"]["Address"][];
-                        };
-                    };
-                };
-                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["Error"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        /**
-         * Save an address
-         * @description 409 `ADDRESS_BOOK_FULL` past 20 addresses.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": components["schemas"]["CreateAddressRequest"];
-                };
-            };
-            responses: {
-                /** @description The saved address */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            data: components["schemas"]["Address"];
+                            data: components["schemas"]["AuditLogItem"][];
+                            meta: components["schemas"]["PageMeta"];
                         };
                     };
                 };
@@ -4139,8 +5349,8 @@ export interface paths {
                         "application/json": components["schemas"]["Error"];
                     };
                 };
-                /** @description Conflicts with the current state */
-                409: {
+                /** @description Signed in but not allowed (`FORBIDDEN`) */
+                403: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -4150,125 +5360,12 @@ export interface paths {
                 };
             };
         };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
-        trace?: never;
-    };
-    "/api/v1/me/addresses/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Delete a saved address
-         * @description Deleting the default makes the newest remaining address the default.
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Deleted */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["Error"];
-                    };
-                };
-                /** @description Resource does not exist (`NOT_FOUND`) */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["Error"];
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        /**
-         * Change a saved address
-         * @description Only the fields sent change. 404 for an address that isn’t mine.
-         */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": components["schemas"]["UpdateAddressRequest"];
-                };
-            };
-            responses: {
-                /** @description The address */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            data: components["schemas"]["Address"];
-                        };
-                    };
-                };
-                /** @description Input fails validation (`VALIDATION_ERROR`) */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["Error"];
-                    };
-                };
-                /** @description Missing or invalid token (`UNAUTHENTICATED`) */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["Error"];
-                    };
-                };
-                /** @description Resource does not exist (`NOT_FOUND`) */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["Error"];
-                    };
-                };
-            };
-        };
         trace?: never;
     };
 }
@@ -4278,7 +5375,7 @@ export interface components {
         Error: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION_ERROR" | "UNAUTHENTICATED" | "FORBIDDEN" | "NOT_FOUND" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "SLUG_TAKEN" | "CATEGORY_IN_USE" | "SKU_TAKEN" | "STOCK_CHANGED" | "OUT_OF_STOCK" | "CART_FULL" | "CART_EMPTY" | "CART_NOT_READY" | "CART_CHANGED" | "SHIPPING_RATE_CHANGED" | "IDEMPOTENCY_KEY_REUSED" | "CHECKOUT_IN_PROGRESS" | "DOWNLOAD_LIMIT_REACHED" | "ADDRESS_BOOK_FULL" | "RATE_LIMITED" | "SHIPPING_PROVIDER_ERROR" | "PAYMENT_PROVIDER_ERROR" | "INTERNAL_ERROR";
+                code: "VALIDATION_ERROR" | "UNAUTHENTICATED" | "FORBIDDEN" | "NOT_FOUND" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "SLUG_TAKEN" | "CATEGORY_IN_USE" | "SKU_TAKEN" | "STOCK_CHANGED" | "OUT_OF_STOCK" | "INVALID_STATUS_TRANSITION" | "REFUND_NOT_SUPPORTED" | "PARTIAL_REFUND_NOT_SUPPORTED" | "REFUND_TOO_LARGE" | "CART_FULL" | "CART_EMPTY" | "CART_NOT_READY" | "CART_CHANGED" | "SHIPPING_RATE_CHANGED" | "IDEMPOTENCY_KEY_REUSED" | "CHECKOUT_IN_PROGRESS" | "DOWNLOAD_LIMIT_REACHED" | "ADDRESS_BOOK_FULL" | "RATE_LIMITED" | "SHIPPING_PROVIDER_ERROR" | "PAYMENT_PROVIDER_ERROR" | "INTERNAL_ERROR";
                 message: string;
                 details?: unknown;
             };
@@ -4321,6 +5418,91 @@ export interface components {
             filename: string;
             sizeBytes: number;
             contentType: string;
+        };
+        /** @description Text in Indonesian (`id`) and English */
+        Localized: {
+            id: string;
+            en: string;
+        };
+        DashboardStats: {
+            /** @description `today`, and the last 7 and 30 days counting today */
+            revenue: {
+                today: {
+                    /**
+                     * Format: date-time
+                     * @description Start of the window: midnight in Jakarta
+                     */
+                    since: string;
+                    /** @description Orders paid in the window */
+                    orders: number;
+                    /** @description What those orders came to, shipping included */
+                    sales: number;
+                    /** @description What has been refunded on those orders so far */
+                    refunded: number;
+                    /** @description Sales less refunds */
+                    revenue: number;
+                };
+                last7Days: {
+                    /**
+                     * Format: date-time
+                     * @description Start of the window: midnight in Jakarta
+                     */
+                    since: string;
+                    /** @description Orders paid in the window */
+                    orders: number;
+                    /** @description What those orders came to, shipping included */
+                    sales: number;
+                    /** @description What has been refunded on those orders so far */
+                    refunded: number;
+                    /** @description Sales less refunds */
+                    revenue: number;
+                };
+                last30Days: {
+                    /**
+                     * Format: date-time
+                     * @description Start of the window: midnight in Jakarta
+                     */
+                    since: string;
+                    /** @description Orders paid in the window */
+                    orders: number;
+                    /** @description What those orders came to, shipping included */
+                    sales: number;
+                    /** @description What has been refunded on those orders so far */
+                    refunded: number;
+                    /** @description Sales less refunds */
+                    revenue: number;
+                };
+            };
+            /** @description How many orders are in each status now; every status is listed */
+            ordersByStatus: {
+                pending_payment?: number;
+                paid?: number;
+                processing?: number;
+                shipped?: number;
+                delivered?: number;
+                completed?: number;
+                cancelled?: number;
+                refunded?: number;
+            };
+            lowStock: {
+                /** @description At or below this many units counts as low */
+                threshold: number;
+                /** @description Low-stock lines in all; `items` lists the lowest */
+                total: number;
+                items: {
+                    /** Format: uuid */
+                    productId: string;
+                    name: components["schemas"]["Localized"];
+                    /**
+                     * @description `stock`: units on hand; `license_keys`: unsold keys
+                     * @enum {string}
+                     */
+                    kind: "stock" | "license_keys";
+                    units: number;
+                    /** @description Active variants that sell from this stock */
+                    skus: string[];
+                }[];
+            };
         };
         ShippingRatesRequest: {
             /** @description The destination the customer picked from the search */
@@ -4403,6 +5585,54 @@ export interface components {
                 name: string;
             }[];
         };
+        StoreSettings: {
+            profile: {
+                name: string;
+                /**
+                 * Format: email
+                 * @description Where customers reach the store; shown in emails and invoices
+                 */
+                email: string;
+                /** @description E.164, e.g. +6281234567890 */
+                whatsapp: string | null;
+                /** @description Shown under emails and on invoices */
+                address: string;
+            };
+            emailSender: {
+                /** @description The name inboxes show the store’s emails from */
+                name: string;
+                /**
+                 * Format: email
+                 * @description Where replies to the store’s emails go; null for the profile email
+                 */
+                replyTo: string | null;
+            };
+        };
+        AdminStoreSettings: {
+            profile: {
+                name: string;
+                /**
+                 * Format: email
+                 * @description Where customers reach the store; shown in emails and invoices
+                 */
+                email: string;
+                /** @description E.164, e.g. +6281234567890 */
+                whatsapp: string | null;
+                /** @description Shown under emails and on invoices */
+                address: string;
+            };
+            emailSender: {
+                /** @description The name inboxes show the store’s emails from */
+                name: string;
+                /**
+                 * Format: email
+                 * @description Where replies to the store’s emails go; null for the profile email
+                 */
+                replyTo: string | null;
+            };
+            /** @description The address emails are sent from, set on the server with the email provider; null while emails aren’t really sent */
+            senderAddress: string | null;
+        };
         Profile: {
             /** Format: uuid */
             id: string;
@@ -4420,11 +5650,6 @@ export interface components {
             locale: "id" | "en";
             /** Format: date-time */
             createdAt: string;
-        };
-        /** @description Text in Indonesian (`id`) and English */
-        Localized: {
-            id: string;
-            en: string;
         };
         AdminVariant: {
             /** Format: uuid */
@@ -4764,6 +5989,236 @@ export interface components {
             /** @description Once paid: `GET …/invoice` sends the PDF */
             invoiceAvailable: boolean;
         };
+        AdminOrderListItem: {
+            number: string;
+            /** @enum {string} */
+            status: "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "completed" | "cancelled" | "refunded";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            paidAt: string | null;
+            customer: {
+                name: string;
+                email: string;
+                /** @description Ordered without an account */
+                isGuest: boolean;
+            };
+            /** @description Whole rupiah */
+            total: number;
+            /** @description Units bought, all lines together */
+            itemCount: number;
+            /**
+             * @description Something to ship, only digital items, or both
+             * @enum {string}
+             */
+            contents: "physical" | "digital" | "mixed";
+        };
+        AdminOrder: {
+            /** @description Also the invoice number */
+            number: string;
+            /** @enum {string} */
+            status: "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "completed" | "cancelled" | "refunded";
+            /**
+             * @description Language of the customer’s emails and invoice
+             * @enum {string}
+             */
+            locale: "id" | "en";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            paidAt: string | null;
+            /** Format: date-time */
+            shippedAt: string | null;
+            /** Format: date-time */
+            completedAt: string | null;
+            /** Format: date-time */
+            cancelledAt: string | null;
+            customer: {
+                /**
+                 * Format: uuid
+                 * @description Null for a guest order
+                 */
+                userId: string | null;
+                name: string;
+                email: string;
+                /** @description E.164 */
+                phone: string;
+            };
+            items: {
+                /** Format: uuid */
+                id: string;
+                /**
+                 * Format: uuid
+                 * @description Null once the product is deleted
+                 */
+                productId: string | null;
+                /** @enum {string} */
+                type: "physical" | "digital";
+                name: components["schemas"]["Localized"];
+                options: {
+                    name: components["schemas"]["Localized"];
+                    value: components["schemas"]["Localized"];
+                }[];
+                sku: string;
+                /** @description Per unit, as bought */
+                price: number;
+                quantity: number;
+                /** @description Whole rupiah */
+                total: number;
+                /** @description Per unit, as bought; null when digital */
+                weightG: number | null;
+            }[];
+            /** @description Whole rupiah */
+            subtotal: number;
+            /** @description Whole rupiah */
+            shippingCost: number;
+            /** @description Whole rupiah */
+            total: number;
+            /** @description Null for an order with nothing to ship */
+            shipping: {
+                address: {
+                    recipient: string;
+                    phone: string;
+                    line: string;
+                    subdistrict: string | null;
+                    district: string;
+                    city: string;
+                    province: string;
+                    postalCode: string;
+                };
+                /** @description Courier code, e.g. `jne`, or `flat` */
+                courier: string | null;
+                service: string | null;
+                trackingNo: string | null;
+            } | null;
+            /** @description The latest payment attempt */
+            payment: {
+                /** @enum {string} */
+                provider: "xendit" | "fake";
+                /** @enum {string} */
+                status: "pending" | "paid" | "expired" | "failed";
+                method: string | null;
+                /** @description Whole rupiah */
+                amount: number;
+                /** Format: date-time */
+                paidAt: string | null;
+                checkoutUrl: string | null;
+                /** Format: date-time */
+                expiresAt: string | null;
+            } | null;
+            /** @description Internal notes; never shown to the customer */
+            notes: string | null;
+            /** @description What `PATCH …/status` accepts for this order now */
+            nextStatuses: ("processing" | "delivered" | "completed")[];
+            /** @description Whether `POST …/ship` accepts this order now */
+            canShip: boolean;
+            /** @description Whether `POST …/cancel` accepts this order now */
+            canCancel: boolean;
+            /** @description Oldest first */
+            refunds: {
+                /** Format: uuid */
+                id: string;
+                /** @description Whole rupiah */
+                amount: number;
+                reason: string;
+                /** @enum {string} */
+                method: "provider" | "manual_bank_transfer";
+                /** @enum {string} */
+                status: "pending" | "succeeded" | "failed";
+                /** Format: date-time */
+                createdAt: string;
+                createdBy: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string | null;
+                } | null;
+            }[];
+            /** @description What is left to refund: paid, less refunds not failed */
+            refundable: number;
+            /** @description Whether `POST …/refunds` accepts this order now */
+            canRefund: boolean;
+            /** @description Recorded changes, oldest first */
+            history: {
+                /** @description e.g. `status.update` */
+                action: string;
+                before: {
+                    [key: string]: unknown;
+                } | null;
+                after: {
+                    [key: string]: unknown;
+                } | null;
+                /** @description Null for the system: payments, jobs */
+                actor: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string | null;
+                } | null;
+                /** Format: date-time */
+                at: string;
+            }[];
+        };
+        ChangeOrderStatusRequest: {
+            /** @enum {string} */
+            status: "processing" | "delivered" | "completed";
+        };
+        ShipOrderRequest: {
+            /** @description The courier’s tracking number (resi) */
+            trackingNo: string;
+            /** @description The courier that took the parcel, when not the one chosen at checkout */
+            courier?: string;
+            /** @description Its service, e.g. `REG` */
+            service?: string;
+        };
+        OrderNotesRequest: {
+            /** @description Replaces the notes; empty removes them */
+            notes: string;
+        };
+        PackingSlip: {
+            number: string;
+            /** Format: date-time */
+            createdAt: string;
+            shipTo: {
+                recipient: string;
+                phone: string;
+                line: string;
+                subdistrict: string | null;
+                district: string;
+                city: string;
+                province: string;
+                postalCode: string;
+            };
+            courier: string | null;
+            service: string | null;
+            trackingNo: string | null;
+            /** @description Only what goes in the parcel: digital items are left out */
+            items: {
+                name: components["schemas"]["Localized"];
+                options: {
+                    name: components["schemas"]["Localized"];
+                    value: components["schemas"]["Localized"];
+                }[];
+                sku: string;
+                quantity: number;
+                /** @description Per unit */
+                weightG: number | null;
+            }[];
+            /** @description All units together */
+            totalWeightG: number;
+            /** @description Internal notes, for whoever packs it */
+            notes: string | null;
+        };
+        RefundOrderRequest: {
+            /** @description Whole rupiah; up to the order’s `refundable` */
+            amount: number;
+            reason: string;
+            /**
+             * @description `provider`: back the way the customer paid, through the payment provider; `manual_bank_transfer`: the store already paid it back by bank transfer
+             * @enum {string}
+             */
+            method: "provider" | "manual_bank_transfer";
+            /** @description For a bank transfer: its reference, to find it in the bank statement */
+            transferRef?: string;
+        };
         LibraryItem: {
             orderNumber: string;
             /** Format: date-time */
@@ -4789,6 +6244,120 @@ export interface components {
             keys: string[];
             /** @description Keys still owed because the store ran out; the seller follows up */
             missingKeys: number;
+        };
+        CreateAddressRequest: {
+            recipient: string;
+            /** @description E.164, e.g. +6281234567890 */
+            phone: string;
+            /** @description Street, number, RT/RW and other details */
+            line: string;
+            /** @description The destination picked from `GET /api/v1/shipping/destinations` */
+            destination: {
+                id: number;
+                province: string;
+                city: string;
+                district: string;
+                subdistrict: string | null;
+                postalCode: string;
+            };
+            /**
+             * @description Make it the default; the first address saved always is
+             * @default false
+             */
+            isDefault: boolean;
+        };
+        UpdateAddressRequest: {
+            recipient?: string;
+            /** @description E.164, e.g. +6281234567890 */
+            phone?: string;
+            /** @description Street, number, RT/RW and other details */
+            line?: string;
+            /** @description The destination picked from `GET /api/v1/shipping/destinations` */
+            destination?: {
+                id: number;
+                province: string;
+                city: string;
+                district: string;
+                subdistrict: string | null;
+                postalCode: string;
+            };
+            /**
+             * @description Make it the default; to change the default, set another one
+             * @enum {boolean}
+             */
+            isDefault?: true;
+        };
+        Address: {
+            /** Format: uuid */
+            id: string;
+            recipient: string;
+            phone: string;
+            line: string;
+            /** @description Ready to send as `shipping.destination` at checkout */
+            destination: {
+                id: number;
+                province: string;
+                city: string;
+                district: string;
+                subdistrict: string | null;
+                postalCode: string;
+            };
+            isDefault: boolean;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AdminCustomerListItem: {
+            /** Format: uuid */
+            id: string;
+            name: string | null;
+            /** @description The sign-in email */
+            email: string | null;
+            /** @description E.164 */
+            phone: string | null;
+            /**
+             * @description Language of their emails
+             * @enum {string}
+             */
+            locale: "id" | "en";
+            /**
+             * Format: date-time
+             * @description When they signed up
+             */
+            createdAt: string;
+            /** @description Orders placed, in any status */
+            orderCount: number;
+            /** @description Totals of their paid orders, less refunds */
+            totalSpent: number;
+            /** Format: date-time */
+            lastOrderAt: string | null;
+        };
+        AdminCustomer: {
+            /** Format: uuid */
+            id: string;
+            name: string | null;
+            /** @description The sign-in email */
+            email: string | null;
+            /** @description E.164 */
+            phone: string | null;
+            /**
+             * @description Language of their emails
+             * @enum {string}
+             */
+            locale: "id" | "en";
+            /**
+             * Format: date-time
+             * @description When they signed up
+             */
+            createdAt: string;
+            /** @description Orders placed, in any status */
+            orderCount: number;
+            /** @description Totals of their paid orders, less refunds */
+            totalSpent: number;
+            /** Format: date-time */
+            lastOrderAt: string | null;
+            addresses: components["schemas"]["Address"][];
+            /** @description Their latest 10 orders; `GET /api/v1/admin/orders?customerId=` lists them all */
+            recentOrders: components["schemas"]["AdminOrderListItem"][];
         };
         /** @description The landing page in one language */
         LandingContent: {
@@ -4979,66 +6548,31 @@ export interface components {
             /** @description Some lines, none with an issue */
             canCheckout: boolean;
         };
-        CreateAddressRequest: {
-            recipient: string;
-            /** @description E.164, e.g. +6281234567890 */
-            phone: string;
-            /** @description Street, number, RT/RW and other details */
-            line: string;
-            /** @description The destination picked from `GET /api/v1/shipping/destinations` */
-            destination: {
-                id: number;
-                province: string;
-                city: string;
-                district: string;
-                subdistrict: string | null;
-                postalCode: string;
-            };
-            /**
-             * @description Make it the default; the first address saved always is
-             * @default false
-             */
-            isDefault: boolean;
-        };
-        UpdateAddressRequest: {
-            recipient?: string;
-            /** @description E.164, e.g. +6281234567890 */
-            phone?: string;
-            /** @description Street, number, RT/RW and other details */
-            line?: string;
-            /** @description The destination picked from `GET /api/v1/shipping/destinations` */
-            destination?: {
-                id: number;
-                province: string;
-                city: string;
-                district: string;
-                subdistrict: string | null;
-                postalCode: string;
-            };
-            /**
-             * @description Make it the default; to change the default, set another one
-             * @enum {boolean}
-             */
-            isDefault?: true;
-        };
-        Address: {
+        AuditLogItem: {
             /** Format: uuid */
             id: string;
-            recipient: string;
-            phone: string;
-            line: string;
-            /** @description Ready to send as `shipping.destination` at checkout */
-            destination: {
-                id: number;
-                province: string;
-                city: string;
-                district: string;
-                subdistrict: string | null;
-                postalCode: string;
-            };
-            isDefault: boolean;
+            /** @description `product_variant` or `order` */
+            entity: string;
+            /** Format: uuid */
+            entityId: string;
+            /** @description The order number or variant SKU; null once the order or variant is deleted */
+            label: string | null;
+            /** @description `price.update`, `stock.update`, `status.update` or `refund.create` */
+            action: string;
+            before: {
+                [key: string]: unknown;
+            } | null;
+            after: {
+                [key: string]: unknown;
+            } | null;
+            /** @description Who made it; null for the system (jobs, payment callbacks) */
+            actor: {
+                /** Format: uuid */
+                id: string;
+                name: string | null;
+            } | null;
             /** Format: date-time */
-            createdAt: string;
+            at: string;
         };
     };
     responses: never;

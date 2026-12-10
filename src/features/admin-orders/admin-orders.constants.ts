@@ -1,0 +1,45 @@
+import type { AdminOrderListItem, OrderListQuery } from './orders.api';
+
+export type OrderStatus = AdminOrderListItem['status'];
+export const ORDER_STATUSES = [
+  'pending_payment',
+  'paid',
+  'processing',
+  'shipped',
+  'delivered',
+  'completed',
+  'cancelled',
+  'refunded',
+] as const satisfies readonly OrderStatus[];
+
+/** `physical`: something to ship; `digital`: nothing to ship. */
+export const ORDER_TYPES = ['physical', 'digital'] as const satisfies readonly NonNullable<
+  OrderListQuery['type']
+>[];
+
+/** The list's sorts, as the API names them; without one it shows the newest orders first. */
+export const ORDER_SORTS = [
+  'createdAt:desc',
+  'createdAt:asc',
+  'total:desc',
+  'total:asc',
+] as const satisfies readonly NonNullable<OrderListQuery['sort']>[];
+export const DEFAULT_ORDER_SORT = 'createdAt:desc';
+
+export const ORDERS_PAGE_SIZE = 20;
+/** The API refuses longer searches. */
+export const SEARCH_MAX_LENGTH = 100;
+/** URL keys of the list's filters, next to the shared page, sort and search keys. */
+export const STATUS_PARAM = 'status';
+export const TYPE_PARAM = 'type';
+export const FROM_PARAM = 'from';
+export const TO_PARAM = 'to';
+export const CUSTOMER_PARAM = 'customerId';
+
+/** TanStack Query keys: every list under `lists()`, so one write can refresh them all. */
+export const orderKeys = {
+  all: ['admin', 'orders'] as const,
+  lists: () => [...orderKeys.all, 'list'] as const,
+  list: (query: OrderListQuery) => [...orderKeys.lists(), query] as const,
+  detail: (number: string) => [...orderKeys.all, 'detail', number] as const,
+};
