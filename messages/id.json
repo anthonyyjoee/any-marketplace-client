@@ -566,7 +566,8 @@
           "courier": "Kurir: {courier}",
           "flatRate": "Tarif flat",
           "trackingNo": "Nomor resi: {trackingNo}",
-          "none": "Tidak ada yang dikirim: hanya produk digital."
+          "none": "Tidak ada yang dikirim: hanya produk digital.",
+          "packingSlip": "Cetak packing slip"
         },
         "payment": {
           "title": "Pembayaran",
@@ -669,6 +670,23 @@
           },
           "saving": "Menyimpan…"
         }
+      },
+      "packingSlip": {
+        "back": "Kembali ke pesanan",
+        "loading": "Memuat packing slip…",
+        "title": "Packing slip {number}",
+        "placed": "Dipesan {date}",
+        "print": "Cetak",
+        "courier": "Kurir",
+        "flatRate": "Tarif flat",
+        "trackingNo": "Nomor resi",
+        "shipTo": "Kirim ke",
+        "items": "Isi paket",
+        "item": "Barang",
+        "sku": "SKU",
+        "quantity": "Jml",
+        "totalWeight": "Berat total: {grams, number} g",
+        "notes": "Catatan"
       }
     }
   },

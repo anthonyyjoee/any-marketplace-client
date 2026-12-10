@@ -7,6 +7,7 @@ export type AdminOrderListItem = components['schemas']['AdminOrderListItem'];
 export type AdminSetStatus = components['schemas']['ChangeOrderStatusRequest']['status'];
 export type ShipOrderBody = components['schemas']['ShipOrderRequest'];
 export type RefundOrderBody = components['schemas']['RefundOrderRequest'];
+export type PackingSlip = components['schemas']['PackingSlip'];
 export type OrderListQuery = NonNullable<
   paths['/api/v1/admin/orders']['get']['parameters']['query']
 >;
@@ -66,5 +67,11 @@ export async function cancelOrder(number: string): Promise<AdminOrder> {
  */
 export async function refundOrder(number: string, body: RefundOrderBody): Promise<AdminOrder> {
   const { data } = await unwrap(browserApi.POST(`${NUMBER_PATH}/refunds`, { ...at(number), body }));
+  return data;
+}
+
+/** What goes in the parcel and where it goes, for the packing slip. */
+export async function fetchPackingSlip(number: string): Promise<PackingSlip> {
+  const { data } = await unwrap(browserApi.GET(`${NUMBER_PATH}/packing-slip`, at(number)));
   return data;
 }

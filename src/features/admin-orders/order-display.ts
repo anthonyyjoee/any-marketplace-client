@@ -2,7 +2,7 @@ import { ORDER_STATUSES } from './admin-orders.constants';
 import type { OrderStatus } from './admin-orders.constants';
 import type { AdminOrder } from './orders.api';
 
-type Address = NonNullable<AdminOrder['shipping']>['address'];
+type Address = Omit<NonNullable<AdminOrder['shipping']>['address'], 'recipient' | 'phone'>;
 
 /** An address as it goes on a parcel: recipient, street, area, then city and postal code. */
 export function addressLines(address: Address): string[] {

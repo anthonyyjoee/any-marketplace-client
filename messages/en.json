@@ -566,7 +566,8 @@
           "courier": "Courier: {courier}",
           "flatRate": "Flat rate",
           "trackingNo": "Tracking number: {trackingNo}",
-          "none": "Nothing to ship: digital items only."
+          "none": "Nothing to ship: digital items only.",
+          "packingSlip": "Print packing slip"
         },
         "payment": {
           "title": "Payment",
@@ -669,6 +670,23 @@
           },
           "saving": "Saving…"
         }
+      },
+      "packingSlip": {
+        "back": "Back to the order",
+        "loading": "Loading the packing slip…",
+        "title": "Packing slip {number}",
+        "placed": "Ordered {date}",
+        "print": "Print",
+        "courier": "Courier",
+        "flatRate": "Flat rate",
+        "trackingNo": "Tracking number",
+        "shipTo": "Ship to",
+        "items": "Items in the parcel",
+        "item": "Item",
+        "sku": "SKU",
+        "quantity": "Qty",
+        "totalWeight": "Total weight: {grams, number} g",
+        "notes": "Notes"
       }
     }
   },
