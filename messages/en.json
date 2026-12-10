@@ -130,7 +130,8 @@
       "products": "Products",
       "shipping": "Shipping",
       "orders": "Orders",
-      "customers": "Customers"
+      "customers": "Customers",
+      "store": "Store"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -162,7 +163,10 @@
         "duplicate": "This value is already in the option.",
         "atLeastOne": "Choose at least one.",
         "tooMany": "Choose at most {max}.",
-        "trackingNoFormat": "Use letters, digits and dashes, e.g. JNE0123456789."
+        "trackingNoFormat": "Use letters, digits and dashes, e.g. JNE0123456789.",
+        "email": "Enter an email address, e.g. halo@example.com.",
+        "phone": "Enter an Indonesian number, e.g. 0812-3456-7890.",
+        "senderNameFormat": "Don't use quotes, < > or backslashes."
       },
       "languages": "Language of {field}",
       "languageHasError": "(has an error)"
@@ -761,6 +765,33 @@
         "allOrders": "All their orders",
         "noOrders": "No orders yet."
       }
+    },
+    "storeSettings": {
+      "metaTitle": "Store settings",
+      "title": "Store",
+      "description": "How the store introduces itself in emails and invoices.",
+      "profile": {
+        "title": "Store profile",
+        "description": "Shown in the header and footer of every email and on invoices.",
+        "name": "Store name",
+        "email": "Contact email",
+        "whatsapp": "WhatsApp",
+        "whatsappHint": "Optional; shown on invoices.",
+        "address": "Address",
+        "addressHint": "A city is enough, e.g. Bandung, Indonesia."
+      },
+      "sender": {
+        "title": "Email sender",
+        "description": "Emails are sent from {address}; the name below is what inboxes show.",
+        "notSending": "Emails aren't really sent here: set up the email provider on the server to send them.",
+        "name": "Sender name",
+        "nameHint": "Usually the store name.",
+        "replyTo": "Replies go to",
+        "replyToHint": "Leave empty to use the contact email."
+      },
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved."
     }
   },
   "store": {

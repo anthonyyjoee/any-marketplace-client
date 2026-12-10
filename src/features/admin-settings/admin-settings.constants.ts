@@ -8,3 +8,13 @@ export const MAX_FLAT_RATE = 5_000_000;
 /** Where a parcel goes, seen from the store's origin; each has its own flat rate. */
 export const FLAT_RATE_ZONES = ['sameCity', 'sameProvince', 'elsewhere'] as const;
 export type FlatRateZone = (typeof FLAT_RATE_ZONES)[number];
+
+/** The store settings, as the API last returned them. */
+export const STORE_SETTINGS_QUERY_KEY = ['admin', 'settings', 'store'] as const;
+
+/** The API's limits for the store profile and email sender. */
+export const STORE_NAME_MAX_LENGTH = 100;
+export const STORE_ADDRESS_MAX_LENGTH = 300;
+export const EMAIL_MAX_LENGTH = 254;
+/** Characters a sender name can't hold: they would break the email's From header. */
+export const SENDER_NAME_FORBIDDEN = /["<>\\\r\n]/;

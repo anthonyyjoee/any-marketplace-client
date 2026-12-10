@@ -18,7 +18,10 @@ export type AdminValidationKey =
   | 'compareAtTooLow'
   | 'atLeastOne'
   | 'tooMany'
-  | 'trackingNoFormat';
+  | 'trackingNoFormat'
+  | 'email'
+  | 'phone'
+  | 'senderNameFormat';
 
 /** A field's error, or the one on an array or object field itself (whose `type` may be unset). */
 type FieldMessage = Pick<FieldError, 'message'> & { type?: FieldError['type'] };
