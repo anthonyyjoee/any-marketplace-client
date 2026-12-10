@@ -59,6 +59,12 @@ export function OrderCustomer({ order }: OrderCustomerProps) {
               {t('shipping.trackingNo', { trackingNo: shipping.trackingNo })}
             </span>
           ) : null}
+          <Link
+            href={`${ADMIN_ORDERS}/${order.number}/packing-slip`}
+            className="w-fit text-primary hover:underline"
+          >
+            {t('shipping.packingSlip')}
+          </Link>
         </div>
       ) : (
         <p className="border-t border-border pt-4 text-sm text-muted-foreground">

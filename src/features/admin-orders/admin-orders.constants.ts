@@ -58,4 +58,5 @@ export const orderKeys = {
   lists: () => [...orderKeys.all, 'list'] as const,
   list: (query: OrderListQuery) => [...orderKeys.lists(), query] as const,
   detail: (number: string) => [...orderKeys.all, 'detail', number] as const,
+  packingSlip: (number: string) => [...orderKeys.all, 'packing-slip', number] as const,
 };

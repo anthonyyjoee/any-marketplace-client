@@ -8,8 +8,6 @@ describe('addressLines', () => {
   it('puts the street, area and city on their own lines', () => {
     expect(
       addressLines({
-        recipient: 'Budi',
-        phone: '+6281234567890',
         line: 'Jl. Senopati 10',
         subdistrict: 'Selong',
         district: 'Kebayoran Baru',

@@ -31,7 +31,7 @@ export function AdminShell({ userLabel, children }: AdminShellProps) {
         {t('skipToContent')}
       </a>
       <div className="flex min-h-screen flex-col bg-background">
-        <header className="flex h-header items-center justify-between gap-4 border-b border-border px-4">
+        <header className="flex h-header items-center justify-between gap-4 border-b border-border px-4 print:hidden">
           <Link href={ADMIN_HOME} className="font-heading text-lg font-semibold">
             {brand.name}
           </Link>
@@ -42,10 +42,10 @@ export function AdminShell({ userLabel, children }: AdminShellProps) {
           </div>
         </header>
         <div className="flex flex-1 flex-col md:flex-row">
-          <aside className="border-b border-border md:w-56 md:shrink-0 md:border-r md:border-b-0">
+          <aside className="border-b border-border md:w-56 md:shrink-0 md:border-r md:border-b-0 print:hidden">
             <AdminNav className="overflow-x-auto p-2 md:p-4" />
           </aside>
-          <main id={MAIN_ID} className="min-w-0 flex-1 p-4 md:p-6">
+          <main id={MAIN_ID} className="min-w-0 flex-1 p-4 md:p-6 print:p-0">
             {children}
           </main>
         </div>
