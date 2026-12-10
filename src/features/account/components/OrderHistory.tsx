@@ -8,6 +8,7 @@ import { formatDate, formatRupiah } from '@/lib/format';
 
 import { useMyOrders } from '../hooks/useMyOrders';
 import { OrderStatusBadge } from './OrderStatusBadge';
+import { Pager } from './Pager';
 import { QueryState } from './QueryState';
 
 type OrderHistoryProps = { page: number };
@@ -63,24 +64,7 @@ export function OrderHistory({ page }: OrderHistoryProps) {
           </li>
         ))}
       </ul>
-      {meta.totalPages > 1 ? (
-        <nav aria-label={t('pagination')} className="flex items-center justify-between gap-4">
-          <PageLink page={page - 1} isHidden={page <= 1} label={t('previous')} />
-          <span className="text-sm text-muted-foreground">
-            {t('pageOf', { page, total: meta.totalPages })}
-          </span>
-          <PageLink page={page + 1} isHidden={page >= meta.totalPages} label={t('next')} />
-        </nav>
-      ) : null}
+      <Pager pathname="/account/orders" page={page} totalPages={meta.totalPages} />
     </div>
-  );
-}
-
-function PageLink({ page, isHidden, label }: { page: number; isHidden: boolean; label: string }) {
-  if (isHidden) return <span />;
-  return (
-    <Button asChild variant="outline" size="sm">
-      <Link href={{ pathname: '/account/orders', query: { page: String(page) } }}>{label}</Link>
-    </Button>
   );
 }

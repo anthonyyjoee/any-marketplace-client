@@ -2,12 +2,13 @@ import type { Locale } from '@/i18n/routing';
 import { unwrap } from '@/lib/api/api-error';
 import { browserApi } from '@/lib/api/browser';
 
-import { ORDERS_PAGE_SIZE } from './account.constants';
+import { LIBRARY_PAGE_SIZE, ORDERS_PAGE_SIZE } from './account.constants';
 import type {
   Address,
   CreateAddressRequest,
   CustomerOrder,
   CustomerOrderListItem,
+  LibraryItem,
   PageMeta,
   UpdateAddressRequest,
 } from './account.types';
@@ -63,4 +64,16 @@ export async function updateAddress(id: string, body: UpdateAddressRequest): Pro
 
 export async function deleteAddress(id: string): Promise<void> {
   await unwrap(browserApi.DELETE('/api/v1/me/addresses/{id}', { params: { path: { id } } }));
+}
+
+/** The digital items the customer bought, with their download links and license keys. */
+export async function fetchLibrary(
+  locale: Locale,
+  page: number,
+): Promise<{ data: LibraryItem[]; meta: PageMeta }> {
+  return unwrap(
+    browserApi.GET('/api/v1/me/library', {
+      params: { query: { locale, page, pageSize: LIBRARY_PAGE_SIZE } },
+    }),
+  );
 }

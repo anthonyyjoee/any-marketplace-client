@@ -860,7 +860,8 @@
       "label": "Akun",
       "orders": "Pesanan",
       "signOut": "Keluar",
-      "addresses": "Alamat"
+      "addresses": "Alamat",
+      "library": "Produk digital"
     },
     "status": {
       "pending_payment": "Menunggu pembayaran",
@@ -878,11 +879,7 @@
       "empty": "Anda belum pernah memesan.",
       "browse": "Lihat produk",
       "listLabel": "Pesanan Anda",
-      "items": "{name} · {count} barang",
-      "pagination": "Halaman",
-      "previous": "Sebelumnya",
-      "next": "Berikutnya",
-      "pageOf": "Halaman {page} dari {total}"
+      "items": "{name} · {count} barang"
     },
     "order": {
       "title": "Pesanan {number}",
@@ -930,6 +927,27 @@
       "save": "Simpan",
       "saving": "Menyimpan…",
       "close": "Tutup"
+    },
+    "pager": {
+      "label": "Halaman",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "pageOf": "Halaman {page} dari {total}"
+    },
+    "library": {
+      "title": "Produk digital",
+      "description": "Unduhan dan license key Anda.",
+      "empty": "Anda belum membeli produk digital.",
+      "browse": "Lihat produk",
+      "listLabel": "Produk digital Anda",
+      "bought": "Dibeli {date} · pesanan {number}",
+      "downloadsLeft": "Sisa {left} dari {max} unduhan",
+      "download": "Unduh {filename}",
+      "noDownloadsLeft": "Kuota unduhan sudah habis. Hubungi kami jika Anda perlu file ini lagi.",
+      "keys": "{count, plural, one {License key} other {License key}}",
+      "copy": "Salin",
+      "copied": "Tersalin",
+      "missingKeys": "Masih menunggu {count} key karena stok habis. Kami akan mengirimkannya secepatnya."
     }
   }
 }

@@ -3,3 +3,4 @@ export { AccountNav } from './components/AccountNav';
 export { OrderDetail } from './components/OrderDetail';
 export { OrderHistory } from './components/OrderHistory';
 export { AddressBook } from './components/AddressBook';
+export { DigitalLibrary } from './components/DigitalLibrary';

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { OrderHistory } from '@/features/account';
-import { requireSignedIn } from '@/features/account/server';
+import { pageParam, requireSignedIn } from '@/features/account/server';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 
@@ -23,11 +23,6 @@ export async function generateMetadata({ params }: OrdersPageProps): Promise<Met
   });
 }
 
-function pageNumber(value: string | string[] | undefined): number {
-  const page = Number(typeof value === 'string' ? value : undefined);
-  return Number.isInteger(page) && page > 0 ? page : 1;
-}
-
 export default async function OrdersPage({ params, searchParams }: OrdersPageProps) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
@@ -37,7 +32,7 @@ export default async function OrdersPage({ params, searchParams }: OrdersPagePro
   return (
     <>
       <h1 className="text-3xl">{t('title')}</h1>
-      <OrderHistory page={pageNumber((await searchParams).page)} />
+      <OrderHistory page={pageParam((await searchParams).page)} />
     </>
   );
 }
