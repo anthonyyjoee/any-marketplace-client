@@ -979,5 +979,17 @@
         "note": "Setiap tombol membuka email ke kami; kirim dari alamat email akun Anda agar kami tahu itu benar Anda. Pesanan yang wajib kami simpan menurut hukum tetap disimpan, sebisa mungkin tanpa data diri Anda."
       }
     }
+  },
+  "orderLookup": {
+    "title": "Cek pesanan",
+    "description": "Periksa pesanan yang Anda buat sebagai tamu.",
+    "intro": "Memesan sebagai tamu? Masukkan nomor pesanan dari email Anda dan email yang dipakai saat memesan. Punya akun? <link>Masuk</link> untuk melihat semua pesanan.",
+    "number": "Nomor pesanan",
+    "numberHint": "Ada di email pesanan, misalnya INV-20261210-0001.",
+    "email": "Email",
+    "find": "Cari pesanan",
+    "finding": "Mencari…",
+    "notFound": "Tidak ada pesanan dengan nomor dan email ini. Periksa keduanya, lalu coba lagi.",
+    "invoiceNote": "Invoice terlampir di email konfirmasi pembayaran."
   }
 }
