@@ -1,7 +1,14 @@
 {
   "common": {
     "skipToContent": "Skip to main content",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "error": {
+      "title": "Something went wrong",
+      "body": "This page couldn’t load. Try again, or come back in a minute.",
+      "retry": "Try again",
+      "home": "Go to the home page",
+      "dashboard": "Go to the dashboard"
+    }
   },
   "notFound": {
     "title": "Page not found",
