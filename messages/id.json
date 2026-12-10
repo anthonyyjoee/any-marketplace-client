@@ -859,7 +859,8 @@
     "nav": {
       "label": "Akun",
       "orders": "Pesanan",
-      "signOut": "Keluar"
+      "signOut": "Keluar",
+      "addresses": "Alamat"
     },
     "status": {
       "pending_payment": "Menunggu pembayaran",
@@ -909,6 +910,26 @@
       "track": "Lacak paket",
       "invoice": "Unduh invoice (PDF)",
       "invoiceDownloading": "Mengunduh…"
+    },
+    "addresses": {
+      "title": "Alamat",
+      "description": "Alamat pengiriman Anda.",
+      "empty": "Anda belum menyimpan alamat.",
+      "listLabel": "Alamat tersimpan",
+      "default": "Utama",
+      "edit": "Ubah",
+      "delete": "Hapus",
+      "confirmDelete": "Hapus alamat ini?",
+      "cancel": "Batal",
+      "setDefault": "Jadikan utama",
+      "add": "Tambah alamat",
+      "full": "Anda bisa menyimpan hingga {max} alamat. Hapus salah satu untuk menambah yang baru.",
+      "addTitle": "Tambah alamat",
+      "editTitle": "Ubah alamat",
+      "makeDefault": "Jadikan alamat utama",
+      "save": "Simpan",
+      "saving": "Menyimpan…",
+      "close": "Tutup"
     }
   }
 }

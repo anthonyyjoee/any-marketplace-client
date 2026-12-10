@@ -3,7 +3,14 @@ import { unwrap } from '@/lib/api/api-error';
 import { browserApi } from '@/lib/api/browser';
 
 import { ORDERS_PAGE_SIZE } from './account.constants';
-import type { CustomerOrder, CustomerOrderListItem, PageMeta } from './account.types';
+import type {
+  Address,
+  CreateAddressRequest,
+  CustomerOrder,
+  CustomerOrderListItem,
+  PageMeta,
+  UpdateAddressRequest,
+} from './account.types';
 
 /** A page of the signed-in customer's orders, newest first. */
 export async function fetchMyOrders(
@@ -34,4 +41,26 @@ export async function fetchInvoice(number: string): Promise<Blob> {
       parseAs: 'blob',
     }),
   );
+}
+
+/** The saved addresses, the default first. */
+export async function fetchAddresses(): Promise<Address[]> {
+  const { data } = await unwrap(browserApi.GET('/api/v1/me/addresses'));
+  return data;
+}
+
+export async function createAddress(body: CreateAddressRequest): Promise<Address> {
+  const { data } = await unwrap(browserApi.POST('/api/v1/me/addresses', { body }));
+  return data;
+}
+
+export async function updateAddress(id: string, body: UpdateAddressRequest): Promise<Address> {
+  const { data } = await unwrap(
+    browserApi.PATCH('/api/v1/me/addresses/{id}', { params: { path: { id } }, body }),
+  );
+  return data;
+}
+
+export async function deleteAddress(id: string): Promise<void> {
+  await unwrap(browserApi.DELETE('/api/v1/me/addresses/{id}', { params: { path: { id } } }));
 }
