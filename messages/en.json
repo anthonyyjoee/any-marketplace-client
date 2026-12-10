@@ -123,10 +123,6 @@
       "description": "For the store owner and staff only.",
       "notAdmin": "This account doesn't have admin access. Sign in with an admin account."
     },
-    "home": {
-      "title": "Admin",
-      "signedInAs": "Signed in as {name}."
-    },
     "nav": {
       "label": "Admin menu",
       "home": "Home",
@@ -687,6 +683,39 @@
         "quantity": "Qty",
         "totalWeight": "Total weight: {grams, number} g",
         "notes": "Notes"
+      }
+    },
+    "dashboard": {
+      "metaTitle": "Overview",
+      "title": "Overview",
+      "signedInAs": "Signed in as {name}.",
+      "loading": "Loading the overview…",
+      "revenue": {
+        "title": "Revenue",
+        "periods": {
+          "today": "Today",
+          "last7Days": "Last 7 days",
+          "last30Days": "Last 30 days"
+        },
+        "orders": "{count, plural, one {# paid order} other {# paid orders}}",
+        "refunded": "{amount} refunded"
+      },
+      "orders": {
+        "title": "Orders by status"
+      },
+      "lowStock": {
+        "title": "Low stock",
+        "description": "{threshold} or fewer left.",
+        "none": "Nothing is running low.",
+        "left": {
+          "stock": "{units} left",
+          "license_keys": "{units} keys left"
+        },
+        "out": {
+          "stock": "Out of stock",
+          "license_keys": "No keys left"
+        },
+        "more": "And {count} more."
       }
     }
   },
