@@ -16,12 +16,18 @@ describe('AdminLanguageSwitcher', () => {
     );
 
     const form = screen.getByRole('form', { name: 'Choose language' });
-    expect(form).toContainElement(screen.getByRole('button', { name: 'English' }));
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'Bahasa Indonesia' })).toHaveAttribute(
+    expect(form).toContainElement(screen.getByRole('button', { name: 'en English' }));
+    expect(screen.getByRole('button', { name: 'en English' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'id Bahasa Indonesia' })).toHaveAttribute(
       'aria-pressed',
       'false',
     );
-    expect(screen.getByRole('button', { name: 'Bahasa Indonesia' })).toHaveAttribute('value', 'id');
+    expect(screen.getByRole('button', { name: 'id Bahasa Indonesia' })).toHaveAttribute(
+      'value',
+      'id',
+    );
   });
 });

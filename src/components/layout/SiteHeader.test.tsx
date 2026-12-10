@@ -31,6 +31,6 @@ describe('SiteHeader', () => {
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/en/');
     expect(screen.getByRole('link', { name: 'Products' })).toHaveAttribute('href', '/en/products');
     expect(screen.getByRole('link', { name: 'Cart' })).toHaveAttribute('href', '/en/cart');
-    expect(screen.getByRole('link', { name: 'Bahasa Indonesia' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'id Bahasa Indonesia' })).toBeInTheDocument();
   });
 });
