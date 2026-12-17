@@ -10,7 +10,7 @@ The whole look of the site comes from **design tokens** in one file, and everyth
 | `src/theme/presets/*.css` | Ready-made looks (`default`, `warm`, `minimal`, `bold`). Copy a preset's values into `theme.css` as a starting point. |
 | `src/theme/fonts.ts` | Heading and body typefaces (`next/font`) |
 | `src/theme/tokens.css` | Maps the tokens to Tailwind classes. No raw values; edit it only to add a new token. |
-| `src/config/brand.ts` | Store name, tagline, logos, favicon, Open Graph image, contact details, social links, SEO defaults |
+| `src/config/brand.ts` | Store name, tagline, logos, favicon, Open Graph image, SEO defaults, and the contact details and social links shown while the API can't be reached (the live ones are set in the admin) |
 | `public/brand/` | `logo.svg`, `logo-dark.svg`, `favicon.ico`, `icon.png`, `og-image.png` |
 
 The server has its own `src/config/brand.ts` for email and PDF invoice branding (name, logo URL, primary colour).
@@ -44,7 +44,7 @@ Tailwind's spacing scale is derived from the single `--spacing` unit, so changin
 
 1. Use only token-based classes: `bg-primary`, `text-muted-foreground`, `border-border`, `rounded-lg`, `shadow-card`, `font-heading`.
 2. Never use Tailwind's raw palette (`bg-blue-600`, `text-gray-500`), hex/RGB values, or arbitrary values (`p-[13px]`, `text-[#333]`, `rounded-[6px]`). `npm run theme:check` (part of `npm run check`) fails on them.
-3. Never hard-code the store name, logo path, phone number or social links; read them from `brand.ts`.
+3. Never hard-code the store name, logo path, phone number or social links; read the name and logo from `brand.ts`, and contact details and social links from the store profile (`getStoreProfile()`).
 4. Need a value that doesn't exist? Add a token to `theme.css` and every preset, map it in `tokens.css`, instead of a one-off value.
 5. Check new UI on the theme preview page (`/dev/theme`, available locally and on staging only) with at least two presets.
 

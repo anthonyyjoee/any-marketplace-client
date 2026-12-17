@@ -28,7 +28,7 @@ src/
     presets/      # ready-made looks
     fonts.ts      # heading + body fonts
   config/
-    brand.ts      # name, logos, contact, social links, SEO defaults
+    brand.ts      # name, logos, SEO defaults; fallback contact and social links
   lib/
     api/          # typed API client (server + browser), error helper
     supabase/     # browser + server clients from @supabase/ssr
@@ -89,7 +89,7 @@ Rules marked **(lint)** are enforced by ESLint or the TypeScript compiler; the r
 
 - Tailwind classes only: no inline `style`, no CSS modules. Class order is sorted by prettier-plugin-tailwindcss **(lint)**.
 - Only theme-token classes (`bg-primary`, `text-muted-foreground`, `rounded-lg`, `shadow-card`). No raw palette classes (`bg-blue-600`), hex/RGB values or arbitrary values (`p-[13px]`) **(lint: `theme:check`)**. See [theming](theming.md).
-- Store name, logos, contact details and social links come from `src/config/brand.ts`, never hard-coded.
+- Store name and logos come from `src/config/brand.ts`, never hard-coded. Contact details and social links come from the store profile the admin saves (`getStoreProfile()` in `src/features/store-profile`); `brand.ts` only fills in while the API can't be reached.
 - Conditional classes use `cn()` from `src/lib/utils.ts`.
 - Use semantic HTML first (`button`, `nav`, `main`, `label`), then shadcn/ui components.
 
