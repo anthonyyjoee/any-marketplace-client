@@ -9,6 +9,7 @@ const saved = {
     whatsapp: '+6281234567890',
     address: 'Bandung',
   },
+  social: { instagram: null, tiktok: null, facebook: null, youtube: null },
   emailSender: { name: 'Toko Kopi', replyTo: null },
   senderAddress: 'orders@toko.example',
 };

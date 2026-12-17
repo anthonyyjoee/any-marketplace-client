@@ -16,6 +16,7 @@ const settings = {
     whatsapp: '+6281234567890',
     address: 'Bandung',
   },
+  social: { instagram: null, tiktok: null, facebook: null, youtube: null },
   emailSender: { name: 'Toko Kopi', replyTo: null },
   senderAddress: 'orders@toko.example',
 };
@@ -27,7 +28,7 @@ beforeEach(() => {
 describe('StoreSettings', () => {
   it('saves the profile and sender, sending WhatsApp as E.164', async () => {
     vi.mocked(api.saveStoreSettings).mockImplementation((input) =>
-      Promise.resolve({ ...input, senderAddress: 'orders@toko.example' }),
+      Promise.resolve({ social: settings.social, ...input, senderAddress: 'orders@toko.example' }),
     );
     const user = userEvent.setup();
     renderWithProviders(<StoreSettings />);

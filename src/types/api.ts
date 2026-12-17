@@ -619,6 +619,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the store profile
+         * @description The store’s name, contact details and social links as the admin saved them, or the brand defaults until then. Saving the store settings revalidates the store’s `store` cache tag.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The store profile */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["Store"];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/addresses": {
         parameters: {
             query?: never;
@@ -5935,6 +5976,29 @@ export interface components {
                 name: string;
             }[];
         };
+        /** @description The store’s profiles on social networks, linked from the store */
+        StoreSocialLinks: {
+            /**
+             * Format: uri
+             * @description The full https address of the profile; null hides it
+             */
+            instagram: string | null;
+            /**
+             * Format: uri
+             * @description The full https address of the profile; null hides it
+             */
+            tiktok: string | null;
+            /**
+             * Format: uri
+             * @description The full https address of the profile; null hides it
+             */
+            facebook: string | null;
+            /**
+             * Format: uri
+             * @description The full https address of the profile; null hides it
+             */
+            youtube: string | null;
+        };
         StoreSettings: {
             profile: {
                 name: string;
@@ -5948,6 +6012,7 @@ export interface components {
                 /** @description Shown under emails and on invoices */
                 address: string;
             };
+            social?: components["schemas"]["StoreSocialLinks"] & unknown;
             emailSender: {
                 /** @description The name inboxes show the store’s emails from */
                 name: string;
@@ -5957,6 +6022,20 @@ export interface components {
                  */
                 replyTo: string | null;
             };
+        };
+        /** @description How customers reach the store */
+        Store: {
+            name: string;
+            /**
+             * Format: email
+             * @description Where customers reach the store; shown in emails and invoices
+             */
+            email: string;
+            /** @description E.164, e.g. +6281234567890 */
+            whatsapp: string | null;
+            /** @description Shown under emails and on invoices */
+            address: string;
+            social: components["schemas"]["StoreSocialLinks"];
         };
         AdminStoreSettings: {
             profile: {
@@ -5971,6 +6050,7 @@ export interface components {
                 /** @description Shown under emails and on invoices */
                 address: string;
             };
+            social: components["schemas"]["StoreSocialLinks"];
             emailSender: {
                 /** @description The name inboxes show the store’s emails from */
                 name: string;
