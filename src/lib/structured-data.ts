@@ -1,5 +1,6 @@
 import { brand } from '@/config/brand';
-import type { Brand } from '@/config/brand';
+import { socialLinks } from '@/features/store-profile';
+import type { StoreProfile } from '@/features/store-profile';
 import type { Locale } from '@/i18n/routing';
 
 import { absoluteUrl, localizedPath } from './seo';
@@ -23,25 +24,26 @@ export function breadcrumbList(items: BreadcrumbItem[], locale: Locale): Structu
   };
 }
 
-/** The store as an Organization with its contact point and social profiles, for the home page. */
-export function organization(locale: Locale): StructuredData {
+/**
+ * The store as an Organization with the contact point and social profiles the admin saved, for
+ * the home page.
+ */
+export function organization(locale: Locale, profile: StoreProfile): StructuredData {
   return {
     '@type': 'Organization',
-    name: brand.name,
+    name: profile.name,
     description: brand.description[locale],
     url: absoluteUrl(localizedPath('/', locale)),
     logo: absoluteUrl(brand.assets.icon),
-    email: brand.contact.email,
+    email: profile.email,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
-      telephone: brand.contact.whatsapp,
-      email: brand.contact.email,
+      ...(profile.whatsapp && { telephone: profile.whatsapp }),
+      email: profile.email,
       availableLanguage: ['id', 'en'],
     },
-    sameAs: Object.values<Brand['social'][keyof Brand['social']]>(brand.social).filter(
-      (url): url is string => url !== null,
-    ),
+    sameAs: socialLinks(profile).map(({ url }) => url),
   };
 }
 

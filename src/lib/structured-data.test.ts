@@ -28,13 +28,34 @@ describe('breadcrumbList', () => {
 });
 
 describe('organization', () => {
-  it('describes the store from brand.ts', () => {
-    expect(organization('en')).toMatchObject({
+  const profile = {
+    name: 'Toko Kopi',
+    email: 'halo@toko.example',
+    whatsapp: '+6281234567890',
+    address: 'Bandung',
+    social: {
+      instagram: 'https://instagram.com/toko',
+      tiktok: null,
+      facebook: null,
+      youtube: null,
+    },
+  };
+
+  it('describes the store with the contact details and profiles the admin saved', () => {
+    expect(organization('en', profile)).toMatchObject({
       '@type': 'Organization',
-      name: brand.name,
+      name: 'Toko Kopi',
       description: brand.description.en,
       url: `${site}/en`,
-      email: brand.contact.email,
+      email: 'halo@toko.example',
+      contactPoint: { telephone: '+6281234567890', email: 'halo@toko.example' },
+      sameAs: ['https://instagram.com/toko'],
     });
+  });
+
+  it('gives no telephone when the store has no WhatsApp number', () => {
+    const data = organization('en', { ...profile, whatsapp: null });
+
+    expect(data.contactPoint).not.toHaveProperty('telephone');
   });
 });

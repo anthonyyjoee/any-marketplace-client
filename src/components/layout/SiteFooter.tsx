@@ -2,23 +2,23 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { brand } from '@/config/brand';
 import { LEGAL_PAGES } from '@/config/legal';
+import { socialLinks } from '@/features/store-profile';
+import type { StoreProfile } from '@/features/store-profile';
 import { Link } from '@/i18n/navigation';
 import { formatPhone } from '@/lib/format';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 import { BrandLogo } from './BrandLogo';
 
-const SOCIAL_NETWORKS = ['instagram', 'tiktok', 'facebook', 'youtube'] as const;
-
-/** Store footer: tagline, contact details, legal pages and the social profiles set in brand.ts. */
-export function SiteFooter() {
+/**
+ * Store footer: tagline, the contact details and social profiles the admin saved, and the legal
+ * pages.
+ */
+export function SiteFooter({ profile }: { profile: StoreProfile }) {
   const t = useTranslations('store.footer');
   const tLegal = useTranslations('legal');
   const locale = useLocale();
-  const socials = SOCIAL_NETWORKS.flatMap((network) => {
-    const url = brand.social[network];
-    return url ? [{ network, url }] : [];
-  });
+  const socials = socialLinks(profile);
 
   return (
     <footer className="border-t border-border bg-muted text-sm text-muted-foreground">
@@ -31,18 +31,20 @@ export function SiteFooter() {
           <h2 id="footer-contact" className="font-heading text-base text-foreground">
             {t('contact')}
           </h2>
-          <a href={`mailto:${brand.contact.email}`} className="hover:text-foreground">
-            {brand.contact.email}
+          <a href={`mailto:${profile.email}`} className="hover:text-foreground">
+            {profile.email}
           </a>
-          <a
-            href={whatsappUrl(brand.contact.whatsapp)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-foreground"
-          >
-            {t('whatsapp', { phone: formatPhone(brand.contact.whatsapp) })}
-          </a>
-          <address className="not-italic">{brand.contact.address}</address>
+          {profile.whatsapp && (
+            <a
+              href={whatsappUrl(profile.whatsapp)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              {t('whatsapp', { phone: formatPhone(profile.whatsapp) })}
+            </a>
+          )}
+          <address className="not-italic">{profile.address}</address>
         </section>
         <nav aria-label={tLegal('linksLabel')} className="flex flex-col gap-2">
           <h2 className="font-heading text-base text-foreground">{t('legal')}</h2>
@@ -80,7 +82,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <p className="mx-auto max-w-page px-4 py-4">
-          {t('copyright', { year: new Date().getFullYear(), name: brand.name })}
+          {t('copyright', { year: new Date().getFullYear(), name: profile.name })}
         </p>
       </div>
     </footer>

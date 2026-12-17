@@ -1085,7 +1085,7 @@
         },
         "contact": {
           "heading": "Hubungi kami",
-          "body": "Pertanyaan tentang syarat ini dapat dikirim ke {email} atau WhatsApp {whatsapp}."
+          "body": "Pertanyaan tentang syarat ini dapat dikirim ke {whatsapp, select, none {{email}} other {{email} atau WhatsApp {whatsapp}}}."
         }
       }
     },
@@ -1127,7 +1127,7 @@
         },
         "contact": {
           "heading": "Hubungi kami",
-          "body": "Pertanyaan tentang privasi dapat dikirim ke {email} atau WhatsApp {whatsapp}. Alamat kami: {address}."
+          "body": "Pertanyaan tentang privasi dapat dikirim ke {whatsapp, select, none {{email}} other {{email} atau WhatsApp {whatsapp}}}. Alamat kami: {address}."
         }
       }
     },
@@ -1153,7 +1153,7 @@
         },
         "contact": {
           "heading": "Ajukan pengembalian",
-          "body": "Kirim permintaan ke {email} atau WhatsApp {whatsapp} dengan nomor pesanan Anda."
+          "body": "Kirim permintaan ke {whatsapp, select, none {{email}} other {{email} atau WhatsApp {whatsapp}}} dengan nomor pesanan Anda."
         }
       }
     },

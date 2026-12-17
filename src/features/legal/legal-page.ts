@@ -3,9 +3,10 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
-import { brand } from '@/config/brand';
 import { LEGAL_PAGES } from '@/config/legal';
 import type { LegalPageKey } from '@/config/legal';
+import type { StoreProfile } from '@/features/store-profile';
+import { getStoreProfile } from '@/features/store-profile/server';
 import { routing } from '@/i18n/routing';
 import type { Locale } from '@/i18n/routing';
 import { formatPhone } from '@/lib/format';
@@ -20,13 +21,20 @@ export async function legalLocale(params: LegalRouteProps['params']): Promise<Lo
   return locale;
 }
 
-/** Values the legal text can mention: {store}, {email}, {whatsapp}, {address}. */
-export const LEGAL_VALUES = {
-  store: brand.name,
-  email: brand.contact.email,
-  whatsapp: formatPhone(brand.contact.whatsapp),
-  address: brand.contact.address,
-};
+export type LegalValues = { store: string; email: string; whatsapp: string; address: string };
+
+/**
+ * Values the legal text can mention: {store}, {email}, {whatsapp}, {address}. Without a saved
+ * number {whatsapp} is `none`, which the text's `select` uses to leave WhatsApp out.
+ */
+export function legalValues(profile: StoreProfile): LegalValues {
+  return {
+    store: profile.name,
+    email: profile.email,
+    whatsapp: profile.whatsapp ? formatPhone(profile.whatsapp) : 'none',
+    address: profile.address,
+  };
+}
 
 export function legalHref(key: LegalPageKey): (typeof LEGAL_PAGES)[number]['href'] {
   const page = LEGAL_PAGES.find((item) => item.key === key);
@@ -40,6 +48,6 @@ export async function legalMetadata(key: LegalPageKey, locale: Locale): Promise<
     href: legalHref(key),
     locale,
     title: t('title'),
-    description: t('description', LEGAL_VALUES),
+    description: t('description', legalValues(await getStoreProfile())),
   });
 }

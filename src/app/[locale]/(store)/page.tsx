@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { brand } from '@/config/brand';
 import { LandingPage } from '@/features/landing';
 import { getFeaturedProducts, getLandingContent } from '@/features/landing/server';
+import { getStoreProfile } from '@/features/store-profile/server';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 import { organization, website } from '@/lib/structured-data';
@@ -30,12 +31,12 @@ export default async function HomePage({ params }: HomePageProps) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
   const t = await getTranslations('landing');
-  const content = await getLandingContent(locale);
+  const [content, profile] = await Promise.all([getLandingContent(locale), getStoreProfile()]);
   const featured = await getFeaturedProducts(content?.featuredProductIds ?? [], locale);
 
   return (
     <>
-      <JsonLd data={[organization(locale), website(locale)]} />
+      <JsonLd data={[organization(locale, profile), website(locale)]} />
       <LandingPage
         content={content}
         featured={featured}
