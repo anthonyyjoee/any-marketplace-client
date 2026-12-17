@@ -33,4 +33,18 @@ describe('SiteHeader', () => {
     expect(screen.getByRole('link', { name: 'Cart' })).toHaveAttribute('href', '/en/cart');
     expect(screen.getByRole('link', { name: 'id Bahasa Indonesia' })).toBeInTheDocument();
   });
+
+  it('has the square mark for small phones beside the full logo', () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <SiteHeader cart={null} />
+      </NextIntlClientProvider>,
+    );
+
+    const images = screen
+      .getAllByRole('img', { hidden: true })
+      .map((img) => img.getAttribute('src'));
+    expect(images.some((src) => src?.includes('icon.png'))).toBe(true);
+    expect(images.some((src) => src?.includes('logo.svg'))).toBe(true);
+  });
 });
