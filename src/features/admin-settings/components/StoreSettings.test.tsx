@@ -42,9 +42,33 @@ describe('StoreSettings', () => {
 
     expect(api.saveStoreSettings).toHaveBeenCalledWith({
       profile: settings.profile,
+      social: settings.social,
       emailSender: { name: 'Kopi Nusantara', replyTo: 'cs@toko.example' },
     });
     expect(await screen.findByText('Saved.')).toBeInTheDocument();
+  });
+
+  it('saves the social links the store shows, and refuses one that isn’t a full link', async () => {
+    vi.mocked(api.saveStoreSettings).mockImplementation((input) =>
+      Promise.resolve({ social: settings.social, ...input, senderAddress: null }),
+    );
+    const user = userEvent.setup();
+    renderWithProviders(<StoreSettings />);
+
+    await user.type(await screen.findByLabelText('Instagram'), 'instagram.com/tokokopi');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByText('Paste the full https:// address of the profile.')).toBeInTheDocument();
+    expect(api.saveStoreSettings).not.toHaveBeenCalled();
+
+    await user.clear(screen.getByLabelText('Instagram'));
+    await user.type(screen.getByLabelText('Instagram'), 'https://www.instagram.com/tokokopi');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(api.saveStoreSettings).toHaveBeenCalledWith(
+      expect.objectContaining({
+        social: { ...settings.social, instagram: 'https://www.instagram.com/tokokopi' },
+      }),
+    );
   });
 
   it('refuses a sender name that would break the From header', async () => {

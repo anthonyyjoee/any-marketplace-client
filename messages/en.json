@@ -189,7 +189,8 @@
         "email": "Enter an email address, e.g. halo@example.com.",
         "phone": "Enter an Indonesian number, e.g. 0812-3456-7890.",
         "senderNameFormat": "Don't use quotes, < > or backslashes.",
-        "linkFormat": "Use a path on this site, like /products, or a full https:// link."
+        "linkFormat": "Use a path on this site, like /products, or a full https:// link.",
+        "socialLinkFormat": "Paste the full https:// address of the profile."
       },
       "languages": "Language of {field}",
       "languageHasError": "(has an error)"
@@ -823,16 +824,28 @@
     "storeSettings": {
       "metaTitle": "Store settings",
       "title": "Store",
-      "description": "How the store introduces itself in emails and invoices.",
+      "description": "How the store introduces itself on the site, in emails and on invoices.",
       "profile": {
         "title": "Store profile",
-        "description": "Shown in the header and footer of every email and on invoices.",
+        "description": "Shown in the store’s footer and legal pages, in every email and on invoices.",
         "name": "Store name",
         "email": "Contact email",
         "whatsapp": "WhatsApp",
-        "whatsappHint": "Optional; shown on invoices.",
+        "whatsappHint": "Optional; adds a chat button to the store and goes on invoices.",
         "address": "Address",
         "addressHint": "A city is enough, e.g. Bandung, Indonesia."
+      },
+      "social": {
+        "title": "Social media",
+        "description": "Linked from the store’s footer. Paste the full address of each profile; leave a field empty to hide it.",
+        "instagram": "Instagram",
+        "instagramPlaceholder": "https://www.instagram.com/yourstore",
+        "tiktok": "TikTok",
+        "tiktokPlaceholder": "https://www.tiktok.com/@yourstore",
+        "facebook": "Facebook",
+        "facebookPlaceholder": "https://www.facebook.com/yourstore",
+        "youtube": "YouTube",
+        "youtubePlaceholder": "https://www.youtube.com/@yourstore"
       },
       "sender": {
         "title": "Email sender",

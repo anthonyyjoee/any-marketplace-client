@@ -7,6 +7,7 @@ import { formatPhone } from '@/lib/format';
 import {
   EMAIL_MAX_LENGTH,
   SENDER_NAME_FORBIDDEN,
+  SOCIAL_LINK_MAX_LENGTH,
   STORE_ADDRESS_MAX_LENGTH,
   STORE_NAME_MAX_LENGTH,
 } from './admin-settings.constants';
@@ -21,6 +22,18 @@ const optionalEmail = z
   .max(EMAIL_MAX_LENGTH, 'tooLong')
   .refine((value) => value === '' || z.email().safeParse(value).success, 'email');
 
+/** A full https link to a profile, as the API takes it; empty hides the network. */
+const socialLink = z
+  .string()
+  .trim()
+  .max(SOCIAL_LINK_MAX_LENGTH, 'tooLong')
+  .refine(
+    (value) =>
+      value === '' ||
+      z.url({ protocol: /^https$/, hostname: z.regexes.domain }).safeParse(value).success,
+    'socialLinkFormat',
+  );
+
 export const storeFormSchema = z.object({
   profile: z.object({
     name: requiredText(STORE_NAME_MAX_LENGTH),
@@ -31,6 +44,12 @@ export const storeFormSchema = z.object({
       .trim()
       .refine((value) => value === '' || toIndonesianE164(value) !== null, 'phone'),
     address: requiredText(STORE_ADDRESS_MAX_LENGTH),
+  }),
+  social: z.object({
+    instagram: socialLink,
+    tiktok: socialLink,
+    facebook: socialLink,
+    youtube: socialLink,
   }),
   emailSender: z.object({
     name: requiredText(STORE_NAME_MAX_LENGTH).refine(
@@ -49,13 +68,27 @@ export const STORE_FORM_FIELDS = [
   'profile.email',
   'profile.whatsapp',
   'profile.address',
+  'social.instagram',
+  'social.tiktok',
+  'social.facebook',
+  'social.youtube',
   'emailSender.name',
   'emailSender.replyTo',
 ] as const;
 
-export function toStoreFormValues({ profile, emailSender }: AdminStoreSettings): StoreFormValues {
+export function toStoreFormValues({
+  profile,
+  social,
+  emailSender,
+}: AdminStoreSettings): StoreFormValues {
   return {
     profile: { ...profile, whatsapp: profile.whatsapp ? formatPhone(profile.whatsapp) : '' },
+    social: {
+      instagram: social.instagram ?? '',
+      tiktok: social.tiktok ?? '',
+      facebook: social.facebook ?? '',
+      youtube: social.youtube ?? '',
+    },
     emailSender: { name: emailSender.name, replyTo: emailSender.replyTo ?? '' },
   };
 }
@@ -63,10 +96,17 @@ export function toStoreFormValues({ profile, emailSender }: AdminStoreSettings):
 /** What the API takes: E.164 for WhatsApp, and null for what was left empty. */
 export function toStoreBody({
   profile,
+  social,
   emailSender,
 }: z.output<typeof storeFormSchema>): StoreSettingsInput {
   return {
     profile: { ...profile, whatsapp: profile.whatsapp ? toIndonesianE164(profile.whatsapp) : null },
+    social: {
+      instagram: social.instagram || null,
+      tiktok: social.tiktok || null,
+      facebook: social.facebook || null,
+      youtube: social.youtube || null,
+    },
     emailSender: { name: emailSender.name, replyTo: emailSender.replyTo || null },
   };
 }

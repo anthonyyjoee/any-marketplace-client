@@ -189,7 +189,8 @@
         "email": "Masukkan alamat email, mis. halo@example.com.",
         "phone": "Masukkan nomor Indonesia, mis. 0812-3456-7890.",
         "senderNameFormat": "Jangan gunakan tanda kutip, < > atau garis miring terbalik.",
-        "linkFormat": "Gunakan path di situs ini, seperti /products, atau tautan https:// lengkap."
+        "linkFormat": "Gunakan path di situs ini, seperti /products, atau tautan https:// lengkap.",
+        "socialLinkFormat": "Tempel alamat https:// lengkap dari profil."
       },
       "languages": "Bahasa untuk {field}",
       "languageHasError": "(ada kesalahan)"
@@ -823,16 +824,28 @@
     "storeSettings": {
       "metaTitle": "Pengaturan toko",
       "title": "Toko",
-      "description": "Cara toko memperkenalkan diri di email dan invoice.",
+      "description": "Cara toko memperkenalkan diri di situs, di email, dan di invoice.",
       "profile": {
         "title": "Profil toko",
-        "description": "Tampil di kepala dan kaki setiap email serta di invoice.",
+        "description": "Tampil di kaki situs dan halaman legal toko, di setiap email, serta di invoice.",
         "name": "Nama toko",
         "email": "Email kontak",
         "whatsapp": "WhatsApp",
-        "whatsappHint": "Opsional; tampil di invoice.",
+        "whatsappHint": "Opsional; menambahkan tombol chat di toko dan tampil di invoice.",
         "address": "Alamat",
         "addressHint": "Nama kota sudah cukup, mis. Bandung, Indonesia."
+      },
+      "social": {
+        "title": "Media sosial",
+        "description": "Ditautkan dari kaki situs toko. Tempel alamat lengkap setiap profil; kosongkan untuk menyembunyikannya.",
+        "instagram": "Instagram",
+        "instagramPlaceholder": "https://www.instagram.com/tokoanda",
+        "tiktok": "TikTok",
+        "tiktokPlaceholder": "https://www.tiktok.com/@tokoanda",
+        "facebook": "Facebook",
+        "facebookPlaceholder": "https://www.facebook.com/tokoanda",
+        "youtube": "YouTube",
+        "youtubePlaceholder": "https://www.youtube.com/@tokoanda"
       },
       "sender": {
         "title": "Pengirim email",

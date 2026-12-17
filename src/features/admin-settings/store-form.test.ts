@@ -24,8 +24,38 @@ describe('store form', () => {
     expect(values.emailSender.replyTo).toBe('');
     expect(toStoreBody(storeFormSchema.parse(values))).toEqual({
       profile: { ...saved.profile },
+      social: saved.social,
       emailSender: { name: 'Toko Kopi', replyTo: null },
     });
+  });
+
+  it('shows missing social links as empty fields and sends empty fields as null', () => {
+    const values = toStoreFormValues({
+      ...saved,
+      social: { ...saved.social, instagram: 'https://www.instagram.com/tokokopi' },
+    });
+    expect(values.social).toEqual({
+      instagram: 'https://www.instagram.com/tokokopi',
+      tiktok: '',
+      facebook: '',
+      youtube: '',
+    });
+    expect(toStoreBody(storeFormSchema.parse(values)).social).toEqual({
+      instagram: 'https://www.instagram.com/tokokopi',
+      tiktok: null,
+      facebook: null,
+      youtube: null,
+    });
+  });
+
+  it('takes only full https links to social profiles', () => {
+    const values = toStoreFormValues(saved);
+    const withLink = (link: string) => ({ ...values, social: { ...values.social, tiktok: link } });
+
+    expect(issue(withLink('instagram.com/toko'))?.message).toBe('socialLinkFormat');
+    expect(issue(withLink('http://www.tiktok.com/@toko'))?.message).toBe('socialLinkFormat');
+    expect(issue(withLink('javascript:alert(1)'))?.message).toBe('socialLinkFormat');
+    expect(issue(withLink('https://www.tiktok.com/@toko'))).toBeUndefined();
   });
 
   it('refuses a sender name that would break the From header, and bad emails', () => {
