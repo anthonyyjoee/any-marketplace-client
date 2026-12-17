@@ -12,6 +12,8 @@ import { FormSection, useFormErrors } from '@/features/admin-shell';
 
 import {
   EMAIL_MAX_LENGTH,
+  SOCIAL_LINK_MAX_LENGTH,
+  SOCIAL_NETWORKS,
   STORE_ADDRESS_MAX_LENGTH,
   STORE_NAME_MAX_LENGTH,
 } from '../admin-settings.constants';
@@ -21,7 +23,10 @@ import { STORE_FORM_FIELDS, storeFormSchema, toStoreBody, toStoreFormValues } fr
 
 type StoreSettingsFormProps = { settings: AdminStoreSettings };
 
-/** Edits the store profile shown in emails and invoices, and who emails come from. */
+/**
+ * Edits the store profile shown on the store, in emails and on invoices, the social profiles the
+ * store links to, and who emails come from.
+ */
 export function StoreSettingsForm({ settings }: StoreSettingsFormProps) {
   const t = useTranslations('admin.storeSettings');
   const save = useSaveStoreSettings();
@@ -80,6 +85,22 @@ export function StoreSettingsForm({ settings }: StoreSettingsFormProps) {
             error={fieldError(errors.profile?.address, STORE_ADDRESS_MAX_LENGTH)}
             {...form.register('profile.address')}
           />
+        </div>
+      </FormSection>
+      <FormSection title={t('social.title')} description={t('social.description')}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {SOCIAL_NETWORKS.map((network) => (
+            <FormField
+              key={network}
+              id={`store-social-${network}`}
+              type="url"
+              inputMode="url"
+              label={t(`social.${network}`)}
+              placeholder={t(`social.${network}Placeholder`)}
+              error={fieldError(errors.social?.[network], SOCIAL_LINK_MAX_LENGTH)}
+              {...form.register(`social.${network}`)}
+            />
+          ))}
         </div>
       </FormSection>
       <FormSection

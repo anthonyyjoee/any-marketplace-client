@@ -16,5 +16,10 @@ export const STORE_SETTINGS_QUERY_KEY = ['admin', 'settings', 'store'] as const;
 export const STORE_NAME_MAX_LENGTH = 100;
 export const STORE_ADDRESS_MAX_LENGTH = 300;
 export const EMAIL_MAX_LENGTH = 254;
+export const SOCIAL_LINK_MAX_LENGTH = 300;
+
+/** The social networks the store can link to, in the order the store lists them. */
+export const SOCIAL_NETWORKS = ['instagram', 'tiktok', 'facebook', 'youtube'] as const;
+export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number];
 /** Characters a sender name can't hold: they would break the email's From header. */
 export const SENDER_NAME_FORBIDDEN = /["<>\\\r\n]/;
