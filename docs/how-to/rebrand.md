@@ -13,13 +13,13 @@ Goal: a new look and identity by changing the files below, with no component edi
 
 ## Identity
 
-4. **Brand config:** update `src/config/brand.ts`: name, tagline, contact (email, WhatsApp, address), social links, SEO title template and default descriptions in both languages.
+4. **Brand config:** update `src/config/brand.ts`: name, tagline, SEO title template and default descriptions in both languages, plus the contact details and social links the store falls back to while the API can't be reached.
 5. **Assets:** replace the files in `public/brand/` with the same file names (logo, dark logo, favicon, icon, Open Graph image).
 6. **Server branding:** update the server's `src/config/brand.ts` (name, logo URL, primary colour) so emails and PDF invoices match.
 
 ## Content
 
-7. **Landing page, products, categories:** entered by the client in the admin dashboard, no code changes.
+7. **Landing page, products, categories, contact details and social links:** entered by the client in the admin dashboard (Settings → Store for the contact details and social links), no code changes.
 8. **Legal pages:** replace the text of Terms, Privacy, Refund and Shipping.
 9. **Interface text:** only if the client wants a different tone, edit `messages/id.json` and `messages/en.json`.
 

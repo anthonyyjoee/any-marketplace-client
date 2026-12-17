@@ -1,5 +1,7 @@
 /*
- * Everything that identifies the store: name, words, logos, contact and social links.
+ * Everything that identifies the store: name, words and logos. The contact details and social links
+ * the store shows are the ones the admin saves (Settings → Store); the ones here only fill in
+ * while the API can't be reached.
  * Components read these values and never hard-code them. To rebrand, edit this file and replace
  * the files in public/brand/ (same names). See docs/how-to/rebrand.md.
  */
