@@ -27,3 +27,18 @@ export function BrandLogo({ className }: { className?: string }) {
     </>
   );
 }
+
+/** The square brand mark (public/brand/icon.png), for where the full logo doesn't fit. */
+export function BrandMark({ className }: { className?: string }) {
+  return (
+    <Image
+      src={brand.assets.icon}
+      alt={brand.name}
+      width={64}
+      height={64}
+      unoptimized
+      preload
+      className={cn('size-8 rounded-md', className)}
+    />
+  );
+}

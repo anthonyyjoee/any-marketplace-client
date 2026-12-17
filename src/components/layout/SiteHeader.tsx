@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { Link } from '@/i18n/navigation';
 
-import { BrandLogo } from './BrandLogo';
+import { BrandLogo, BrandMark } from './BrandLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 /** Store header: logo home link, main navigation, the cart link and language links. */
@@ -14,7 +14,13 @@ export function SiteHeader({ cart }: { cart: ReactNode }) {
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-header max-w-page items-center justify-between gap-3 px-4">
         <Link href="/" aria-label={t('home')} className="flex shrink-0 items-center">
-          <BrandLogo className="h-7 sm:h-8" />
+          {/* The full logo needs ~140px; small phones get the square mark so the row still fits. */}
+          <span className="sm:hidden">
+            <BrandMark />
+          </span>
+          <span className="hidden sm:flex">
+            <BrandLogo className="h-8" />
+          </span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-4">
           <nav aria-label={t('navLabel')}>

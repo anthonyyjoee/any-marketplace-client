@@ -33,7 +33,8 @@ export function LanguageSwitcher() {
                 lang={locale}
                 aria-current={isCurrent ? 'true' : undefined}
                 className={cn(
-                  'rounded-md px-2 py-1 text-sm font-medium uppercase transition-colors duration-fast',
+                  // One line even in a crowded header: the space before the hidden name could wrap.
+                  'inline-block rounded-md px-2 py-1 text-sm font-medium whitespace-nowrap uppercase transition-colors duration-fast',
                   isCurrent
                     ? 'bg-secondary text-secondary-foreground'
                     : 'text-muted-foreground hover:text-foreground',
