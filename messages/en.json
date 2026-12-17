@@ -1085,7 +1085,7 @@
         },
         "contact": {
           "heading": "Contact us",
-          "body": "Send questions about these terms to {email} or WhatsApp {whatsapp}."
+          "body": "Send questions about these terms to {whatsapp, select, none {{email}} other {{email} or WhatsApp {whatsapp}}}."
         }
       }
     },
@@ -1127,7 +1127,7 @@
         },
         "contact": {
           "heading": "Contact us",
-          "body": "Send privacy questions to {email} or WhatsApp {whatsapp}. Our address: {address}."
+          "body": "Send privacy questions to {whatsapp, select, none {{email}} other {{email} or WhatsApp {whatsapp}}}. Our address: {address}."
         }
       }
     },
@@ -1153,7 +1153,7 @@
         },
         "contact": {
           "heading": "Ask for a refund",
-          "body": "Send your request with your order number to {email} or WhatsApp {whatsapp}."
+          "body": "Send your request with your order number to {whatsapp, select, none {{email}} other {{email} or WhatsApp {whatsapp}}}."
         }
       }
     },

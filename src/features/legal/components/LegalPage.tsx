@@ -3,18 +3,24 @@ import { getTranslations } from 'next-intl/server';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { LEGAL_UPDATED } from '@/config/legal';
 import type { LegalPageKey } from '@/config/legal';
+import { getStoreProfile } from '@/features/store-profile/server';
 import type { Locale } from '@/i18n/routing';
 import { formatDate } from '@/lib/format';
 
-import { LEGAL_VALUES, legalHref } from '../legal-page';
+import { legalHref, legalValues } from '../legal-page';
+import type { LegalValues } from '../legal-page';
 
 type LegalPageProps = { page: LegalPageKey; locale: Locale };
 
 /** A legal page: title, last-updated date and its sections, all from the `legal.<page>` messages. */
 export async function LegalPage({ page, locale }: LegalPageProps) {
-  const t = await getTranslations({ locale, namespace: 'legal' });
+  const [t, profile] = await Promise.all([
+    getTranslations({ locale, namespace: 'legal' }),
+    getStoreProfile(),
+  ]);
+  const values = legalValues(profile);
   // Section keys differ per page and are read from the messages, so they can't be typed keys.
-  const text = t as unknown as ((key: string, values?: typeof LEGAL_VALUES) => string) & {
+  const text = t as unknown as ((key: string, values?: LegalValues) => string) & {
     raw: (key: string) => Record<string, unknown>;
   };
   // Section order is the order of the keys in the messages file.
@@ -33,7 +39,7 @@ export async function LegalPage({ page, locale }: LegalPageProps) {
       {sections.map((section) => (
         <section key={section} className="flex flex-col gap-2">
           <h2 className="text-xl">{text(`${page}.sections.${section}.heading`)}</h2>
-          {text(`${page}.sections.${section}.body`, LEGAL_VALUES)
+          {text(`${page}.sections.${section}.body`, values)
             .split('\n')
             .map((paragraph, index) => (
               <p key={index} className="leading-relaxed text-muted-foreground">

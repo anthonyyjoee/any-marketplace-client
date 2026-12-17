@@ -6,17 +6,19 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
 import { CartLink, CartSessionSync } from '@/features/cart';
+import { getStoreProfile } from '@/features/store-profile/server';
 import type { Locale } from '@/i18n/routing';
 
 const MAIN_ID = 'main';
 
 type StoreLayoutProps = { children: ReactNode; params: Promise<{ locale: string }> };
 
-/** Every store page: header, the page, footer and the WhatsApp button. */
+/** Every store page: header, the page, footer and the WhatsApp button, with the store's details. */
 export default async function StoreLayout({ children, params }: StoreLayoutProps) {
   // Layouts render apart from their pages, so each one sets the locale to stay static.
   setRequestLocale((await params).locale as Locale);
   const t = await getTranslations('common');
+  const profile = await getStoreProfile();
 
   return (
     <QueryProvider>
@@ -32,9 +34,9 @@ export default async function StoreLayout({ children, params }: StoreLayoutProps
         <main id={MAIN_ID} className="flex-1">
           {children}
         </main>
-        <SiteFooter />
+        <SiteFooter profile={profile} />
       </div>
-      <WhatsAppButton />
+      <WhatsAppButton profile={profile} />
     </QueryProvider>
   );
 }

@@ -4,8 +4,8 @@ import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { brand } from '@/config/brand';
-import type * as BrandModule from '@/config/brand';
-import { formatPhone } from '@/lib/format';
+import { FALLBACK_STORE_PROFILE } from '@/features/store-profile';
+import type { StoreProfile } from '@/features/store-profile';
 
 import en from '../../../messages/en.json';
 import { SiteFooter } from './SiteFooter';
@@ -16,36 +16,43 @@ vi.mock('@/i18n/navigation', () => ({
   ),
 }));
 
-vi.mock('@/config/brand', async (importOriginal) => {
-  const { brand: original } = await importOriginal<typeof BrandModule>();
-  return {
-    brand: {
-      ...original,
-      social: { ...original.social, instagram: 'https://instagram.com/store', tiktok: null },
-    },
-  };
-});
+const profile: StoreProfile = {
+  name: 'Toko Kopi',
+  email: 'halo@toko.example',
+  whatsapp: '+6281234567890',
+  address: 'Jl. Braga 1, Bandung',
+  social: { instagram: 'https://instagram.com/store', tiktok: null, facebook: null, youtube: null },
+};
 
-function renderFooter() {
+function renderFooter(store: StoreProfile = profile) {
   render(
     <NextIntlClientProvider locale="en" messages={en}>
-      <SiteFooter />
+      <SiteFooter profile={store} />
     </NextIntlClientProvider>,
   );
 }
 
 describe('SiteFooter', () => {
-  it('shows the contact details from brand.ts', () => {
+  it('shows the contact details the admin saved', () => {
     renderFooter();
 
     expect(screen.getByText(brand.tagline.en)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: brand.contact.email })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'halo@toko.example' })).toHaveAttribute(
       'href',
-      `mailto:${brand.contact.email}`,
+      'mailto:halo@toko.example',
     );
-    expect(
-      screen.getByRole('link', { name: `WhatsApp ${formatPhone(brand.contact.whatsapp)}` }),
-    ).toHaveAttribute('href', `https://wa.me/${brand.contact.whatsapp.replace(/\D/g, '')}`);
+    expect(screen.getByRole('link', { name: 'WhatsApp 0812-3456-7890' })).toHaveAttribute(
+      'href',
+      'https://wa.me/6281234567890',
+    );
+    expect(screen.getByText('Jl. Braga 1, Bandung')).toBeInTheDocument();
+    expect(screen.getByText(/Toko Kopi/)).toBeInTheDocument();
+  });
+
+  it('leaves WhatsApp out when the store has no number', () => {
+    renderFooter({ ...FALLBACK_STORE_PROFILE, whatsapp: null });
+
+    expect(screen.queryByRole('link', { name: /WhatsApp/ })).not.toBeInTheDocument();
   });
 
   it('lists only the social profiles that are set', () => {
